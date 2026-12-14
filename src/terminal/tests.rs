@@ -1,4 +1,4 @@
-use std::io::Read;
+use std::io::{Read, Write};
 use std::sync::{OnceLock, Weak};
 
 use tungstenite::client::IntoClientRequest;
@@ -831,7 +831,7 @@ fn stopping_ends_every_session_even_when_each_ignores_its_hangup() {
             .launch(&key, &sh(script), desk.dir.path(), &Env::new())
             .unwrap();
         read_until(&mut desk.page(&key), "READY"); // its trap is set
-        pids.push(open_session(&lock(&desk.server.inner.sessions), &key).unwrap().pid);
+        pids.push(open_session(&lock(&desk.server.inner.sessions), &key).unwrap().pty.pid);
     }
     desk.server.stop();
     // SAFETY: signal 0 only asks whether the process is there; a straggler's group is killed so the test leaves none.

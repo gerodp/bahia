@@ -1912,6 +1912,7 @@ fn poller_records_new_commits_prs_and_artifacts_for_open_tasks() {
     assert_eq!(t.store.feed(10, None, &[]).unwrap().len(), events.len());
 }
 
+#[cfg(unix)]
 #[test]
 fn record_new_artifacts_ignores_symlinks() {
     let t = setup();
@@ -1936,6 +1937,7 @@ fn record_new_artifacts_ignores_symlinks() {
 
 /// A link inside the folder to a file in it is no artifact either, and a checkout reached through a link is read
 /// (Python checks only the folder itself for a link).
+#[cfg(unix)]
 #[test]
 fn artifacts_are_listed_part_by_part_and_a_linked_checkout_is_read() {
     let t = setup();
@@ -2205,6 +2207,7 @@ fn the_poller_runs_until_stopped_and_an_error_or_a_panic_does_not_end_it() {
     timer.join().unwrap();
 }
 
+#[cfg(unix)]
 #[test]
 fn the_sweep_removes_the_folders_of_items_that_are_gone_and_prunes_the_usage_log() {
     let t = setup();

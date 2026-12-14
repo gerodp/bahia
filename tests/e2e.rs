@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! The built binary from outside, as a person or another program runs it (design #36, D-047): `bahia serve` on a
 //! test desk of its own (every home, data and config folder in a temporary folder), with fake `claude` and `gh` first
 //! on the PATH and synthetic data only (`acme/api`, `dev-a`).

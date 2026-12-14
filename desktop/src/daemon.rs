@@ -1,15 +1,15 @@
 use std::fs::{self, OpenOptions};
 use std::io::{self, Read, Write};
 use std::net::{SocketAddr, TcpStream};
-use std::os::unix::fs::PermissionsExt;
-use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 use url::Url;
 
-use crate::config::{DesktopConfig, daemon_login_shell_argv, resolve_binary};
+#[cfg(unix)]
+use crate::config::daemon_login_shell_argv;
+use crate::config::{DesktopConfig, resolve_binary};
 
 /// Probe `127.0.0.1:<port>` with a minimal HTTP/1.0 GET request.
 pub fn desk_answers(port: u16, timeout: Duration) -> bool {
@@ -48,44 +48,68 @@ fn is_ok_http_status(head: &str) -> bool {
     matches!(code_str.parse::<u16>(), Ok(200..=399))
 }
 
-/// Create `dir` with mode 0700 if it does not exist yet.
+/// Create `dir` with mode 0700 on Unix if it does not exist yet.
 fn ensure_private_dir(dir: &Path) -> io::Result<()> {
     if !dir.exists() {
         fs::create_dir_all(dir)?;
-        fs::set_permissions(dir, fs::Permissions::from_mode(0o700))?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(dir, fs::Permissions::from_mode(0o700))?;
+        }
     }
     Ok(())
 }
 
-/// Spawn `bahia serve --port <port>` in its own session through the user's login shell so
-/// closing the Tauri window never kills running Claude sessions or PTYs.
+/// Spawn `bahia serve --port <port>` detached from the desktop app so closing the Tauri window
+/// never kills running Claude sessions or PTYs.
 pub fn spawn_daemon(binary: &Path, port: u16, data_dir: &Path) -> io::Result<()> {
     ensure_private_dir(data_dir)?;
     let log_path = data_dir.join("bahia.log");
     let log_file = OpenOptions::new().append(true).create(true).open(&log_path)?;
 
-    let shell = std::env::var("SHELL")
-        .ok()
-        .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| "/bin/zsh".to_string());
-    let argv = daemon_login_shell_argv(&shell, binary, port);
+    #[cfg(unix)]
+    let mut command = {
+        use std::os::unix::process::CommandExt;
+        let shell = std::env::var("SHELL")
+            .ok()
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| "/bin/zsh".to_string());
+        let argv = daemon_login_shell_argv(&shell, binary, port);
 
-    let mut command = Command::new(&argv[0]);
-    command
-        .args(&argv[1..])
-        .stdin(Stdio::null())
-        .stdout(log_file.try_clone()?)
-        .stderr(log_file);
+        let mut command = Command::new(&argv[0]);
+        command
+            .args(&argv[1..])
+            .stdin(Stdio::null())
+            .stdout(log_file.try_clone()?)
+            .stderr(log_file);
 
-    // SAFETY: `setsid` is async-signal-safe and detaches the daemon into its own session.
-    unsafe {
-        command.pre_exec(|| {
-            if libc::setsid() == -1 {
-                return Err(io::Error::last_os_error());
-            }
-            Ok(())
-        });
-    }
+        // SAFETY: `setsid` is async-signal-safe and detaches the daemon into its own session.
+        unsafe {
+            command.pre_exec(|| {
+                if libc::setsid() == -1 {
+                    return Err(io::Error::last_os_error());
+                }
+                Ok(())
+            });
+        }
+        command
+    };
+
+    #[cfg(windows)]
+    let mut command = {
+        use std::os::windows::process::CommandExt;
+        use windows_sys::Win32::System::Threading::{CREATE_NEW_PROCESS_GROUP, CREATE_NO_WINDOW, DETACHED_PROCESS};
+        // GUI processes on Windows already inherit the user's full PATH; spawn bahia.exe directly.
+        let mut command = Command::new(binary);
+        command
+            .args(["serve", "--port", &port.to_string()])
+            .stdin(Stdio::null())
+            .stdout(log_file.try_clone()?)
+            .stderr(log_file)
+            .creation_flags(DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW);
+        command
+    };
 
     let mut child = command.spawn()?;
     thread::spawn(move || {
@@ -101,10 +125,17 @@ pub fn ensure_desk_running(cfg: &DesktopConfig, max_wait: Duration) -> Result<()
         return Ok(());
     }
 
+    let bundled_name = if cfg!(windows) { "bahia.exe" } else { "bahia" };
     let bundled = std::env::current_exe()
         .ok()
-        .and_then(|exe| exe.parent().map(|dir| dir.join("bahia")));
-    let home = std::env::var_os("HOME").map(PathBuf::from);
+        .and_then(|exe| exe.parent().map(|dir| dir.join(bundled_name)));
+    let home = if cfg!(windows) {
+        std::env::var_os("USERPROFILE")
+            .or_else(|| std::env::var_os("HOME"))
+            .map(PathBuf::from)
+    } else {
+        std::env::var_os("HOME").map(PathBuf::from)
+    };
     let path_env = std::env::var("PATH").ok();
     let binary = resolve_binary(
         cfg.binary.as_deref(),
@@ -145,23 +176,46 @@ pub fn open_external_url(url: &Url) {
     }
     let url_str = url.as_str().to_string();
     thread::spawn(move || {
-        #[cfg(target_os = "macos")]
-        let mut cmd = {
-            let mut c = Command::new("open");
-            c.arg(&url_str);
-            c
-        };
-        #[cfg(not(target_os = "macos"))]
-        let mut cmd = {
-            let mut c = Command::new("xdg-open");
-            c.arg(&url_str);
-            c
-        };
-        let _ = cmd
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
+        #[cfg(target_os = "windows")]
+        {
+            use std::ffi::OsStr;
+            use std::os::windows::ffi::OsStrExt;
+            use windows_sys::Win32::UI::Shell::ShellExecuteW;
+            use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+            let verb: Vec<u16> = OsStr::new("open").encode_wide().chain(Some(0)).collect();
+            let target: Vec<u16> = OsStr::new(&url_str).encode_wide().chain(Some(0)).collect();
+            // SAFETY: null-terminated UTF-16 strings; avoids cmd.exe shell parsing of '&' in URLs.
+            unsafe {
+                ShellExecuteW(
+                    std::ptr::null_mut(),
+                    verb.as_ptr(),
+                    target.as_ptr(),
+                    std::ptr::null(),
+                    std::ptr::null(),
+                    SW_SHOWNORMAL,
+                );
+            }
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            #[cfg(target_os = "macos")]
+            let mut cmd = {
+                let mut c = Command::new("open");
+                c.arg(&url_str);
+                c
+            };
+            #[cfg(not(target_os = "macos"))]
+            let mut cmd = {
+                let mut c = Command::new("xdg-open");
+                c.arg(&url_str);
+                c
+            };
+            let _ = cmd
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status();
+        }
     });
 }
 

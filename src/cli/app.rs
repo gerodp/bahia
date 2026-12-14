@@ -4,8 +4,6 @@
 
 use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
@@ -22,7 +20,27 @@ use crate::proc::{ProcError, RunOptions};
 use crate::pycompat::{Env, mkdtemp, py_dumps, py_str, shlex_quote, shlex_split, which};
 
 /// `sys.platform`.
-pub(crate) const PLATFORM: &str = if cfg!(target_os = "macos") { "darwin" } else { "linux" };
+pub(crate) const PLATFORM: &str = if cfg!(target_os = "macos") {
+    "darwin"
+} else if cfg!(windows) {
+    "win32"
+} else {
+    "linux"
+};
+const WINDOWS_BROWSERS: [&str; 3] = ["chrome", "msedge", "brave"];
+const WINDOWS_BROWSER_PATHS: [&str; 6] = [
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe",
+    r"C:\Program Files (x86)\BraveSoftware\Brave-Browser\Application\brave.exe",
+];
+const WINDOWS_USER_BROWSERS: [&str; 3] = [
+    r"AppData\Local\Google\Chrome\Application\chrome.exe",
+    r"AppData\Local\Microsoft\Edge\Application\msedge.exe",
+    r"AppData\Local\BraveSoftware\Brave-Browser\Application\brave.exe",
+];
 /// How install-app knows an app it made.
 pub(crate) const APP_ID: &str = "local.bahia.app";
 /// Each also at twice its size, as macOS wants an icon.
@@ -69,14 +87,24 @@ pub(crate) fn spawn_apart(spawn: &Spawn) -> io::Result<()> {
             command.stdout(Stdio::null()).stderr(Stdio::null());
         }
     }
-    // SAFETY: setsid is async-signal-safe, as what runs between fork and exec must be.
-    unsafe {
-        command.pre_exec(|| {
-            if libc::setsid() == -1 {
-                return Err(io::Error::last_os_error());
-            }
-            Ok(())
-        });
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        // SAFETY: setsid is async-signal-safe, as what runs between fork and exec must be.
+        unsafe {
+            command.pre_exec(|| {
+                if libc::setsid() == -1 {
+                    return Err(io::Error::last_os_error());
+                }
+                Ok(())
+            });
+        }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        use windows_sys::Win32::System::Threading::{CREATE_NEW_PROCESS_GROUP, CREATE_NO_WINDOW, DETACHED_PROCESS};
+        command.creation_flags(DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW);
     }
     let mut child = command.spawn()?;
     // Reaped when it ends, as Python's Popen does at its next call: a desk that opens many pages leaves no zombie.
@@ -165,6 +193,21 @@ pub(crate) fn app_window_command(
         }
         return None;
     }
+    if platform == "win32" {
+        if let Some(argv) = WINDOWS_BROWSERS.iter().find_map(|name| {
+            which(name).map(|binary| vec![binary.to_string_lossy().into_owned(), format!("--app={url}")])
+        }) {
+            return Some(argv);
+        }
+        let user_paths = WINDOWS_USER_BROWSERS.iter().map(|rel| home.join(rel));
+        let sys_paths = WINDOWS_BROWSER_PATHS.iter().map(PathBuf::from);
+        for candidate in sys_paths.chain(user_paths) {
+            if exists(&candidate) {
+                return Some(vec![candidate.to_string_lossy().into_owned(), format!("--app={url}")]);
+            }
+        }
+        return None;
+    }
     LINUX_BROWSERS
         .iter()
         .find_map(|name| which(name).map(|binary| vec![binary.to_string_lossy().into_owned(), format!("--app={url}")]))
@@ -178,8 +221,11 @@ pub(crate) fn app_window_command(
 /// it knows by name; here every one runs as that generic command. xdg-open is not waited for either, as in Python: a
 /// browser it starts keeps its output, and the wait would last until the browser quits.
 pub(crate) fn browser_open(env: &Env, platform: &str, url: &str, run: &mut dyn FnMut(&[String], bool) -> bool) -> bool {
-    let commands = env.get("BROWSER").map(String::as_str).unwrap_or_default();
-    for command in commands.split(':').filter(|c| !c.is_empty()) {
+    let commands = crate::platform::env_get(env, "BROWSER")
+        .map(String::as_str)
+        .unwrap_or_default();
+    let sep = if platform == "win32" { ';' } else { ':' };
+    for command in commands.split(sep).filter(|c| !c.is_empty()) {
         let opened = if command.contains("%s") {
             let Ok(mut words) = shlex_split(command) else {
                 continue;
@@ -204,6 +250,8 @@ pub(crate) fn browser_open(env: &Env, platform: &str, url: &str, run: &mut dyn F
     }
     if platform == "darwin" {
         run(&["open".into(), url.into()], true)
+    } else if platform == "win32" {
+        run(&["shell-open".into(), url.into()], false)
     } else {
         run(&["xdg-open".into(), url.into()], false)
     }
@@ -212,6 +260,10 @@ pub(crate) fn browser_open(env: &Env, platform: &str, url: &str, run: &mut dyn F
 /// `run` for `browser_open`: waited for with this process's output, as `subprocess.Popen(...).wait()`, or started
 /// apart.
 pub(crate) fn run_browser(argv: &[String], wait: bool, env: &Env) -> bool {
+    #[cfg(windows)]
+    if argv.len() == 2 && argv[0] == "shell-open" {
+        return crate::platform::shell_open_url(&argv[1]);
+    }
     if !wait {
         let spawn = Spawn {
             argv: argv.to_vec(),
@@ -335,7 +387,7 @@ pub(crate) fn install_app(
             shlex_quote(&binary.to_string_lossy())
         ),
     )?;
-    fs::set_permissions(&script, fs::Permissions::from_mode(0o755))?;
+    crate::platform::set_executable_permissions(&script)?;
     let icon = assets
         .get("static/icon-512.png")
         .ok_or_else(|| Stop::Crash("FileNotFoundError: static/icon-512.png".into()))?;
@@ -432,11 +484,11 @@ pub(crate) fn restart(
     let gone = |result: io::Result<()>| -> Outcome<bool> {
         match result {
             Ok(()) => Ok(false),
-            Err(e) if e.raw_os_error() == Some(libc::ESRCH) => Ok(true),
+            Err(e) if e.raw_os_error() == Some(crate::platform::ESRCH_CODE) => Ok(true),
             Err(e) => Err(e.into()),
         }
     };
-    let mut stopped = gone(kill(pid, libc::SIGINT))?;
+    let mut stopped = gone(kill(pid, crate::platform::STOP_SIGNAL))?;
     if !stopped {
         for _ in 0..RESTART_WAIT * 2 {
             // Still there?
@@ -477,24 +529,17 @@ pub(crate) fn github_login(gh: &dyn GitHubOps) -> Result<Option<String>, GitHubE
 /// The token lets anything change the desk, so only the owner reads the file, also where an older desk left one
 /// readable by everyone.
 pub(crate) fn write_pid_file(path: &Path, pid: u32, port: i64, token: &str) -> io::Result<()> {
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(true)
-        .mode(0o600)
-        .open(path)?;
-    file.set_permissions(fs::Permissions::from_mode(0o600))?;
+    let mut opts = OpenOptions::new();
+    opts.write(true).create(true).truncate(true);
+    let mut file = crate::platform::open_private_options(&mut opts).open(path)?;
+    crate::platform::set_private_file_handle_permissions(&file)?;
     let running = json!({"pid": pid, "port": port, "url": format!("http://127.0.0.1:{port}"), "token": token});
     file.write_all(py_dumps(&running, None, true, false).as_bytes())
 }
 
-/// `os.kill`.
+/// `os.kill` (Unix) or named stop event / process probe (Windows).
 fn kill(pid: i32, signal: i32) -> io::Result<()> {
-    // SAFETY: a plain system call; the pid comes from the desk's own pid file.
-    if unsafe { libc::kill(pid, signal) } == -1 {
-        return Err(io::Error::last_os_error());
-    }
-    Ok(())
+    crate::platform::signal_process(pid, signal)
 }
 
 /// `bahia open`: the desk in a window of its own, started first with `--start`.

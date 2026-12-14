@@ -747,6 +747,7 @@ fn static_path_traversal_is_refused_in_an_asset_folder() {
         fs::create_dir_all(assets.join("static")).unwrap();
         fs::write(assets.join("static/app.js"), "draw();").unwrap();
         fs::write(assets.join("outside.txt"), "not a page").unwrap();
+        #[cfg(unix)]
         std::os::unix::fs::symlink(assets.join("outside.txt"), assets.join("static/link.js")).unwrap();
         Extras {
             assets: Some(Assets::Folder(assets)),
@@ -3329,6 +3330,7 @@ fn the_rest_of_the_desk_still_needs_its_token() {
 
 // ArtifactSymlinkAndHttpLimitTest
 
+#[cfg(unix)]
 #[test]
 fn symlinked_artifacts_dir_or_file_is_never_listed_served_or_saved() {
     let desk = Desk::new();
@@ -3377,6 +3379,7 @@ fn symlinked_artifacts_dir_or_file_is_never_listed_served_or_saved() {
     assert_eq!(desk.get(&format!("/items/{item2}/artifacts/ok.md")).status, 200);
 }
 
+#[cfg(unix)]
 #[test]
 fn symlink_in_scratchpad_is_never_listed_served_or_saved() {
     use std::os::unix::fs::PermissionsExt;
@@ -3676,6 +3679,7 @@ fn a_download_names_the_file_for_any_browser() {
 
 /// Python's tests link only out of the folder, which the resolved path alone refuses; a link that stays in it is
 /// refused as well, part by part (checked against `web.artifacts_of`).
+#[cfg(unix)]
 #[test]
 fn a_link_that_stays_in_the_artifacts_folder_is_not_an_artifact_either() {
     let desk = Desk::new();

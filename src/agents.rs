@@ -77,13 +77,24 @@ pub(crate) fn load_schema(assets: &Assets, name: &str) -> Result<Value, String> 
     serde_json::from_str(&text).map_err(|e| format!("{rel} is not valid JSON: {e}"))
 }
 
-/// The environment for a claude process: everything except another session's markers and bahia secrets.
-pub(crate) fn claude_env(environ: &Env) -> Env {
+fn claude_env_for(environ: &Env, case_insensitive: bool) -> Env {
     environ
         .iter()
-        .filter(|(k, _)| !SESSION_MARKERS.contains(&k.as_str()) && !k.starts_with("BAHIA_"))
+        .filter(|(k, _)| {
+            if case_insensitive {
+                !SESSION_MARKERS.iter().any(|m| k.eq_ignore_ascii_case(m))
+                    && !(k.len() >= 6 && k[..6].eq_ignore_ascii_case("BAHIA_"))
+            } else {
+                !SESSION_MARKERS.contains(&k.as_str()) && !k.starts_with("BAHIA_")
+            }
+        })
         .map(|(k, v)| (k.clone(), v.clone()))
         .collect()
+}
+
+/// The environment for a claude process: everything except another session's markers and bahia secrets.
+pub(crate) fn claude_env(environ: &Env) -> Env {
+    claude_env_for(environ, cfg!(windows))
 }
 
 /// What `claude_command` takes: the keyword arguments of Python's, with its defaults from `new`.
@@ -598,5 +609,19 @@ mod tests {
             load_schema(&assets, "nope").unwrap_err(),
             "no such schema: schemas/nope.json"
         );
+    }
+
+    #[test]
+    fn claude_env_strips_session_markers_case_insensitively_on_windows() {
+        let env: Env = [
+            ("ClaudeCode".into(), "1".into()),
+            ("bahia_token".into(), "secret".into()),
+            ("Path".into(), r"C:\Windows\System32".into()),
+        ]
+        .into();
+        let cleaned = claude_env_for(&env, true);
+        assert!(!cleaned.contains_key("ClaudeCode"));
+        assert!(!cleaned.contains_key("bahia_token"));
+        assert_eq!(cleaned.get("Path").map(String::as_str), Some(r"C:\Windows\System32"));
     }
 }

@@ -11,21 +11,33 @@
 //! Threads stand in for Python's event loop: one accepts connections, one per connection does its handshake and then
 //! carries its messages both ways, and one per session reads its pty.
 
+#[cfg(unix)]
+mod unix;
+#[cfg(any(windows, test))]
+mod win_fmt;
+#[cfg(windows)]
+mod windows;
+
+#[cfg(unix)]
+use unix as sys;
+#[cfg(windows)]
+use windows as sys;
+
 use std::collections::{HashMap, VecDeque};
 use std::fmt;
 use std::fs;
-use std::io::{self, Write};
+use std::io;
 use std::net::{TcpListener, TcpStream};
-use std::os::fd::{AsRawFd, FromRawFd, OwnedFd, RawFd};
-use std::os::unix::net::UnixStream;
-use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU16, AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard, RwLock, RwLockReadGuard};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
+
+use sys::{
+    Pty, PtyReader, WakeRead, WakeWrite, drain, poll_listener_or_wake, poll_stream_or_wake, spawn_pty, wake, wake_pair,
+};
 
 use regex::Regex;
 use serde_json::{Value, json};
@@ -180,17 +192,6 @@ fn saved_size(path: &Path) -> Option<Size> {
     Size::valid(saved.get("rows"), saved.get("cols"))
 }
 
-fn set_size(fd: RawFd, size: &Size) {
-    let winsize = libc::winsize {
-        ws_row: size.rows(),
-        ws_col: size.cols(),
-        ws_xpixel: 0,
-        ws_ypixel: 0,
-    };
-    // SAFETY: TIOCSWINSZ reads one winsize, which lives for the call.
-    unsafe { libc::ioctl(fd, libc::TIOCSWINSZ, &winsize) };
-}
-
 // Small helpers ---------------------------------------------------------------------------------------------------------
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -199,35 +200,6 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
 
 fn read_lock<T>(lock: &RwLock<T>) -> RwLockReadGuard<'_, T> {
     lock.read().unwrap_or_else(|p| p.into_inner())
-}
-
-/// Waits until one of `fds` is ready for what it asks, or `timeout` passes; the events each one got.
-fn wait(fds: &[(RawFd, i16)], timeout: Option<Duration>) -> Vec<i16> {
-    let mut polled: Vec<libc::pollfd> = fds
-        .iter()
-        .map(|&(fd, events)| libc::pollfd { fd, events, revents: 0 })
-        .collect();
-    let millis = timeout.map_or(-1, |t| t.as_millis().min(i32::MAX as u128) as i32);
-    // SAFETY: `polled` holds `fds.len()` pollfd structs for the call.
-    unsafe { libc::poll(polled.as_mut_ptr(), polled.len() as libc::nfds_t, millis) };
-    polled.iter().map(|p| p.revents).collect()
-}
-
-/// A pair of connected sockets that never block: one end wakes a thread waiting on the other.
-fn wake_pair() -> io::Result<(UnixStream, UnixStream)> {
-    let (read, write) = UnixStream::pair()?;
-    read.set_nonblocking(true)?;
-    write.set_nonblocking(true)?;
-    Ok((read, write))
-}
-
-fn wake(stream: &UnixStream) {
-    let _ = (&*stream).write(&[1]); // a full buffer still wakes
-}
-
-fn drain(stream: &UnixStream) {
-    let mut sink = [0; 64];
-    while matches!(io::Read::read(&mut &*stream, &mut sink), Ok(n) if n > 0) {}
 }
 
 /// `hmac.compare_digest`: as long whatever the two hold.
@@ -261,7 +233,7 @@ enum Out {
 /// A page attached to a session: its queue, and the socket that wakes its thread.
 struct Client {
     out: Sender<Out>,
-    wake: UnixStream,
+    wake: WakeWrite,
 }
 
 impl Client {
@@ -354,15 +326,7 @@ impl State {
 
 struct Session {
     key: String,
-    child: Mutex<Child>,
-    pid: u32,
-    /// The pty. `None` once the session ended: whoever writes to it holds the read lock, so it is never closed under
-    /// them.
-    master: RwLock<Option<OwnedFd>>,
-    /// The pty's number, for the reader's `poll` alone: it reads through `master`.
-    master_fd: RawFd,
-    /// Wakes the reader when the session ends.
-    wake: UnixStream,
+    pty: Pty,
     state: Mutex<State>,
 }
 
@@ -371,48 +335,14 @@ impl Session {
         lock(&self.state).closed
     }
 
-    fn set_size(&self, size: &Size) {
-        if let Some(master) = read_lock(&self.master).as_ref() {
-            set_size(master.as_raw_fd(), size);
-        }
-    }
-
     fn resize(&self, size: Size) {
-        self.set_size(&size);
+        self.pty.resize(size.rows(), size.cols());
         lock(&self.state).resized(size);
-        // No controlling terminal, so tell the process group about the new size ourselves.
-        self.signal_group(libc::SIGWINCH);
-    }
-
-    fn signal_group(&self, signal: libc::c_int) {
-        if !matches!(lock(&self.child).try_wait(), Ok(None)) {
-            return; // already exited: macOS answers EPERM for a group whose leader is gone
-        }
-        // SAFETY: killpg only sends a signal; a group that exited since the check answers ESRCH, which is fine.
-        unsafe { libc::killpg(self.pid as libc::pid_t, signal) };
     }
 
     /// `_type`: everything is written unless the session ends first.
-    fn type_in(&self, mut data: &[u8]) -> io::Result<()> {
-        while !data.is_empty() && !self.closed() {
-            let written = {
-                let master = read_lock(&self.master);
-                let Some(master) = master.as_ref() else { return Ok(()) };
-                // SAFETY: writes `data.len()` bytes from `data` to an open descriptor.
-                unsafe { libc::write(master.as_raw_fd(), data.as_ptr().cast(), data.len()) }
-            };
-            if written < 0 {
-                let e = io::Error::last_os_error();
-                match e.kind() {
-                    io::ErrorKind::WouldBlock => thread::sleep(Duration::from_millis(10)),
-                    io::ErrorKind::Interrupted => {}
-                    _ => return Err(e),
-                }
-                continue;
-            }
-            data = &data[written as usize..];
-        }
-        Ok(())
+    fn type_in(&self, data: &[u8]) -> io::Result<()> {
+        self.pty.write_all(data, &|| self.closed())
     }
 
     /// A page attaches: it gets the replay (and the end, if the session ended meanwhile). Whether the buffer lost the
@@ -442,37 +372,15 @@ impl Session {
             }
             state.closed = true;
         }
-        // Hang up first: claude does not exit on SIGHUP while its terminal is still open and unread, and can get stuck
-        // exiting even after SIGKILL.
-        drop(self.master.write().unwrap_or_else(|p| p.into_inner()).take());
+        self.pty.hang_up();
         for client in lock(&self.state).clients.values() {
             client.send(Out::End);
         }
-        wake(&self.wake);
         true
     }
 
     fn end_process(&self) {
-        for signal in [libc::SIGHUP, libc::SIGKILL] {
-            self.signal_group(signal);
-            if self.exits_within(SIGNAL_WAIT) {
-                return;
-            }
-        }
-        eprintln!("[bahia] terminal process {} did not exit", self.pid);
-    }
-
-    fn exits_within(&self, timeout: Duration) -> bool {
-        let deadline = Instant::now() + timeout;
-        loop {
-            if !matches!(lock(&self.child).try_wait(), Ok(None)) {
-                return true;
-            }
-            if Instant::now() >= deadline {
-                return false;
-            }
-            thread::sleep(Duration::from_millis(10));
-        }
+        self.pty.end_process();
     }
 }
 
@@ -510,7 +418,7 @@ struct Inner {
 
 pub(crate) struct TerminalServer {
     inner: Arc<Inner>,
-    accepting: Mutex<Option<(UnixStream, JoinHandle<()>)>>,
+    accepting: Mutex<Option<(WakeWrite, JoinHandle<()>)>>,
 }
 
 impl TerminalServer {
@@ -692,15 +600,9 @@ impl Inner {
         open_session(&lock(&self.sessions), key).is_some()
     }
 
-    fn accept(self: Arc<Self>, listener: &TcpListener, stopped: &UnixStream) {
+    fn accept(self: Arc<Self>, listener: &TcpListener, stopped: &WakeRead) {
         loop {
-            wait(
-                &[
-                    (listener.as_raw_fd(), libc::POLLIN),
-                    (stopped.as_raw_fd(), libc::POLLIN),
-                ],
-                None,
-            );
+            poll_listener_or_wake(listener, stopped);
             if self.stopping.load(Ordering::SeqCst) {
                 return;
             }
@@ -816,74 +718,19 @@ impl Inner {
         if self.stopping.load(Ordering::SeqCst) {
             return Err(io::Error::other("the terminal server has stopped"));
         }
-        let (mut master, mut slave) = (0, 0);
-        // SAFETY: openpty writes two descriptors; the other arguments may be null.
-        let opened = unsafe {
-            libc::openpty(
-                &mut master,
-                &mut slave,
-                std::ptr::null_mut(),
-                std::ptr::null_mut(),
-                std::ptr::null_mut(),
-            )
-        };
-        if opened != 0 {
-            return Err(io::Error::last_os_error());
-        }
-        // SAFETY: openpty just opened both, and nothing else owns them.
-        let (master, slave) = unsafe { (OwnedFd::from_raw_fd(master), OwnedFd::from_raw_fd(slave)) };
-        for fd in [&master, &slave] {
-            // SAFETY: fcntl on descriptors we own. Neither is inherited, as Python's `os.openpty` makes them.
-            unsafe { libc::fcntl(fd.as_raw_fd(), libc::F_SETFD, libc::FD_CLOEXEC) };
-        }
         let size = lock(&self.size).clone();
-        set_size(master.as_raw_fd(), &size);
-        // What can fail before the process starts, so a failure never leaves one running that no session holds.
-        // SAFETY: fcntl on a descriptor we own.
-        let nonblocking = unsafe {
-            let flags = libc::fcntl(master.as_raw_fd(), libc::F_GETFL);
-            flags != -1 && libc::fcntl(master.as_raw_fd(), libc::F_SETFL, flags | libc::O_NONBLOCK) != -1
-        };
-        if !nonblocking {
-            return Err(io::Error::last_os_error());
-        }
-        let (woken, wake) = wake_pair()?;
         let mut env = claude_env(&self.environ);
         env.extend(launch.env);
         env.insert("TERM".into(), "xterm-256color".into());
         env.insert("COLORTERM".into(), "truecolor".into());
-        let mut command = Command::new(launch.argv.first().map_or("", String::as_str));
-        command
-            .args(launch.argv.iter().skip(1))
-            .current_dir(&launch.cwd)
-            .env_clear()
-            .envs(&env)
-            .stdin(Stdio::from(slave.try_clone()?))
-            .stdout(Stdio::from(slave.try_clone()?))
-            .stderr(Stdio::from(slave));
-        // SAFETY: setsid is async-signal-safe. A session of its own, with no controlling terminal (no TIOCSCTTY).
-        unsafe {
-            command.pre_exec(|| {
-                if libc::setsid() == -1 {
-                    Err(io::Error::last_os_error())
-                } else {
-                    Ok(())
-                }
-            });
-        }
-        let child = command.spawn()?;
-        drop(command); // closes our copies of the slave
+        let (pty, reader) = spawn_pty(&launch.argv, &launch.cwd, &env, size.rows(), size.cols())?;
         let session = Arc::new(Session {
             key: key.to_string(),
-            pid: child.id(),
-            child: Mutex::new(child),
-            master_fd: master.as_raw_fd(),
-            master: RwLock::new(Some(master)),
-            wake,
+            pty,
             state: Mutex::new(State::new(size)),
         });
         let (inner, reading) = (Arc::clone(self), Arc::clone(&session));
-        if let Err(e) = thread::Builder::new().spawn(move || inner.read_pty(&reading, &woken)) {
+        if let Err(e) = thread::Builder::new().spawn(move || inner.read_pty(&reading, reader)) {
             // Out of threads, say: with no reader nothing would see it end, so it is ended now and never listed.
             session.hang_up();
             session.end_process();
@@ -898,35 +745,17 @@ impl Inner {
     }
 
     /// The session's reader: what the process writes goes to the buffer and the pages, until it closes its end.
-    fn read_pty(&self, session: &Arc<Session>, woken: &UnixStream) {
-        let mut chunk = vec![0; 65536];
-        loop {
-            wait(
-                &[(session.master_fd, libc::POLLIN), (woken.as_raw_fd(), libc::POLLIN)],
-                None,
-            );
-            let read = {
-                let master = read_lock(&session.master);
-                let Some(master) = master.as_ref() else { return }; // ended elsewhere
-                // SAFETY: reads at most `chunk.len()` bytes into `chunk` from an open descriptor.
-                unsafe { libc::read(master.as_raw_fd(), chunk.as_mut_ptr().cast(), chunk.len()) }
-            };
-            if read < 0 {
-                match io::Error::last_os_error().kind() {
-                    io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted => continue,
-                    _ => {} // EIO: the process closed its end
-                }
-            }
-            if read <= 0 {
-                self.finish(session);
-                return;
-            }
+    fn read_pty(&self, session: &Arc<Session>, reader: PtyReader) {
+        session.pty.read_loop(reader, |chunk| {
             let mut state = lock(&session.state);
             if state.closed {
-                return;
+                return false;
             }
-            state.received(&chunk[..read as usize], self.buffer);
-        }
+            state.received(chunk, self.buffer);
+            true
+        });
+        // `reader` is already dropped here before `finish` calls `hang_up` (avoiding ConPTY's close deadlock).
+        self.finish(session);
     }
 
     /// `_finish`: the pty hung up, the pages told, the process ended, the key freed, and `on_exit` called.
@@ -1137,13 +966,12 @@ struct Page {
     inner: Arc<Inner>,
     session: Arc<Session>,
     queued: Receiver<Out>,
-    woken: UnixStream,
+    woken: WakeRead,
     redraw: bool,
 }
 
 impl Page {
     fn run(mut self, ws: &mut WebSocket<TcpStream>) {
-        let socket = ws.get_ref().as_raw_fd();
         let keepalive = self.inner.keepalive;
         let mut next_ping = Instant::now() + keepalive;
         let mut ping: Option<(Vec<u8>, Instant)> = None;
@@ -1191,11 +1019,7 @@ impl Page {
                 }
                 continue;
             }
-            let events = libc::POLLIN | if pending { libc::POLLOUT } else { 0 };
-            wait(
-                &[(socket, events), (self.woken.as_raw_fd(), libc::POLLIN)],
-                Some(deadline - now),
-            );
+            poll_stream_or_wake(ws.get_ref(), pending, &self.woken, deadline - now);
             drain(&self.woken);
             loop {
                 let message = match ws.read() {
@@ -1255,5 +1079,64 @@ fn written(result: Result<(), WsError>) -> bool {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests;
+
+#[cfg(all(test, windows))]
+mod windows_tests {
+    use std::time::{Duration, Instant};
+
+    use serde_json::json;
+    use tungstenite::Message;
+    use tungstenite::client::IntoClientRequest;
+    use tungstenite::http::HeaderValue;
+
+    use super::*;
+    use crate::pycompat::process_env;
+
+    #[test]
+    fn conpty_runs_command_streams_output_resizes_and_stops() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = dir.path().to_path_buf();
+        let server = TerminalServer::new(
+            "win-token",
+            8765,
+            0,
+            Box::new(move |_| {
+                Ok(Launch {
+                    argv: vec!["cmd.exe".into(), "/d".into(), "/c".into(), "echo CONPTY_OK".into()],
+                    cwd: cwd.clone(),
+                    env: Env::new(),
+                })
+            }),
+            None,
+            process_env(),
+        );
+        server.start().unwrap();
+        let url = format!("ws://127.0.0.1:{}/term/item-1?token=win-token", server.port());
+        let mut req = url.into_client_request().unwrap();
+        req.headers_mut()
+            .insert("Origin", HeaderValue::from_static("http://127.0.0.1:8765"));
+        let (mut ws, _) = tungstenite::connect(req).unwrap();
+        ws.write(Message::Text(
+            json!({"type": "resize", "rows": 30, "cols": 100}).to_string().into(),
+        ))
+        .unwrap();
+        let mut out = String::new();
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while Instant::now() < deadline {
+            match ws.read() {
+                Ok(Message::Binary(data)) => {
+                    out.push_str(&String::from_utf8_lossy(&data));
+                    if out.contains("CONPTY_OK") {
+                        break;
+                    }
+                }
+                Ok(Message::Close(_)) | Err(_) => break,
+                _ => {}
+            }
+        }
+        server.stop();
+        assert!(out.contains("CONPTY_OK"), "unexpected ConPTY output: {out:?}");
+    }
+}

@@ -7,7 +7,6 @@
 use std::collections::HashSet;
 use std::fmt;
 use std::fs;
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 use std::sync::{LazyLock, Mutex, MutexGuard};
 use std::time::Duration;
@@ -420,13 +419,11 @@ impl Store {
             fs::create_dir_all(parent)?;
         }
         if !path.exists() {
-            fs::OpenOptions::new()
-                .create(true)
-                .append(true)
-                .mode(0o600)
-                .open(path)?;
+            let mut opts = fs::OpenOptions::new();
+            opts.create(true).append(true);
+            crate::platform::open_private_options(&mut opts).open(path)?;
         }
-        fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
+        crate::platform::set_private_file_permissions(path)?;
         let db = Connection::open(path)?;
         // Databases from before local tasks only allowed three kinds: Python rebuilt the table, Rust refuses them
         // (deviation 6), before it changes anything in them.
@@ -1809,7 +1806,11 @@ mod tests {
     #[test]
     fn database_file_is_private_to_the_user() {
         let t = setup();
-        assert_eq!(fs::metadata(&t.path).unwrap().permissions().mode() & 0o777, 0o600);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(fs::metadata(&t.path).unwrap().permissions().mode() & 0o777, 0o600);
+        }
     }
 
     #[test]

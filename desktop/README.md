@@ -1,6 +1,6 @@
 # Bahia Desktop (Tauri v2)
 
-Native, self-contained desktop window for `bahia`, built with [Tauri v2](https://v2.tauri.app/) and the system webview (WKWebView on macOS, WebKitGTK on Linux) — no Chrome or Electron required.
+Native, self-contained desktop window for `bahia`, built with [Tauri v2](https://v2.tauri.app/) and the system webview (WKWebView on macOS, WebView2 on Windows, WebKitGTK on Linux) — no Chrome or Electron required.
 
 ## Why a separate crate?
 
@@ -17,13 +17,23 @@ Native, self-contained desktop window for `bahia`, built with [Tauri v2](https:/
 - Same-origin `_blank` / `window.open` links (such as artifacts) open in a secondary native Bahia window.
 - External `http://` and `https://` links (GitHub PRs, Bitbucket, Slack) open in your default browser; unsafe schemes are blocked.
 
-## Build & install (macOS)
+## Build & install
+
+### macOS
 
 ```bash
 ./desktop/install-desktop.sh
 ```
 
 This builds the release binary and installs `~/Applications/Bahia.app`.
+
+### Windows & Linux
+
+```bash
+cargo build --release --manifest-path desktop/Cargo.toml
+```
+
+On Windows, the built binary is `desktop\target\release\bahia-desktop.exe` (uses the system WebView2 runtime and launches `bahia.exe` detached with no console window).
 
 ## Development & tests
 

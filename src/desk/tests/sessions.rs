@@ -197,12 +197,40 @@ fn a_terminal_opens_your_shell_in_the_tasks_folder() {
     );
 }
 
+#[cfg(unix)]
 #[test]
 fn a_terminal_without_a_shell_in_the_environment_opens_zsh() {
     let t = session_case();
     let item = started(&t);
     let key = open(&t, &item, "terminal", None);
     assert_eq!(argv_of(&t, &key), ["/bin/zsh", "-l"]);
+}
+
+#[test]
+fn windows_terminal_shell_prefers_pwsh_then_powershell_then_comspec() {
+    let env: Env = [("ComSpec".into(), r"C:\Windows\System32\cmd.exe".into())].into();
+    let pwsh = |name: &str| (name == "pwsh").then(|| PathBuf::from(r"C:\Program Files\PowerShell\7\pwsh.exe"));
+    assert_eq!(
+        crate::desk::tasks::terminal_shell_argv(&env, true, &pwsh),
+        vec![r"C:\Program Files\PowerShell\7\pwsh.exe", "-NoLogo"]
+    );
+    let ps = |name: &str| {
+        (name == "powershell").then(|| PathBuf::from(r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"))
+    };
+    assert_eq!(
+        crate::desk::tasks::terminal_shell_argv(&env, true, &ps),
+        vec![r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe", "-NoLogo"]
+    );
+    assert_eq!(
+        crate::desk::tasks::terminal_shell_argv(&env, true, &|_| None),
+        vec![r"C:\Windows\System32\cmd.exe"]
+    );
+    let mut with_shell = env.clone();
+    with_shell.insert("SHELL".into(), r"C:\Program Files\Git\bin\bash.exe".into());
+    assert_eq!(
+        crate::desk::tasks::terminal_shell_argv(&with_shell, true, &pwsh),
+        vec![r"C:\Program Files\Git\bin\bash.exe", "-l"]
+    );
 }
 
 #[test]

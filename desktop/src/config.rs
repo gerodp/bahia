@@ -25,6 +25,16 @@ pub enum NavigationAction {
     Block,
 }
 
+fn env_get<'a>(env: &'a HashMap<String, String>, name: &str, case_insensitive: bool) -> Option<&'a String> {
+    if let Some(v) = env.get(name) {
+        return Some(v);
+    }
+    if case_insensitive {
+        return env.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map(|(_, v)| v);
+    }
+    None
+}
+
 impl DesktopConfig {
     pub fn from_process() -> Self {
         let args: Vec<String> = std::env::args().skip(1).collect();
@@ -33,8 +43,7 @@ impl DesktopConfig {
     }
 
     pub fn parse(args: &[String], env: &HashMap<String, String>) -> Self {
-        let mut port = env
-            .get("BAHIA_PORT")
+        let mut port = env_get(env, "BAHIA_PORT", cfg!(windows))
             .and_then(|v| v.parse::<u16>().ok())
             .filter(|&p| p > 0)
             .unwrap_or(DEFAULT_PORT);
@@ -56,7 +65,9 @@ impl DesktopConfig {
             }
         }
 
-        let binary = env.get("BAHIA_BIN").filter(|v| !v.is_empty()).map(PathBuf::from);
+        let binary = env_get(env, "BAHIA_BIN", cfg!(windows))
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from);
         let data_dir = resolve_data_dir(env);
 
         Self { port, binary, data_dir }
@@ -73,12 +84,23 @@ pub fn desk_url(port: u16) -> Url {
 }
 
 /// Resolve the data folder the same way the core `bahia` binary does.
-pub fn resolve_data_dir(env: &HashMap<String, String>) -> PathBuf {
-    if let Some(data) = env.get("BAHIA_DATA").filter(|v| !v.is_empty()) {
+pub fn resolve_data_dir_for(env: &HashMap<String, String>, windows: bool) -> PathBuf {
+    if let Some(data) = env_get(env, "BAHIA_DATA", windows).filter(|v| !v.is_empty()) {
         return PathBuf::from(data);
     }
-    if let Some(xdg) = env.get("XDG_DATA_HOME").filter(|v| !v.is_empty()) {
+    if let Some(xdg) = env_get(env, "XDG_DATA_HOME", windows).filter(|v| !v.is_empty()) {
         return PathBuf::from(xdg).join("bahia");
+    }
+    if windows {
+        if let Some(local) = env_get(env, "LOCALAPPDATA", true).filter(|v| !v.is_empty()) {
+            return PathBuf::from(local).join("bahia");
+        }
+        let home = env_get(env, "USERPROFILE", true)
+            .or_else(|| env_get(env, "HOME", true))
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from(r"C:\"));
+        return home.join("AppData").join("Local").join("bahia");
     }
     let home = env
         .get("HOME")
@@ -88,15 +110,22 @@ pub fn resolve_data_dir(env: &HashMap<String, String>) -> PathBuf {
     home.join(".local").join("share").join("bahia")
 }
 
-/// Find the `bahia` CLI binary: explicit `BAHIA_BIN` override, then a sibling `bahia` bundled
-/// inside `Bahia.app/Contents/MacOS/bahia`, then `~/.cargo/bin/bahia`, then `PATH`.
-pub fn resolve_binary(
+/// Resolve the data folder the same way the core `bahia` binary does.
+pub fn resolve_data_dir(env: &HashMap<String, String>) -> PathBuf {
+    resolve_data_dir_for(env, cfg!(windows))
+}
+
+/// Find the `bahia` CLI binary for the given platform: explicit `BAHIA_BIN` override, then a sibling
+/// bundled binary, then `~/.cargo/bin/bahia(.exe)`, then `PATH`.
+pub fn resolve_binary_for(
     configured: Option<&Path>,
     bundled: Option<&Path>,
     home: Option<&Path>,
     path_env: Option<&str>,
+    windows: bool,
     exists: &dyn Fn(&Path) -> bool,
 ) -> Option<PathBuf> {
+    let bin_name = if windows { "bahia.exe" } else { "bahia" };
     if let Some(path) = configured
         && exists(path)
     {
@@ -108,20 +137,42 @@ pub fn resolve_binary(
         return Some(path.to_path_buf());
     }
     if let Some(home) = home {
-        let cargo_bin = home.join(".cargo").join("bin").join("bahia");
+        let cargo_bin = home.join(".cargo").join("bin").join(bin_name);
         if exists(&cargo_bin) {
             return Some(cargo_bin);
         }
     }
     if let Some(paths) = path_env {
-        for dir in std::env::split_paths(paths) {
-            let candidate = dir.join("bahia");
+        let dirs: Vec<PathBuf> = if windows {
+            paths
+                .split(';')
+                .map(|d| d.trim_matches('"'))
+                .filter(|d| !d.is_empty())
+                .map(PathBuf::from)
+                .collect()
+        } else {
+            paths.split(':').filter(|d| !d.is_empty()).map(PathBuf::from).collect()
+        };
+        for dir in dirs {
+            let candidate = dir.join(bin_name);
             if exists(&candidate) {
                 return Some(candidate);
             }
         }
     }
     None
+}
+
+/// Find the `bahia` CLI binary: explicit `BAHIA_BIN` override, then a sibling `bahia` bundled
+/// inside `Bahia.app/Contents/MacOS/bahia`, then `~/.cargo/bin/bahia`, then `PATH`.
+pub fn resolve_binary(
+    configured: Option<&Path>,
+    bundled: Option<&Path>,
+    home: Option<&Path>,
+    path_env: Option<&str>,
+    exists: &dyn Fn(&Path) -> bool,
+) -> Option<PathBuf> {
+    resolve_binary_for(configured, bundled, home, path_env, cfg!(windows), exists)
 }
 
 /// Whether `url` targets the local bahia server on `port`.
@@ -365,5 +416,39 @@ mod tests {
                 "/Users/dev/.cargo/bin/bahia",
             ]
         );
+    }
+
+    #[test]
+    fn resolves_windows_data_dir_and_binary() {
+        let env = env_of(&[
+            ("UserProfile", r"C:\Users\dev"),
+            ("LocalAppData", r"C:\Users\dev\AppData\Local"),
+        ]);
+        assert_eq!(
+            resolve_data_dir_for(&env, true),
+            PathBuf::from(r"C:\Users\dev\AppData\Local").join("bahia")
+        );
+
+        let cargo_exe = Path::new(r"C:\Users\dev").join(".cargo").join("bin").join("bahia.exe");
+        let found = resolve_binary_for(
+            None,
+            None,
+            Some(Path::new(r"C:\Users\dev")),
+            Some(r"C:\Windows;C:\Tools"),
+            true,
+            &|p| p == cargo_exe,
+        );
+        assert_eq!(found, Some(cargo_exe));
+
+        let path_exe = Path::new(r"C:\Tools").join("bahia.exe");
+        let found = resolve_binary_for(
+            None,
+            None,
+            Some(Path::new(r"C:\Users\dev")),
+            Some(r"C:\Windows;C:\Tools"),
+            true,
+            &|p| p == path_exe,
+        );
+        assert_eq!(found, Some(path_exe));
     }
 }

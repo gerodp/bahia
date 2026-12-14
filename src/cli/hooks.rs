@@ -8,7 +8,6 @@
 
 use std::error::Error;
 use std::io::{self, ErrorKind};
-use std::os::unix::fs::OpenOptionsExt;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
@@ -410,6 +409,18 @@ fn clustered(token: &str) -> Option<&'static str> {
     None
 }
 
+/// Convert a Git Bash drive path (`/c/Users/...`) to `C:/Users/...` when the workdir uses Windows drive paths.
+fn git_bash_to_windows(path: &str) -> String {
+    let bytes = path.as_bytes();
+    if bytes.len() >= 3 && bytes[0] == b'/' && bytes[1].is_ascii_alphabetic() && bytes[2] == b'/' {
+        return format!("{}:/{}", (bytes[1] as char).to_ascii_uppercase(), &path[3..]);
+    }
+    if bytes.len() == 2 && bytes[0] == b'/' && bytes[1].is_ascii_alphabetic() {
+        return format!("{}:/", (bytes[1] as char).to_ascii_uppercase());
+    }
+    path.to_string()
+}
+
 /// Why a task's session may not write this file, or None when it may.
 ///
 /// Any file in its working directory is its own (part of the change, or in .bahia-artifacts/ for the person), and
@@ -426,15 +437,28 @@ pub(crate) fn artifact_write_decision(
     if !DOCUMENT_SUFFIXES.contains(&py_path_suffix(file_path).to_lowercase().as_str()) {
         return None;
     }
+    let windows_paths = cfg!(windows) || crate::platform::is_windows_drive_path(workdir);
+    let file_path_norm = if windows_paths {
+        git_bash_to_windows(file_path)
+    } else {
+        file_path.to_string()
+    };
     let resolve = |path: &str| resolve_lenient(Path::new(&py_pure_path(path)), cwd);
     // An absolute path stays itself.
-    let target = resolve_lenient(&Path::new(&py_pure_path(workdir)).join(file_path), cwd);
+    let target = if file_path_norm.starts_with('/') || crate::platform::is_windows_drive_path(&file_path_norm) {
+        resolve_lenient(Path::new(&py_pure_path(&file_path_norm)), cwd)
+    } else {
+        resolve_lenient(&Path::new(&py_pure_path(workdir)).join(&file_path_norm), cwd)
+    };
     let folders = [
         resolve(workdir),
         resolve(library),
         resolve(&claude_dir.to_string_lossy()),
     ];
-    if folders.iter().any(|folder| target.starts_with(folder)) {
+    if folders
+        .iter()
+        .any(|folder| crate::platform::path_within(&target, folder))
+    {
         return None;
     }
     Some(format!(
@@ -673,12 +697,9 @@ pub(super) fn slack_send_guard(spec_path: &str, io: &mut Io) -> i32 {
         }
         // Python's `path.with_name(path.name + ".used")`: the same file, for a path that names one it could read.
         let used = format!("{spec_path}.used");
-        match std::fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&used)
-        {
+        let mut opts = std::fs::OpenOptions::new();
+        opts.write(true).create_new(true);
+        match crate::platform::open_private_options(&mut opts).open(&used) {
             Ok(_) => Ok(None),
             Err(e) if e.kind() == ErrorKind::AlreadyExists => {
                 Ok(Some("Slack send tool may only be called once".into()))
@@ -1279,6 +1300,50 @@ mod tests {
     }
 
     #[test]
+    fn artifact_guard_handles_windows_drive_paths_and_git_bash_paths() {
+        let workdir = r"C:\Users\dev\work\task-1";
+        let library = r"C:\Users\dev\AppData\Local\bahia\artifacts\alpha";
+        let claude = Path::new(r"C:\Users\dev\.claude");
+        let cwd = Path::new(workdir);
+        // Same folder with different casing, forward slashes, or Git Bash /c/... style.
+        assert_eq!(
+            artifact_write_decision(
+                &json!(r"c:\users\dev\work\task-1\.bahia-artifacts\plan.md"),
+                workdir,
+                library,
+                claude,
+                cwd
+            ),
+            None
+        );
+        assert_eq!(
+            artifact_write_decision(
+                &json!("/c/Users/dev/work/task-1/.bahia-artifacts/plan.md"),
+                workdir,
+                library,
+                claude,
+                cwd
+            ),
+            None
+        );
+        assert_eq!(
+            artifact_write_decision(
+                &json!(r"C:\Users\dev\AppData\Local\bahia\artifacts\alpha\notes.md"),
+                workdir,
+                library,
+                claude,
+                cwd
+            ),
+            None
+        );
+        // Outside working directory must still be denied.
+        let denied = artifact_write_decision(&json!(r"C:\Temp\leak.md"), workdir, library, claude, cwd);
+        assert!(denied.is_some(), "expected denial for C:\\Temp\\leak.md");
+        let denied_bash = artifact_write_decision(&json!("/c/Temp/leak.md"), workdir, library, claude, cwd);
+        assert!(denied_bash.is_some(), "expected denial for /c/Temp/leak.md");
+    }
+
+    #[test]
     fn the_hook_denies_a_write_and_lets_other_tools_through() {
         let g = guard();
         let env: Env = [("CLAUDE_CONFIG_DIR".to_string(), text(g.claude.clone()))].into();
@@ -1611,9 +1676,12 @@ mod tests {
             second["permissionDecisionReason"],
             "Slack send tool may only be called once"
         );
-        let used = std::fs::metadata(format!("{spec}.used")).unwrap();
-        use std::os::unix::fs::PermissionsExt;
-        assert_eq!(used.permissions().mode() & 0o777, 0o600);
+        #[cfg(unix)]
+        {
+            let used = std::fs::metadata(format!("{spec}.used")).unwrap();
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(used.permissions().mode() & 0o777, 0o600);
+        }
     }
 
     #[test]

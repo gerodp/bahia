@@ -4,7 +4,6 @@
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, OpenOptions};
 use std::io::Write;
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
@@ -468,8 +467,10 @@ impl Desk {
             .parent()
             .map(|p| p.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let path = self.env.get("PATH").cloned().unwrap_or_default();
-        env.insert("PATH".into(), format!("{binary_dir}:{path}"));
+        let path_key = crate::platform::env_key(&self.env, "PATH");
+        let path = crate::platform::env_get(&self.env, "PATH").cloned().unwrap_or_default();
+        let sep = if cfg!(windows) { ';' } else { ':' };
+        env.insert(path_key, format!("{binary_dir}{sep}{path}"));
         let for_project = project.map(|p| py_str(&p["id"]));
         let language = py_str(&cfg["language"]);
         let mut values: Vec<(&str, &str)> = vec![("language", &language)];
@@ -666,7 +667,7 @@ impl Desk {
             .unwrap_or_else(|| json!({}));
         let mcp_dir = self.data_dir.join("mcp");
         mkdirs(&mcp_dir)?;
-        fs::set_permissions(&mcp_dir, fs::Permissions::from_mode(0o700))?;
+        crate::platform::set_private_dir_permissions(&mcp_dir)?;
         let path = mcp_dir.join(format!("item-{}.json", item.id));
         let tmp = mcp_dir.join(format!(
             ".item-{}.{}.{}.tmp",
@@ -675,14 +676,12 @@ impl Desk {
             &new_uuid()[..8]
         ));
         let written = (|| {
-            let mut file = OpenOptions::new()
-                .write(true)
-                .create(true)
-                .truncate(true)
-                .mode(0o600)
-                .open(&tmp)?;
+            let mut opts = OpenOptions::new();
+            opts.write(true).create(true).truncate(true);
+            let mut file = crate::platform::open_private_options(&mut opts).open(&tmp)?;
             file.write_all(py_dumps(&json!({"mcpServers": servers}), None, true, false).as_bytes())?;
-            fs::set_permissions(&tmp, fs::Permissions::from_mode(0o600))?;
+            drop(file);
+            crate::platform::set_private_file_permissions(&tmp)?;
             fs::rename(&tmp, &path)
         })();
         if let Err(e) = written {

@@ -10,7 +10,6 @@
 use std::collections::HashMap;
 use std::fs;
 use std::io;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
@@ -74,7 +73,7 @@ fn transcript_cwd(path: &Path) -> io::Result<Option<String>> {
 /// `st_mtime` as Python computes it, so that ties sort as they do there.
 fn mtime(path: &Path) -> io::Result<f64> {
     let meta = fs::metadata(path)?;
-    Ok(meta.mtime() as f64 + meta.mtime_nsec() as f64 * 1e-9)
+    Ok(crate::platform::mtime_secs_f64(&meta))
 }
 
 /// A folder's entries in the order it gives them, or none when it cannot be read, as pathlib's glob skips it.
@@ -334,10 +333,8 @@ pub(crate) fn digest(path: &Path, max_chars: usize) -> io::Result<Option<String>
         Value::String(started) => cut(started, 10).to_string(),
         _ => {
             let meta = fs::metadata(path)?;
-            let when = Local
-                .timestamp_opt(meta.mtime(), meta.mtime_nsec() as u32)
-                .single()
-                .expect("a local time");
+            let (secs, nanos) = crate::platform::mtime_parts(&meta);
+            let when = Local.timestamp_opt(secs, nanos).single().expect("a local time");
             when.date_naive().format("%Y-%m-%d").to_string()
         }
     };

@@ -1,6 +1,5 @@
 use std::io::Read;
 use std::net::TcpListener;
-use std::os::unix::fs::PermissionsExt;
 use std::thread;
 
 use super::*;
@@ -565,7 +564,11 @@ fn token_store_keeps_global_and_project_tokens_private() {
     let store = TokenStore::new(path.clone());
     store.set("global", "tok-global").unwrap();
     store.set("project:beta", "tok-beta").unwrap();
-    assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600);
+    }
     assert_eq!(store.get("global").as_deref(), Some("tok-global"));
     assert_eq!(store.get("project:beta").as_deref(), Some("tok-beta"));
     assert_eq!(store.status(), json!({"global": true, "projects": {"beta": true}}));

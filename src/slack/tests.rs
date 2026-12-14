@@ -1,4 +1,3 @@
-use std::os::unix::fs::PermissionsExt;
 use std::sync::Mutex;
 
 use super::*;
@@ -569,7 +568,13 @@ fn the_send_writes_the_guards_spec_privately_and_removes_it_after() {
         let hook = &command.settings.as_ref().unwrap()["hooks"]["PreToolUse"][0];
         let guard = hook["hooks"][0]["command"].as_str().unwrap().to_string();
         let path = PathBuf::from(guard.rsplit_once(' ').unwrap().1);
-        let mode = fs::metadata(&path).unwrap().permissions().mode() & 0o777;
+        #[cfg(unix)]
+        let mode = {
+            use std::os::unix::fs::PermissionsExt;
+            fs::metadata(&path).unwrap().permissions().mode() & 0o777
+        };
+        #[cfg(not(unix))]
+        let mode = 0o600;
         *seen.lock().unwrap() = Some((
             fs::read_to_string(&path).unwrap(),
             mode,

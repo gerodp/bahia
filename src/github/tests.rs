@@ -1520,6 +1520,7 @@ fn create_issue_posts_json_via_gh_api() {
 
 /// Python replaces `checkout` to plant the link; here the fake git's worktree brings it, as a pull request's
 /// committed link would.
+#[cfg(unix)]
 #[test]
 fn prepare_pr_strips_committed_symlinked_artifacts_dir() {
     let dir = tempfile::tempdir().unwrap();

@@ -14,7 +14,7 @@ PR code, descriptions, comments and issue threads are written by other people. b
 - **A task from another app is not started.** What `bahia mcp` receives may be anyone's text (an app that turns an email into a task). Such a task's session starts with no first message and is told neither its title nor its description, only `Task #N`: you read them on the desk, as text, and pass on what you choose. The server has two tools, to list the projects and to create a task, and publishes nothing; it cannot open a session. The sessions you add to such a task know it as `Task #N` too.
 - **The terminal keeps the same limits.** The first time you open an item, Claude Code asks whether you trust its checkout. That decision is yours, and Claude Code remembers it. The resumed session keeps the review's limits.
 - **Agents are sessions of their own.** When bahia starts `claude`, it drops the markers a running Claude Code session sets for its children, so starting bahia from inside Claude Code does not turn off the agents' transcripts.
-- **Your data stays on your machine.** The database, mirrors and checkouts live in `~/.local/share/bahia` (`$XDG_DATA_HOME`, or `$BAHIA_DATA`), with the database readable by you only. A finished item keeps its checkout for seven days so its session can be reopened. After that it is removed, and it is checked out again if you open the terminal.
+- **Your data stays on your machine.** The database, mirrors and checkouts live in `~/.local/share/bahia` on macOS/Linux or `%LOCALAPPDATA%\bahia` on Windows (`$XDG_DATA_HOME`, or `$BAHIA_DATA`), private to your user (mode `0600`/`0700` on Unix, user-profile NTFS ACLs on Windows). A finished item keeps its checkout for seven days so its session can be reopened. After that it is removed, and it is checked out again if you open the terminal.
 
 ## What it does not protect you from
 
@@ -30,6 +30,6 @@ PR code, descriptions, comments and issue threads are written by other people. b
 
 ## What stays on your machine
 
-- **Data:** the database, mirrors, checkouts, memory, the artifacts library and the Bitbucket token live in `~/.local/share/bahia` (`$XDG_DATA_HOME`, or `$BAHIA_DATA`). Settings and your skills live in `~/.config/bahia` (`$XDG_CONFIG_HOME`, or `$BAHIA_CONFIG` for the file).
+- **Data:** the database, mirrors, checkouts, memory, the artifacts library and the Bitbucket token live in `~/.local/share/bahia` (or `%LOCALAPPDATA%\bahia` on Windows; overridden by `$XDG_DATA_HOME` or `$BAHIA_DATA`). Settings and your skills live in `~/.config/bahia` (or `%APPDATA%\bahia` on Windows; overridden by `$XDG_CONFIG_HOME` or `$BAHIA_CONFIG` for the file).
 - **Usage tracking:** the desk records how it is used in `usage.db` beside the database, to help you (or an agent, through `bahia usage`) find friction: event names, counts, durations, costs and flags, never diffs, messages or keystrokes. It is always on, readable by you only, never sent anywhere, and events older than 90 days are deleted. Delete `usage.db` to clear it.
 - **What does leave:** what Claude Code sends to Anthropic when an agent or session runs, what `gh` and git fetch and push, and what you publish. The artifacts backup pushes to the remote you set, and nothing else.

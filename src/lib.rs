@@ -12,6 +12,7 @@ pub(crate) mod folders;
 pub(crate) mod github;
 pub(crate) mod mcp;
 pub(crate) mod memory;
+pub(crate) mod platform;
 pub(crate) mod poller;
 pub(crate) mod proc;
 pub(crate) mod projects;
