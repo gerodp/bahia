@@ -1,14 +1,16 @@
 # bahia
 
-**A task-driven Agentic Development Environment, written in Rust.**
-Create a task, and an agent session starts working on it in its own worktree. Review its work with a different model in two clicks. Keep every report, test run and artifact one click away. **Your agents prepare. You decide.**
+**A task-driven Agentic Development Environment for Claude Code, written in Rust.**
+Create a task, and an agent session starts working on it in its own worktree. Launch an adversarial review with a second model in two clicks. Keep every PR review, report and artifact one click away.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![CI](https://github.com/gerodp/bahia/actions/workflows/ci.yml/badge.svg)](https://github.com/gerodp/bahia/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/gerodp/bahia)](https://github.com/gerodp/bahia/releases/latest)
 
-Runs locally on your machine (`127.0.0.1`), with your own Claude Code, `gh` and `git` — as a single Rust binary plus a self-contained native macOS app (`Bahia.app`, Tauri v2). No server, no account, and nothing is posted until you read it, edit it and click.
+Runs locally on `127.0.0.1` on **macOS** (Apple Silicon & Intel, with a signed & notarized native Tauri v2 `Bahia.app`) and **Linux** (`x86_64` prebuilt binary). *Windows is not supported* (sessions run in Unix PTYs). Built **Claude Code first**, with experimental support for the Antigravity CLI. No server, no account, and nothing is posted until you read it, edit it and click.
+
+![bahia board and pull request review](docs/screenshots/board-review.png)
 
 > **Status: early (0.2).** Used every day by its author on macOS. Tasks, GitHub reviews and replies, memory, artifacts and coordination are the core. Slack, Bitbucket Cloud and Antigravity CLI support are experimental: see [what is not done yet](docs/roadmap.md).
 
@@ -18,47 +20,60 @@ Runs locally on your machine (`127.0.0.1`), with your own Claude Code, `gh` and 
 
 Coding agents are good at writing code. What's missing is everything around them: deciding what to work on, keeping track of parallel sessions, reviewing their output critically, and keeping the reports and experiments they produce.
 
-**bahia** treats the **task** as the unit of work, not the chat.
+bahia organizes agent work around tasks and git worktrees rather than standalone chat threads.
 
 | If this sounds familiar | bahia |
 | --- | --- |
 | Five terminals with Claude Code, and you no longer know which one waits for you | A board (and side-by-side mosaic) that moves by itself through Claude Code's hooks. A waiting card says what it waits for: the permission it asks, or the last thing it said. |
 | Setting up a worktree and a branch for every task | Each task gets its own worktree and branch, the way Claude Code makes them, and they go away when the task leaves nothing behind. |
-| Self-review missing obvious flaws | Launch an adversarial review of any task branch in two clicks — using **a different model** from the one that wrote it. |
+| Self-review missing obvious flaws | Launch an adversarial review of any task branch in two clicks — using a second model from the one that wrote it. |
 | The PR review queue that never shrinks | Each pull request arrives already read: risk, verdict, summary, and comments marked **Important** or **Nit** with file and line. The next round reviews only what changed. |
 | Review bots that post noise | Nothing is posted. You save a pending review only you can see, or publish with a second click. |
 | Telling the agent the same preferences again | A memory that learns from your edits, your discards and the tasks you close. You accept each note before any agent reads it. |
-| Outside contributors steering your agent | Reviewers that can only read, rules read from the default branch (never from the pull request), and high-risk paths a pull request cannot talk its way out of. |
+| Outside contributors steering your agent | GitHub/Bitbucket reviewers that can only read, rules read from the default branch (never from the pull request), and high-risk paths a pull request cannot talk its way out of. |
 
 ## Features
 
 ### Task-driven by design
 Every project has a board, feed and expandable Kanban view. Creating a task launches a dedicated agent session in its own git worktree, so the board reflects the real state of your work and every session has a clear goal. View one session at a time or 2–4 side by side in mosaic mode.
 
+![bahia expandable Kanban view](docs/screenshots/kanban-board.png)
+
 ### Fast cross-model adversarial review
-Launch an adversarial review of any task branch in two clicks, run by a **different agent/model** from the one that wrote the code. Cross-model reviews catch noticeably more issues than self-review.
+Launch an adversarial review of any task branch in two clicks, run by a different agent/model from the one that wrote the code. In my experience, cross-model reviews catch edge cases and design gaps that self-review tends to gloss over.
 
 ### Watcher mode (GitHub, Bitbucket, Slack)
-bahia polls watched repositories for open pull requests and issues (plus Slack threads, experimental), and runs a headless, **restricted, read-only** agent to draft a review or reply. Every draft stays local until you edit and publish it — and you can open its session in a terminal to ask follow-up questions.
+bahia polls watched repositories for open pull requests and issues (plus Slack threads, experimental), and runs a headless read-only agent to draft a review or reply. Every draft stays local until you edit and publish it — and you can open its session in a terminal to ask follow-up questions.
 
 ### Project coordinator
 Each project has a long-running coordinator session that triages, splits and creates tasks on the board through the `bahia` CLI, without touching your code itself.
 
-### Artifacts as first-class citizens
+### Built-in artifact viewer and library
 An embedded viewer opens HTML diagrams, Markdown reports, PDFs and SVGs as tabs the moment an agent writes them in `.bahia-artifacts/`. A per-project artifact library (with optional git backup) keeps durable reports, test runs and architecture notes outside your repos.
 
 ### Project memory
 Plain Markdown memory — general, per project and per repository (including Claude Code's own local repo memories) — read first by every agent. bahia proposes new memory notes from your edits and closed tasks, and you approve each one before it is saved.
 
 ### Small, fast and self-contained
-One Rust binary with threads (no async runtime, ~8 ms hook latency, ~25 MB RAM) and an optional native macOS Tauri v2 desktop app (`Bahia.app`) that embeds the CLI inside.
+One Rust binary with threads (no async runtime, lightweight hook execution, small memory footprint) and an optional native macOS Tauri v2 desktop app (`Bahia.app`, WKWebView) that embeds the CLI inside.
 
 ## Supported agents
+
+bahia is built **Claude Code first**. Experimental [Antigravity CLI](https://antigravity.google/docs/cli/reference.md) (`agy`) support lets you run interactive tasks, cross-model review sessions and coordination with a second model.
 
 | Agent | Tasks & worktrees | Cross-model review | Coordination | Headless watcher (PR / issue / Slack) |
 | --- | :---: | :---: | :---: | :---: |
 | [Claude Code](https://code.claude.com) | ✅ | ✅ | ✅ | ✅ |
 | [Antigravity CLI](https://antigravity.google/docs/cli/reference.md) (`agy`) | Experimental | Experimental | Experimental | — |
+
+## How bahia compares
+
+Tools like **Conductor**, **Vibe Kanban** and **Orca** focus primarily on orchestrating parallel coding sessions or worktrees. **bahia** combines that with the rest of an engineer's daily loop in a single local Rust binary:
+
+- **Tasks + incoming team queue in one place:** parallel worktree sessions sit next to read-only PR reviews, GitHub issue drafts and (experimental) Slack drafts — nothing auto-posts.
+- **Built-in artifact viewer & library:** agents drop self-contained HTML diagrams, reports and PDFs that open automatically as tabs and can be saved outside git.
+- **Human-approved learning memory:** every edit or discarded draft can propose a plain-Markdown rule that you explicitly approve before future agents see it.
+- **Zero backend / zero lock-in:** plain SQLite + Markdown on your machine, talking directly to your local `claude` and `gh` CLIs.
 
 ## How it works
 
@@ -79,7 +94,7 @@ bahia serve
 
 ### Requirements
 
-- **macOS or Linux** (sessions run in a pty).
+- **macOS** (Apple Silicon & Intel) or **Linux** (`x86_64` prebuilt; other Unix targets build from source). Windows is not supported.
 - **[Claude Code](https://code.claude.com)** installed and signed in (`claude` on your `PATH`).
 - **`git`**.
 - **For GitHub PRs and issues (optional):** the [GitHub CLI](https://cli.github.com) signed in (`gh auth status`). Without it, bahia still runs local tasks.
@@ -117,15 +132,18 @@ Settings live in `~/.config/bahia/config.json` (managed from the Settings page).
 
 Other useful commands: `bahia restart` stops and restarts the desk detached with open sessions restored; `bahia mcp` exposes an MCP server so another app can create tasks on your desk (see [From another app (MCP)](docs/tasks.md#from-another-app-mcp)).
 
-## What it costs
+## What it costs & Claude Code usage
 
-Every headless review or reply is one `claude -p` run on your own account, and its card shows what it cost. Each run has a spend cap (`agents.max_budget_usd`, 3 USD by default), at most two run in parallel, and issues have a daily quota. Interactive tasks cost whatever you ask of them. See [Configuration](docs/configuration.md).
+Every headless review or reply runs your own local `claude -p` CLI on your account, and each card shows its cost. Each run has a spend cap (`agents.max_budget_usd`, 3 USD by default), at most two run in parallel, and issues have a daily quota. Interactive tasks cost whatever you ask of them. See [Configuration](docs/configuration.md).
+
+bahia does not proxy requests, store API keys, or offer a hosted service — it only invokes the `claude` CLI you already installed and authenticated locally. You are responsible for using your Claude subscription or Anthropic API key in accordance with Anthropic's terms of service (for automated polling in particular, check whether your plan or API billing applies).
 
 ## Security
 
 Pull requests, issues and Slack messages are written by other people, so bahia treats them as untrusted:
 
-- Watcher and review agents start **restricted and read-only** (`--restricted --strict-mcp-config`, `Read,Grep,Glob`); writes are scoped strictly to `.bahia-artifacts/` for PR diagrams.
+- **GitHub and Bitbucket reviews run strictly read-only:** `--restricted --strict-mcp-config --tools Read,Grep,Glob` (no Bash, no WebFetch, no repo MCP config); interactive review sessions may write only inside `.bahia-artifacts/`.
+- **Slack (experimental) splits reading, drafting and sending:** Claude Code's `--restricted` flag drops `claude.ai` connectors, so the Slack scanner runs without `--restricted` in an empty folder with built-in tools disabled (`--tools ""`), only read-only Slack MCP tools allowlisted, and write/send tools blocked via `--disallowedTools`. Reply drafting runs in a separate `--restricted` agent with no Slack access; sending requires a click and is checked by a single-use permit hook (`slack-send-guard`).
 - **Nothing is posted unattended:** every review, comment or reply waits for your click.
 - **No model API keys stored:** your agent CLIs keep their own credentials.
 - **Local-only:** listens on `127.0.0.1` only, with a per-start token required for every write, and agent output is always rendered as text (never raw HTML).
@@ -152,7 +170,9 @@ node --test tests/js/*.test.js     # page logic and scripts (Node 18+, no packag
 scripts/verify.sh                  # full gate: fmt, clippy, tests, JS, e2e and headless Chrome render
 ```
 
-Tests fake `gh`, `git` and `claude`, and use synthetic data only (no network or accounts needed). See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Tests fake `gh`, `git` and `claude`, and use synthetic data only (no network or accounts needed). See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before opening a pull request.
+
+**Why `pycompat.rs` and golden tests exist:** bahia started life as a Python tool and was ported to a single Rust binary while keeping byte-for-byte compatibility on its SQLite schema, hook commands, HTTP API and CLI. `tests/parity/` holds the black-box contract goldens recorded from that migration, and `src/pycompat.rs` preserves those exact behaviors.
 
 With `BAHIA_ASSETS=<checkout>/assets`, the desk reads `assets/` from disk on each request so page, prompt and schema edits need only a reload. `xterm.js` 6.0.0 and `@xterm/addon-fit` 0.11.0 are vendored unmodified under `assets/static/vendor/xterm` (MIT).
 

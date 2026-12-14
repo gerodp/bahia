@@ -6,7 +6,7 @@ rust-version = "1.98"
 license = "MIT"
 description = "Self-contained native Tauri v2 desktop window for bahia."
 repository = "https://github.com/gerodp/bahia"
-homepage = "https://github.com/gerodp/bahia"
+homepage = "https://gerodp.github.io/bahia/"
 
 [lib]
 name = "bahia_desktop"
@@ -23,3 +23,8 @@ tauri-build = { version = "2", features = [] }
 libc = "0.2"
 tauri = { version = "2", features = ["tray-icon", "image-png"] }
 url = "2"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

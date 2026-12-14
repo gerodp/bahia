@@ -7,7 +7,7 @@ license = "MIT"
 description = "A local desk for Claude Code agents: tasks in their own worktrees, pull request reviews and drafted replies, and nothing posted until you click."
 readme = "README.md"
 repository = "https://github.com/gerodp/bahia"
-homepage = "https://github.com/gerodp/bahia"
+homepage = "https://gerodp.github.io/bahia/"
 keywords = ["claude", "agents", "code-review", "git", "cli"]
 categories = ["command-line-utilities", "development-tools"]
 
@@ -34,3 +34,8 @@ signal-hook = "0.4"
 
 [dev-dependencies]
 tempfile = "3"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
