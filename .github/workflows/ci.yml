@@ -3,13 +3,32 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "CODE_OF_CONDUCT.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "LICENSE"
+      - "docs/**"
   pull_request:
+    paths-ignore:
+      - "README.md"
+      - "CODE_OF_CONDUCT.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "LICENSE"
+      - "docs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  rust:
+  verify:
     strategy:
       fail-fast: false
       matrix:
@@ -24,6 +43,12 @@ jobs:
         run: rustup toolchain install || rustup show
       - name: Everything scripts/verify.sh checks
         run: scripts/verify.sh
+      - name: Format, lint and test desktop crate
+        if: runner.os == 'macOS'
+        run: |
+          cargo fmt --manifest-path desktop/Cargo.toml --check
+          cargo clippy --manifest-path desktop/Cargo.toml --locked --all-targets -- -D warnings
+          cargo test --manifest-path desktop/Cargo.toml --locked
       - name: The output of every step that ran
         if: failure()
         run: |
@@ -32,15 +57,3 @@ jobs:
             cat "$f"
             echo "::endgroup::"
           done
-
-  desktop:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install || rustup show
-      - name: Format, lint and test desktop crate
-        run: |
-          cargo fmt --manifest-path desktop/Cargo.toml --check
-          cargo clippy --manifest-path desktop/Cargo.toml --locked --all-targets -- -D warnings
-          cargo test --manifest-path desktop/Cargo.toml --locked
