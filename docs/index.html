@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bahia · Local desk for Claude Code tasks and reviews</title>
-<meta name="description" content="A local desk for working with Claude Code agents: tasks in their own worktrees, pull request reviews and drafted replies, all on one page on your machine. Nothing is posted until you click.">
+<title>bahia · Agent-agnostic local desk for coding tasks and reviews</title>
+<meta name="description" content="An agent-agnostic local desk for working with coding agents: tasks in their own worktrees, pull request reviews, artifacts and drafted replies, all on one page on your machine. Nothing is posted until you click.">
 <!-- The project's landing page, served by GitHub Pages from docs/. Self-contained: no external fonts
      or scripts; uses real screenshots captured from a synthetic test desk. Keep it in step with the README:
      every claim here is checked against the code. -->
@@ -178,9 +178,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main>
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Open source · runs on your machine · v0.2 · macOS &amp; Linux</div>
-    <h1>Local desk for<br><em>Claude Code</em> tasks &amp; reviews</h1>
-    <p class="lead">bahia is a local desk for working with Claude Code agents. Start tasks that each run in their own session and worktree, follow them all from one page, and let agents review your team's pull requests and draft replies to issues and Slack threads. Nothing is posted until you read it, edit it and click.</p>
+    <div class="eyebrow">Open source · agent-agnostic · v0.2 · macOS &amp; Linux (Windows WIP)</div>
+    <h1>Local desk for<br><em>coding agents</em>, tasks &amp; reviews</h1>
+    <p class="lead">bahia is an agent-agnostic local desk for working with coding agents — starting with Claude Code and Antigravity CLI, with more backends planned. Start tasks in their own session and worktree, run cross-model reviews, and let headless reviewers draft feedback on PRs, issues and Slack threads. Nothing is posted until you read it, edit it and click.</p>
     <div class="ctas">
       <a class="btn primary" href="https://github.com/gerodp/bahia/releases">Download release</a>
       <a class="btn" href="#start">Get started</a>
@@ -188,8 +188,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="install"><span class="muted">$</span><code>bahia serve</code><span class="muted">→ http://127.0.0.1:8765</span></div>
     <div class="chips">
-      <span class="chip">Claude Code first · Antigravity experimental</span>
-      <span class="chip">macOS (universal DMG) &amp; Linux x86_64</span>
+      <span class="chip">Agent-agnostic · Claude Code &amp; Antigravity first</span>
+      <span class="chip">macOS &amp; Linux x86_64 · Windows WIP</span>
       <span class="chip">Local-first, 127.0.0.1 only</span>
       <span class="chip">Single Rust binary</span>
       <span class="chip">MIT</span>
@@ -396,8 +396,8 @@ bahia is running at http://127.0.0.1:8765
 <span class="p">$</span> bahia open</pre></div>
       <div>
         <ul class="req">
-          <li><b>macOS (Apple Silicon &amp; Intel) or Linux x86_64</b> <span class="muted">(Windows is not supported)</span></li>
-          <li><b>Claude Code</b>, installed and logged in</li>
+          <li><b>macOS (Apple Silicon &amp; Intel) or Linux x86_64</b> <span class="muted">(Windows is work in progress)</span></li>
+          <li><b>Claude Code</b> and/or <b>Antigravity CLI</b>, installed and signed in <span class="muted">(more agents planned)</span></li>
           <li><b>GitHub CLI</b>, logged in, for pull requests and issues <span class="muted">(local tasks work without it)</span></li>
           <li><b>git</b> <span class="muted">(and Rust toolchain only if building from source)</span></li>
         </ul>
@@ -443,9 +443,9 @@ bahia is running at http://127.0.0.1:8765
     <details><summary>Can I use it only for my own tasks, without reviews?</summary>
       <p>Yes. Add local repositories to a project and create tasks; each one gets its own worktree. Pull requests and issues come only from the repositories you list, and each project can turn them off.</p></details>
     <details><summary>Bitbucket? GitLab? Windows?</summary>
-      <p>Bitbucket Cloud pull requests can be reviewed and published <span class="exp">EXPERIMENTAL</span>. GitLab and Windows are not supported yet.</p></details>
+      <p>Bitbucket Cloud pull requests can be reviewed and published <span class="exp">EXPERIMENTAL</span>. Windows support is work in progress (replacing Unix PTYs with ConPTY); GitLab is not supported yet.</p></details>
     <details><summary>What about Antigravity, Codex or other agents?</summary>
-      <p>Tasks and the coordination can run in Google's Antigravity CLI <span class="exp">EXPERIMENTAL</span>. Reviews, replies and memory run in Claude Code.</p></details>
+      <p>bahia is designed to be agent-agnostic. Today Claude Code has full support and Google's Antigravity CLI <span class="exp">EXPERIMENTAL</span> runs tasks, cross-model reviews and coordination; support for additional CLI agents (such as Codex) is on the roadmap.</p></details>
   </div>
 </section>
 </main>

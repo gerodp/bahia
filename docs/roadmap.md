@@ -5,7 +5,8 @@ What bahia does not do, what has only been checked against fakes, and the rough 
 ## Hosts and platforms
 
 - GitHub.com and Bitbucket Cloud only: no GitHub Enterprise Server, GitLab or Bitbucket Data Center.
-- macOS and Linux only: sessions run in a pty. No Windows.
+- macOS and Linux today; **Windows is work in progress** (sessions currently rely on Unix PTYs and need a ConPTY backend).
+- **Agent backends:** Claude Code has full support and Antigravity CLI (`agy`) is experimental; bahia is designed to be agent-agnostic, and additional CLI agents (e.g. Codex CLI) are planned.
 - GitHub allows one pending review per person per pull request. If you already have one, **Save as draft** fails with GitHub's message.
 - Line comments must point at lines in the diff, or GitHub rejects the review. Edit the line in the panel and try again.
 - Whether GitHub accepts a review published on a pull request that is already merged is not known: its docs do not say. If it refuses, the publish shows GitHub's error.

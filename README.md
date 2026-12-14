@@ -1,14 +1,14 @@
 # bahia
 
-**A task-driven Agentic Development Environment for Claude Code, written in Rust.**
-Create a task, and an agent session starts working on it in its own worktree. Launch an adversarial review with a second model in two clicks. Keep every PR review, report and artifact one click away.
+**An agent-agnostic, task-driven Agentic Development Environment written in Rust.**
+Create a task, and a coding agent starts working on it in its own worktree. Launch an adversarial review with a second model in two clicks. Keep every PR review, report and artifact one click away.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![CI](https://github.com/gerodp/bahia/actions/workflows/ci.yml/badge.svg)](https://github.com/gerodp/bahia/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/gerodp/bahia)](https://github.com/gerodp/bahia/releases/latest)
 
-Runs locally on `127.0.0.1` on **macOS** (Apple Silicon & Intel, with a signed & notarized native Tauri v2 `Bahia.app`) and **Linux** (`x86_64` prebuilt binary). *Windows is not supported* (sessions run in Unix PTYs). Built **Claude Code first**, with experimental support for the Antigravity CLI. No server, no account, and nothing is posted until you read it, edit it and click.
+Runs locally on `127.0.0.1` on **macOS** (Apple Silicon & Intel, with a signed & notarized native Tauri v2 `Bahia.app`) and **Linux** (`x86_64` prebuilt binary); **Windows support is work in progress**. Designed to be agent-agnostic — **Claude Code** (full support) and **Antigravity CLI** (experimental) are the first supported agents, with more planned. No server, no account, and nothing is posted until you read it, edit it and click.
 
 ![bahia board and pull request review](docs/screenshots/board-review.png)
 
@@ -59,12 +59,13 @@ One Rust binary with threads (no async runtime, lightweight hook execution, smal
 
 ## Supported agents
 
-bahia is built **Claude Code first**. Experimental [Antigravity CLI](https://antigravity.google/docs/cli/reference.md) (`agy`) support lets you run interactive tasks, cross-model review sessions and coordination with a second model.
+bahia is designed to be **agent-agnostic**: tasks, worktrees, memory, artifacts and the board are independent of any single CLI. **Claude Code** (full support today) and **[Antigravity CLI](https://antigravity.google/docs/cli/reference.md)** (`agy`, experimental) are the first two backends, with additional coding agents (such as Codex CLI and other CLI agents) planned as the adapter surface matures.
 
 | Agent | Tasks & worktrees | Cross-model review | Coordination | Headless watcher (PR / issue / Slack) |
 | --- | :---: | :---: | :---: | :---: |
 | [Claude Code](https://code.claude.com) | ✅ | ✅ | ✅ | ✅ |
-| [Antigravity CLI](https://antigravity.google/docs/cli/reference.md) (`agy`) | Experimental | Experimental | Experimental | — |
+| [Antigravity CLI](https://antigravity.google/docs/cli/reference.md) (`agy`) | Experimental | Experimental | Experimental | Planned |
+| Other CLI agents (e.g. Codex) | Planned | Planned | Planned | Planned |
 
 ## How bahia compares
 
@@ -94,8 +95,8 @@ bahia serve
 
 ### Requirements
 
-- **macOS** (Apple Silicon & Intel) or **Linux** (`x86_64` prebuilt; other Unix targets build from source). Windows is not supported.
-- **[Claude Code](https://code.claude.com)** installed and signed in (`claude` on your `PATH`).
+- **macOS** (Apple Silicon & Intel) or **Linux** (`x86_64` prebuilt; other Unix targets build from source). **Windows** is work in progress (sessions currently rely on Unix PTYs).
+- **A supported coding agent CLI:** [Claude Code](https://code.claude.com) (`claude` on your `PATH`, full support) and/or [Antigravity CLI](https://antigravity.google/docs/cli/reference.md) (`agy`, experimental).
 - **`git`**.
 - **For GitHub PRs and issues (optional):** the [GitHub CLI](https://cli.github.com) signed in (`gh auth status`). Without it, bahia still runs local tasks.
 - **For building from source only:** a [Rust toolchain](https://rustup.rs) (`rustup`; the first build installs the version pinned in `rust-toolchain.toml`).
