@@ -1,0 +1,50 @@
+[
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "ready",
+          "{}",
+          "<ts>"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "ready",
+          "{}",
+          "<ts>"
+        ]
+      ]
+    },
+    "files": {}
+  }
+]

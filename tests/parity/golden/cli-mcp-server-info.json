@@ -1,0 +1,10 @@
+[
+  {
+    "exit": 0,
+    "stdout": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2025-06-18\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"bahia\", \"version\": \"0.2.0\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"bahia\", \"version\": \"0.2.0\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"bahia\", \"version\": \"0.2.0\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"resultType\": \"complete\", \"supportedVersions\": [\"2026-07-28\"], \"capabilities\": {\"tools\": {}}, \"ttlMs\": 3600000, \"cacheScope\": \"public\", \"_meta\": {\"io.modelcontextprotocol/serverInfo\": {\"name\": \"bahia\", \"version\": \"0.2.0\"}}}}\n{\"jsonrpc\": \"2.0\", \"id\": 5, \"result\": {\"supportedVersions\": [\"2026-07-28\"], \"capabilities\": {\"tools\": {}}, \"ttlMs\": 3600000, \"cacheScope\": \"public\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 6, \"result\": {\"resultType\": \"complete\", \"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"alpha\\\", \\\"name\\\": \\\"Alpha\\\"}]\"}], \"_meta\": {\"io.modelcontextprotocol/serverInfo\": {\"name\": \"bahia\", \"version\": \"0.2.0\"}}}}\n{\"jsonrpc\": \"2.0\", \"id\": 7, \"result\": {\"resultType\": \"complete\", \"_meta\": {\"io.modelcontextprotocol/serverInfo\": {\"name\": \"bahia\", \"version\": \"0.2.0\"}}}}\n",
+    "stderr": ""
+  },
+  {
+    "serve_exit": 0
+  }
+]

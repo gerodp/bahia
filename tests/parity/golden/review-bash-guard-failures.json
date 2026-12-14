@@ -1,0 +1,42 @@
+[
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: the hook payload has no tool_name\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: the hook payload is not JSON: expected ident at line 1 column 2\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: the hook payload is not a JSON object\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: the hook payload has no tool_name\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: the hook payload has no tool_name\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: tool_input is not an object\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: tool_input.command is not a string\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this command: tool_input.command is not a string\"}}\n",
+    "stderr": ""
+  }
+]

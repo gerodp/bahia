@@ -1,0 +1,1505 @@
+{
+ "safe_filename": [
+  [
+   "plan.md",
+   "plan.md"
+  ],
+  [
+   "Plan Final.HTML",
+   "Plan-Final.html"
+  ],
+  [
+   "ñandú café.svg",
+   "nandu-cafe.svg"
+  ],
+  [
+   "../../etc/passwd",
+   "passwd"
+  ],
+  [
+   "a/b/c.txt",
+   "c.txt"
+  ],
+  [
+   ".hidden",
+   "hidden"
+  ],
+  [
+   "noext",
+   "noext"
+  ],
+  [
+   "x.TOOLONGSUFFIX1",
+   "x"
+  ],
+  [
+   "x.tar.gz",
+   "x.tar.gz"
+  ],
+  [
+   "résumé (2).PDF",
+   "resume-2.pdf"
+  ],
+  [
+   "---.md",
+   "artifact.md"
+  ],
+  [
+   "..md",
+   "artifact.md"
+  ],
+  [
+   "日本語.md",
+   "artifact.md"
+  ],
+  [
+   "ﬁle.md",
+   "file.md"
+  ],
+  [
+   "aK.K",
+   "aK.k"
+  ],
+  [
+   "x.ok-no",
+   "x"
+  ],
+  [
+   "x.",
+   "x"
+  ],
+  [
+   "",
+   "artifact"
+  ],
+  [
+   "  spaced  .txt",
+   "spaced.txt"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.md",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.md"
+  ],
+  [
+   "Ünïcödé_Fïlé-Nâmé.JSON",
+   "Unicode_File-Name.json"
+  ],
+  [
+   "emoji😀.png",
+   "emoji.png"
+  ],
+  [
+   "con:colon.md",
+   "con-colon.md"
+  ],
+  [
+   "tab\tname.md",
+   "tab-name.md"
+  ]
+ ],
+ "default_title": [
+  [
+   "plan.md",
+   "plan"
+  ],
+  [
+   "a/b/my-great_plan.md",
+   "my great plan"
+  ],
+  [
+   "__.md",
+   "__.md"
+  ],
+  [
+   "--",
+   "--"
+  ],
+  [
+   "x/y/.md",
+   ".md"
+  ],
+  [
+   "notes/ideas",
+   "ideas"
+  ],
+  [
+   "a/-b-.c.d",
+   "b .c"
+  ],
+  [
+   "ü_ñ-é.txt",
+   "ü ñ é"
+  ],
+  [
+   "",
+   ""
+  ]
+ ],
+ "normalize_folder": [
+  [
+   "",
+   {
+    "ok": ""
+   }
+  ],
+  [
+   null,
+   {
+    "ok": ""
+   }
+  ],
+  [
+   " /architecture/auth/ ",
+   {
+    "ok": "architecture/auth"
+   }
+  ],
+  [
+   "features/v2.0/design docs",
+   {
+    "ok": "features/v2.0/design docs"
+   }
+  ],
+  [
+   "/",
+   {
+    "ok": ""
+   }
+  ],
+  [
+   "a//b",
+   {
+    "ok": "a/b"
+   }
+  ],
+  [
+   " a / b ",
+   {
+    "ok": "a/b"
+   }
+  ],
+  [
+   "..",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder name: '..'"
+    ]
+   }
+  ],
+  [
+   "a/./b",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder name: '.'"
+    ]
+   }
+  ],
+  [
+   ".git",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder name: '.git'"
+    ]
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder path: 'a\\\\b'"
+    ]
+   }
+  ],
+  [
+   "a\u0000b",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder path: 'a\\x00b'"
+    ]
+   }
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder path: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'"
+    ]
+   }
+  ],
+  [
+   "a/b/c/d/e/f/g/h/i",
+   {
+    "error": [
+     "InvalidArtifact",
+     "folder nesting is at most 8 levels deep"
+    ]
+   }
+  ],
+  [
+   "a/b/c/d/e/f/g/h",
+   {
+    "ok": "a/b/c/d/e/f/g/h"
+   }
+  ],
+  [
+   "-dash",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder name: '-dash'"
+    ]
+   }
+  ],
+  [
+   "ok+plus",
+   {
+    "ok": "ok+plus"
+   }
+  ],
+  [
+   "ñ",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder name: 'ñ'"
+    ]
+   }
+  ],
+  [
+   "a b c",
+   {
+    "ok": "a b c"
+   }
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   {
+    "ok": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   {
+    "error": [
+     "InvalidArtifact",
+     "invalid folder name: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'"
+    ]
+   }
+  ],
+  [
+   "Arch/",
+   {
+    "ok": "Arch"
+   }
+  ],
+  [
+   "a/b\n",
+   {
+    "ok": "a/b"
+   }
+  ]
+ ],
+ "setup": [
+  [
+   "file",
+   "lib/alpha/index.json",
+   "[{\"path\": \"b.md\", \"title\": \"B title\", \"note\": \"B note\", \"saved_at\": \"2001-01-03T00:00:00+00:00\", \"source_item\": 7, \"source_rel\": \"b.md\"}, {\"path\": \"sub/c.md\", \"title\": 5, \"note\": [\"n\"], \"saved_at\": \"2001-01-02T00:00:00+00:00\", \"source_session\": \"s1\"}, {\"path\": \"a.md\", \"title\": \"\", \"saved_at\": \"2001-01-02T00:00:00+00:00\", \"source_item\": 7, \"source_rel\": \"a-src.md\"}, {\"path\": \"sub/c.md\", \"title\": \"Duplicate wins\", \"saved_at\": \"2001-01-05T00:00:00+00:00\", \"source_item\": 8}, \"not a dict\", {\"path\": \"\"}, {\"path\": 3}, {\"title\": \"no path\"}, {\"path\": \"gone.md\", \"title\": \"Indexed but gone\", \"source_item\": 7, \"source_rel\": \"gone-src.md\"}, {\"path\": \"Z-first.md\", \"extra\": \"kept\", \"saved_at\": \"2001-01-01T00:00:00+00:00\"}, {\"path\": \"ü.md\", \"title\": \"Ünïcödé\", \"saved_at\": \"2001-01-04T00:00:00+00:00\"}]",
+   978307200
+  ],
+  [
+   "file",
+   "lib/alpha/b.md",
+   "bbb",
+   978307210
+  ],
+  [
+   "file",
+   "lib/alpha/a.md",
+   "a",
+   978307220
+  ],
+  [
+   "file",
+   "lib/alpha/sub/c.md",
+   "cc",
+   978307230
+  ],
+  [
+   "file",
+   "lib/alpha/sub/d-e_f.md",
+   "direct",
+   978307240
+  ],
+  [
+   "file",
+   "lib/alpha/sub/deeper/x.md",
+   "x",
+   978307250
+  ],
+  [
+   "file",
+   "lib/alpha/Z-first.md",
+   "z",
+   978307260
+  ],
+  [
+   "file",
+   "lib/alpha/ü.md",
+   "u",
+   978307270
+  ],
+  [
+   "file",
+   "lib/alpha/.hidden.md",
+   "h",
+   978307200
+  ],
+  [
+   "file",
+   "lib/alpha/.git/config",
+   "[core]",
+   978307200
+  ],
+  [
+   "file",
+   "lib/alpha/sub/.secret/s.md",
+   "s",
+   978307200
+  ],
+  [
+   "dir",
+   "lib/alpha/empty/inner",
+   null,
+   null
+  ],
+  [
+   "file",
+   "outside/o.md",
+   "outside",
+   978307200
+  ],
+  [
+   "link",
+   "lib/alpha/link-out.md",
+   "../../outside/o.md",
+   null
+  ],
+  [
+   "link",
+   "lib/alpha/linkdir",
+   "../../outside",
+   null
+  ],
+  [
+   "file",
+   "lib/beta/index.json",
+   "{not json",
+   978307200
+  ],
+  [
+   "file",
+   "lib/beta/only.md",
+   "o",
+   978307205
+  ],
+  [
+   "file",
+   "src/source file.HTML",
+   "<h1>s</h1>",
+   978307200
+  ],
+  [
+   "file",
+   "src/ñ.md",
+   "ñ",
+   978307200
+  ]
+ ],
+ "ops": [
+  [
+   "list_project",
+   "alpha"
+  ],
+  [
+   "list_project",
+   "beta"
+  ],
+  [
+   "list_project",
+   "gamma"
+  ],
+  [
+   "list_project",
+   "Bad"
+  ],
+  [
+   "list_all",
+   [
+    {
+     "id": "alpha",
+     "name": "Alpha",
+     "color": "#123"
+    },
+    {
+     "id": "beta",
+     "name": "Beta",
+     "color": "#456"
+    }
+   ]
+  ],
+  [
+   "for_agent",
+   {
+    "id": "alpha",
+    "name": "Álpha"
+   },
+   3
+  ],
+  [
+   "for_agent",
+   {
+    "id": "gamma",
+    "name": "Gamma"
+   },
+   80
+  ],
+  [
+   "saved_from_item",
+   "alpha",
+   7
+  ],
+  [
+   "saved_from_item",
+   "alpha",
+   8
+  ],
+  [
+   "saved_from_item",
+   "Bad",
+   7
+  ],
+  [
+   "resolve",
+   "alpha",
+   "b.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "./sub//c.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "sub/../b.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "link-out.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "linkdir/o.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "/etc/passwd"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "index.json"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "./index.json"
+  ],
+  [
+   "resolve",
+   "alpha",
+   ".hidden.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "sub/.secret/s.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   ""
+  ],
+  [
+   "resolve",
+   "alpha",
+   "a\\b"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "empty"
+  ],
+  [
+   "resolve",
+   "Bad",
+   "b.md"
+  ],
+  [
+   "resolve",
+   "alpha",
+   "gone.md"
+  ],
+  [
+   "update",
+   "alpha",
+   "b.md",
+   null,
+   null,
+   null
+  ],
+  [
+   "update",
+   "alpha",
+   "Z-first.md",
+   "  New\ttitle  ",
+   "  ",
+   null
+  ],
+  [
+   "update",
+   "alpha",
+   "sub/deeper/x.md",
+   null,
+   "note\nhere",
+   "moved/here"
+  ],
+  [
+   "update",
+   "alpha",
+   "sub/c.md",
+   "",
+   null,
+   ""
+  ],
+  [
+   "update",
+   "alpha",
+   "nope.md",
+   "t",
+   null,
+   null
+  ],
+  [
+   "update",
+   "alpha",
+   "b.md",
+   null,
+   null,
+   "../bad"
+  ],
+  [
+   "delete",
+   "alpha",
+   "ü.md"
+  ],
+  [
+   "delete",
+   "alpha",
+   "ü.md"
+  ],
+  [
+   "delete",
+   "alpha",
+   "sub/d-e_f.md"
+  ],
+  [
+   "create_folder",
+   "alpha",
+   " new/folder/ "
+  ],
+  [
+   "create_folder",
+   "alpha",
+   "/"
+  ],
+  [
+   "create_folder",
+   "Bad",
+   "x"
+  ],
+  [
+   "save",
+   "alpha",
+   "src/source file.HTML",
+   {
+    "folder": "docs",
+    "title": "  ",
+    "note": "n\n1",
+    "repo": "acme/api",
+    "source_item": 9,
+    "source_rel": "source file.HTML",
+    "source_title": "Item\ttitle"
+   }
+  ],
+  [
+   "save",
+   "alpha",
+   "src/source file.HTML",
+   {
+    "folder": "docs",
+    "filename": "Source File.html"
+   }
+  ],
+  [
+   "save",
+   "alpha",
+   "src/ñ.md",
+   {
+    "source_session": "",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   }
+  ],
+  [
+   "save",
+   "alpha",
+   "src/missing.md",
+   {}
+  ],
+  [
+   "save",
+   "Bad",
+   "src/ñ.md",
+   {}
+  ],
+  [
+   "save",
+   "alpha",
+   "src/ñ.md",
+   {
+    "folder": ".git"
+   }
+  ],
+  [
+   "write",
+   "alpha",
+   " notes/summary.md ",
+   "# Summary\nñ",
+   "Summary",
+   "sess-9"
+  ],
+  [
+   "write",
+   "alpha",
+   "x.md",
+   "   ",
+   "",
+   null
+  ],
+  [
+   "write",
+   "alpha",
+   "dir/",
+   "x",
+   "",
+   null
+  ],
+  [
+   "write",
+   "alpha",
+   5,
+   "x",
+   "",
+   null
+  ],
+  [
+   "write",
+   "alpha",
+   "../x.md",
+   "x",
+   "",
+   null
+  ],
+  [
+   "written_by",
+   "sess-9",
+   [
+    {
+     "id": "alpha"
+    },
+    {
+     "id": "beta"
+    }
+   ]
+  ],
+  [
+   "written_by",
+   "s1",
+   [
+    {
+     "id": "alpha"
+    }
+   ]
+  ]
+ ],
+ "results": [
+  {
+   "ok": {
+    "project": "alpha",
+    "dir": "<root>/lib/alpha",
+    "folders": [
+     "empty",
+     "empty/inner",
+     "linkdir",
+     "sub",
+     "sub/deeper"
+    ],
+    "items": [
+     {
+      "project": "alpha",
+      "path": "ü.md",
+      "folder": "",
+      "name": "ü.md",
+      "title": "Ünïcödé",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-04T00:00:00+00:00",
+      "size": 1,
+      "abs_path": "<root>/lib/alpha/ü.md"
+     },
+     {
+      "project": "alpha",
+      "path": "b.md",
+      "folder": "",
+      "name": "b.md",
+      "title": "B title",
+      "note": "B note",
+      "repo": null,
+      "source_item": 7,
+      "source_rel": "b.md",
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-03T00:00:00+00:00",
+      "size": 3,
+      "abs_path": "<root>/lib/alpha/b.md"
+     },
+     {
+      "project": "alpha",
+      "path": "a.md",
+      "folder": "",
+      "name": "a.md",
+      "title": "a",
+      "note": "",
+      "repo": null,
+      "source_item": 7,
+      "source_rel": "a-src.md",
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-02T00:00:00+00:00",
+      "size": 1,
+      "abs_path": "<root>/lib/alpha/a.md"
+     },
+     {
+      "project": "alpha",
+      "path": "Z-first.md",
+      "folder": "",
+      "name": "Z-first.md",
+      "title": "Z first",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-01T00:00:00+00:00",
+      "size": 1,
+      "abs_path": "<root>/lib/alpha/Z-first.md"
+     },
+     {
+      "project": "alpha",
+      "path": "link-out.md",
+      "folder": "",
+      "name": "link-out.md",
+      "title": "link out",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-01T00:00:00+00:00",
+      "size": 7,
+      "abs_path": "<root>/outside/o.md"
+     },
+     {
+      "project": "alpha",
+      "path": "sub/c.md",
+      "folder": "sub",
+      "name": "c.md",
+      "title": "Duplicate wins",
+      "note": "",
+      "repo": null,
+      "source_item": 8,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-05T00:00:00+00:00",
+      "size": 2,
+      "abs_path": "<root>/lib/alpha/sub/c.md"
+     },
+     {
+      "project": "alpha",
+      "path": "sub/d-e_f.md",
+      "folder": "sub",
+      "name": "d-e_f.md",
+      "title": "d e f",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-01T00:00:40+00:00",
+      "size": 6,
+      "abs_path": "<root>/lib/alpha/sub/d-e_f.md"
+     },
+     {
+      "project": "alpha",
+      "path": "sub/deeper/x.md",
+      "folder": "sub/deeper",
+      "name": "x.md",
+      "title": "x",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-01T00:00:50+00:00",
+      "size": 1,
+      "abs_path": "<root>/lib/alpha/sub/deeper/x.md"
+     }
+    ]
+   }
+  },
+  {
+   "ok": {
+    "project": "beta",
+    "dir": "<root>/lib/beta",
+    "folders": [],
+    "items": [
+     {
+      "project": "beta",
+      "path": "only.md",
+      "folder": "",
+      "name": "only.md",
+      "title": "only",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "2001-01-01T00:00:05+00:00",
+      "size": 1,
+      "abs_path": "<root>/lib/beta/only.md"
+     }
+    ]
+   }
+  },
+  {
+   "ok": {
+    "project": "gamma",
+    "dir": "<root>/lib/gamma",
+    "folders": [],
+    "items": []
+   }
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "invalid project id: 'Bad'"
+   ]
+  },
+  {
+   "ok": {
+    "root": "<root>/lib",
+    "projects": [
+     {
+      "id": "alpha",
+      "name": "Alpha",
+      "color": "#123",
+      "dir": "<root>/lib/alpha",
+      "folders": [
+       "empty",
+       "empty/inner",
+       "linkdir",
+       "sub",
+       "sub/deeper"
+      ],
+      "items": [
+       {
+        "project": "alpha",
+        "path": "ü.md",
+        "folder": "",
+        "name": "ü.md",
+        "title": "Ünïcödé",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-04T00:00:00+00:00",
+        "size": 1,
+        "abs_path": "<root>/lib/alpha/ü.md"
+       },
+       {
+        "project": "alpha",
+        "path": "b.md",
+        "folder": "",
+        "name": "b.md",
+        "title": "B title",
+        "note": "B note",
+        "repo": null,
+        "source_item": 7,
+        "source_rel": "b.md",
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-03T00:00:00+00:00",
+        "size": 3,
+        "abs_path": "<root>/lib/alpha/b.md"
+       },
+       {
+        "project": "alpha",
+        "path": "a.md",
+        "folder": "",
+        "name": "a.md",
+        "title": "a",
+        "note": "",
+        "repo": null,
+        "source_item": 7,
+        "source_rel": "a-src.md",
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-02T00:00:00+00:00",
+        "size": 1,
+        "abs_path": "<root>/lib/alpha/a.md"
+       },
+       {
+        "project": "alpha",
+        "path": "Z-first.md",
+        "folder": "",
+        "name": "Z-first.md",
+        "title": "Z first",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-01T00:00:00+00:00",
+        "size": 1,
+        "abs_path": "<root>/lib/alpha/Z-first.md"
+       },
+       {
+        "project": "alpha",
+        "path": "link-out.md",
+        "folder": "",
+        "name": "link-out.md",
+        "title": "link out",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-01T00:00:00+00:00",
+        "size": 7,
+        "abs_path": "<root>/outside/o.md"
+       },
+       {
+        "project": "alpha",
+        "path": "sub/c.md",
+        "folder": "sub",
+        "name": "c.md",
+        "title": "Duplicate wins",
+        "note": "",
+        "repo": null,
+        "source_item": 8,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-05T00:00:00+00:00",
+        "size": 2,
+        "abs_path": "<root>/lib/alpha/sub/c.md"
+       },
+       {
+        "project": "alpha",
+        "path": "sub/d-e_f.md",
+        "folder": "sub",
+        "name": "d-e_f.md",
+        "title": "d e f",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-01T00:00:40+00:00",
+        "size": 6,
+        "abs_path": "<root>/lib/alpha/sub/d-e_f.md"
+       },
+       {
+        "project": "alpha",
+        "path": "sub/deeper/x.md",
+        "folder": "sub/deeper",
+        "name": "x.md",
+        "title": "x",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-01T00:00:50+00:00",
+        "size": 1,
+        "abs_path": "<root>/lib/alpha/sub/deeper/x.md"
+       }
+      ]
+     },
+     {
+      "id": "beta",
+      "name": "Beta",
+      "color": "#456",
+      "dir": "<root>/lib/beta",
+      "folders": [],
+      "items": [
+       {
+        "project": "beta",
+        "path": "only.md",
+        "folder": "",
+        "name": "only.md",
+        "title": "only",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": null,
+        "saved_at": "2001-01-01T00:00:05+00:00",
+        "size": 1,
+        "abs_path": "<root>/lib/beta/only.md"
+       }
+      ]
+     }
+    ],
+    "backup": {
+     "state": "off"
+    }
+   }
+  },
+  {
+   "ok": "## Project artifacts library (Álpha)\n\nPersonal reference artifacts for this project live outside git repositories at `<root>/lib/alpha`.\n- Read existing files there whenever architecture, design or feature context helps.\n- You may also write durable personal artifacts directly into subfolders there (for example `architecture/`, `features/`, `decisions/`) when the person asks to keep something beyond this task; temporary task-only files still go in `.bahia-artifacts/`.\n\n- `ü.md` (Ünïcödé)\n- `b.md` (B title) — B note\n- `a.md` (a)\n- … and 5 more in `<root>/lib/alpha`\n"
+  },
+  {
+   "ok": "## Project artifacts library (Gamma)\n\nPersonal reference artifacts for this project live outside git repositories at `<root>/lib/gamma`.\n- Read existing files there whenever architecture, design or feature context helps.\n- You may also write durable personal artifacts directly into subfolders there (for example `architecture/`, `features/`, `decisions/`) when the person asks to keep something beyond this task; temporary task-only files still go in `.bahia-artifacts/`.\n\n(no saved artifacts yet)\n"
+  },
+  {
+   "ok": {
+    "b.md": "b.md",
+    "a-src.md": "a.md"
+   }
+  },
+  {
+   "ok": {}
+  },
+  {
+   "ok": {}
+  },
+  {
+   "ok": "<root>/lib/alpha/b.md"
+  },
+  {
+   "ok": "<root>/lib/alpha/sub/c.md"
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "b.md",
+    "folder": "",
+    "name": "b.md",
+    "title": "B title",
+    "note": "B note",
+    "repo": null,
+    "source_item": 7,
+    "source_rel": "b.md",
+    "source_title": "",
+    "source_session": null,
+    "saved_at": "2001-01-03T00:00:00+00:00",
+    "size": 3,
+    "abs_path": "<root>/lib/alpha/b.md"
+   }
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "Z-first.md",
+    "folder": "",
+    "name": "Z-first.md",
+    "title": "New title",
+    "note": "",
+    "repo": null,
+    "source_item": null,
+    "source_rel": null,
+    "source_title": "",
+    "source_session": null,
+    "saved_at": "2001-01-01T00:00:00+00:00",
+    "size": 1,
+    "abs_path": "<root>/lib/alpha/Z-first.md"
+   }
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "moved/here/x.md",
+    "folder": "moved/here",
+    "name": "x.md",
+    "title": "x",
+    "note": "note here",
+    "repo": null,
+    "source_item": null,
+    "source_rel": null,
+    "source_title": "",
+    "source_session": null,
+    "saved_at": "<ts>",
+    "size": 1,
+    "abs_path": "<root>/lib/alpha/moved/here/x.md"
+   }
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "c.md",
+    "folder": "",
+    "name": "c.md",
+    "title": "c",
+    "note": "",
+    "repo": null,
+    "source_item": 8,
+    "source_rel": null,
+    "source_title": "",
+    "source_session": null,
+    "saved_at": "2001-01-05T00:00:00+00:00",
+    "size": 2,
+    "abs_path": "<root>/lib/alpha/c.md"
+   }
+  },
+  {
+   "error": [
+    "UnknownArtifact",
+    "no such saved artifact"
+   ]
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "invalid folder name: '..'"
+   ]
+  },
+  {
+   "ok": null
+  },
+  {
+   "error": [
+    "UnknownArtifact",
+    "no such saved artifact"
+   ]
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": "new/folder"
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "folder name cannot be empty"
+   ]
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "invalid project id: 'Bad'"
+   ]
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "docs/source-file.html",
+    "folder": "docs",
+    "name": "source-file.html",
+    "title": "source file",
+    "note": "n 1",
+    "repo": "acme/api",
+    "source_item": 9,
+    "source_rel": "source file.HTML",
+    "source_title": "Item title",
+    "source_session": null,
+    "saved_at": "<ts>",
+    "size": 10,
+    "abs_path": "<root>/lib/alpha/docs/source-file.html"
+   }
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "docs/Source-File-2.html",
+    "folder": "docs",
+    "name": "Source-File-2.html",
+    "title": "Source File",
+    "note": "",
+    "repo": null,
+    "source_item": null,
+    "source_rel": null,
+    "source_title": "",
+    "source_session": null,
+    "saved_at": "<ts>",
+    "size": 10,
+    "abs_path": "<root>/lib/alpha/docs/Source-File-2.html"
+   }
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "n.md",
+    "folder": "",
+    "name": "n.md",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "note": "",
+    "repo": null,
+    "source_item": null,
+    "source_rel": null,
+    "source_title": "",
+    "source_session": null,
+    "saved_at": "<ts>",
+    "size": 2,
+    "abs_path": "<root>/lib/alpha/n.md"
+   }
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "source artifact does not exist"
+   ]
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "invalid project id: 'Bad'"
+   ]
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "invalid folder name: '.git'"
+   ]
+  },
+  {
+   "ok": {
+    "project": "alpha",
+    "path": "notes/summary.md",
+    "folder": "notes",
+    "name": "summary.md",
+    "title": "Summary",
+    "note": "",
+    "repo": null,
+    "source_item": null,
+    "source_rel": null,
+    "source_title": "",
+    "source_session": "sess-9",
+    "saved_at": "<ts>",
+    "size": 12,
+    "abs_path": "<root>/lib/alpha/notes/summary.md"
+   }
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "nothing to write"
+   ]
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "the path must end with a file name"
+   ]
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "path and content must be text"
+   ]
+  },
+  {
+   "error": [
+    "InvalidArtifact",
+    "invalid folder name: '..'"
+   ]
+  },
+  {
+   "ok": [
+    {
+     "project": "alpha",
+     "path": "notes/summary.md",
+     "folder": "notes",
+     "name": "summary.md",
+     "title": "Summary",
+     "note": "",
+     "repo": null,
+     "source_item": null,
+     "source_rel": null,
+     "source_title": "",
+     "source_session": "sess-9",
+     "saved_at": "<ts>",
+     "size": 12,
+     "abs_path": "<root>/lib/alpha/notes/summary.md"
+    }
+   ]
+  },
+  {
+   "ok": []
+  }
+ ],
+ "files": {
+  "lib/alpha/.git/config": {
+   "mode": "0o644",
+   "text": "[core]"
+  },
+  "lib/alpha/.hidden.md": {
+   "mode": "0o644",
+   "text": "h"
+  },
+  "lib/alpha/Z-first.md": {
+   "mode": "0o644",
+   "text": "z"
+  },
+  "lib/alpha/a.md": {
+   "mode": "0o644",
+   "text": "a"
+  },
+  "lib/alpha/b.md": {
+   "mode": "0o644",
+   "text": "bbb"
+  },
+  "lib/alpha/c.md": {
+   "mode": "0o644",
+   "text": "cc"
+  },
+  "lib/alpha/docs/Source-File-2.html": {
+   "mode": "0o600",
+   "text": "<h1>s</h1>"
+  },
+  "lib/alpha/docs/source-file.html": {
+   "mode": "0o600",
+   "text": "<h1>s</h1>"
+  },
+  "lib/alpha/index.json": {
+   "mode": "0o600",
+   "text": "[\n  {\n    \"path\": \"Z-first.md\",\n    \"extra\": \"kept\",\n    \"saved_at\": \"2001-01-01T00:00:00+00:00\",\n    \"title\": \"New title\",\n    \"note\": \"\"\n  },\n  {\n    \"path\": \"a.md\",\n    \"title\": \"\",\n    \"saved_at\": \"2001-01-02T00:00:00+00:00\",\n    \"source_item\": 7,\n    \"source_rel\": \"a-src.md\"\n  },\n  {\n    \"path\": \"b.md\",\n    \"title\": \"B title\",\n    \"note\": \"B note\",\n    \"saved_at\": \"2001-01-03T00:00:00+00:00\",\n    \"source_item\": 7,\n    \"source_rel\": \"b.md\"\n  },\n  {\n    \"path\": \"c.md\",\n    \"title\": \"c\",\n    \"saved_at\": \"2001-01-05T00:00:00+00:00\",\n    \"source_item\": 8,\n    \"note\": \"\"\n  },\n  {\n    \"path\": \"docs/Source-File-2.html\",\n    \"title\": \"Source File\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"docs/source-file.html\",\n    \"title\": \"source file\",\n    \"note\": \"n 1\",\n    \"repo\": \"acme/api\",\n    \"source_item\": 9,\n    \"source_rel\": \"source file.HTML\",\n    \"source_title\": \"Item title\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"gone.md\",\n    \"title\": \"Indexed but gone\",\n    \"source_item\": 7,\n    \"source_rel\": \"gone-src.md\"\n  },\n  {\n    \"title\": \"x\",\n    \"note\": \"note here\",\n    \"path\": \"moved/here/x.md\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"n.md\",\n    \"title\": \"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"notes/summary.md\",\n    \"title\": \"Summary\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"source_session\": \"sess-9\",\n    \"saved_at\": \"<ts>\"\n  }\n]\n"
+  },
+  "lib/alpha/moved/here/x.md": {
+   "mode": "0o644",
+   "text": "x"
+  },
+  "lib/alpha/n.md": {
+   "mode": "0o600",
+   "text": "ñ"
+  },
+  "lib/alpha/notes/summary.md": {
+   "mode": "0o600",
+   "text": "# Summary\nñ"
+  },
+  "lib/alpha/sub/.secret/s.md": {
+   "mode": "0o644",
+   "text": "s"
+  },
+  "lib/beta/index.json": {
+   "mode": "0o644",
+   "text": "{not json"
+  },
+  "lib/beta/only.md": {
+   "mode": "0o644",
+   "text": "o"
+  }
+ },
+ "dirs": [
+  "lib",
+  "lib/alpha",
+  "lib/alpha/.git",
+  "lib/alpha/docs",
+  "lib/alpha/empty",
+  "lib/alpha/empty/inner",
+  "lib/alpha/moved",
+  "lib/alpha/moved/here",
+  "lib/alpha/new",
+  "lib/alpha/new/folder",
+  "lib/alpha/notes",
+  "lib/alpha/sub",
+  "lib/alpha/sub/.secret",
+  "lib/beta"
+ ]
+}

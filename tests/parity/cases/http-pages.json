@@ -1,0 +1,18 @@
+{
+  "name": "http-pages",
+  "steps": [
+    {"kind": "serve_start"},
+    {"kind": "http", "path": "/"},
+    {"kind": "http", "path": "/settings"},
+    {"kind": "http", "path": "/memory"},
+    {"kind": "http", "path": "/artifacts"},
+    {"kind": "http", "path": "/static/app.js"},
+    {"kind": "http", "path": "/static/style.css"},
+    {"kind": "http", "path": "/static/missing.js"},
+    {"kind": "http", "path": "/static/../web.py"},
+    {"kind": "http", "path": "/nowhere"},
+    {"kind": "http", "path": "/api/board"},
+    {"kind": "http", "path": "/api/board", "headers": {"Host": "evil.example:80"}},
+    {"kind": "serve_stop"}
+  ]
+}

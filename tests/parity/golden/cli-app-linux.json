@@ -1,0 +1,21 @@
+[
+  {
+    "exit": 0,
+    "stdout": "Opened http://127.0.0.1:<port> in an app window. The full-screen button is at the top right.\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: install-app makes a macOS app; on this system, use `bahia open`\n"
+  },
+  {
+    "tables": {},
+    "files": {
+      "app": null
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

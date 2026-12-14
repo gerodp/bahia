@@ -1,0 +1,1520 @@
+[
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "follow-up issues can only be created from pull requests"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "an issue needs a title of at most 256 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "an issue needs a title of at most 256 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the issue body must be text of at most 20000 characters"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this pull request has no repository"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "gh exited with 1: HTTP 404: Not Found"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "issue": {
+        "number": 42,
+        "url": "https://github.com/acme/api/issues/42",
+        "title": "Follow up on the parser",
+        "host": "github"
+      },
+      "item": {
+        "id": 1,
+        "kind": "pr",
+        "source_key": "acme/api#7",
+        "version": "abc1234",
+        "title": "Fix the parser",
+        "url": "https://github.com/acme/api/pull/7",
+        "author": "dev-b",
+        "status": "ready",
+        "meta": {
+          "repo": "acme/api",
+          "number": 7,
+          "head_sha": "abc1234",
+          "followup_issues": [
+            {
+              "number": 42,
+              "url": "https://github.com/acme/api/issues/42",
+              "title": "Follow up on the parser",
+              "host": "github"
+            }
+          ]
+        },
+        "result": null,
+        "draft": {
+          "body": "Looks good.",
+          "event": "APPROVE",
+          "comments": [
+            {
+              "path": "src/app.py",
+              "line": 3,
+              "side": "RIGHT",
+              "body": "Nice name.",
+              "severity": "nit"
+            }
+          ]
+        },
+        "session_id": null,
+        "cwd": "<tmp>/pr7",
+        "cost_usd": 0.0,
+        "error": null,
+        "publish_info": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "sessions": []
+      }
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such artifact on this item"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such artifact on this item"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such artifact on this item"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such artifact on this item"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "folder, title and note must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid folder name: '..'"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "reviews/parser/review.md",
+      "folder": "reviews/parser",
+      "name": "review.md",
+      "title": "Parser review",
+      "note": "Keep for the release",
+      "repo": "acme/api",
+      "source_item": 1,
+      "source_rel": "review.md",
+      "source_title": "Fix the parser",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 22,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/reviews/parser/review.md"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "reviews/parser/review-2.md",
+      "folder": "reviews/parser",
+      "name": "review-2.md",
+      "title": "review",
+      "note": "",
+      "repo": "acme/api",
+      "source_item": 1,
+      "source_rel": "review.md",
+      "source_title": "Fix the parser",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 22,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/reviews/parser/review-2.md"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "beta",
+      "path": "notes.txt",
+      "folder": "",
+      "name": "notes.txt",
+      "title": "notes",
+      "note": "",
+      "repo": "acme/api",
+      "source_item": 1,
+      "source_rel": "notes.txt",
+      "source_title": "Fix the parser",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 12,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/beta/notes.txt"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "pr",
+      "source_key": "acme/api#7",
+      "version": "abc1234",
+      "title": "Fix the parser",
+      "url": "https://github.com/acme/api/pull/7",
+      "author": "dev-b",
+      "status": "ready",
+      "meta": {
+        "repo": "acme/api",
+        "number": 7,
+        "head_sha": "abc1234",
+        "followup_issues": [
+          {
+            "number": 42,
+            "url": "https://github.com/acme/api/issues/42",
+            "title": "Follow up on the parser",
+            "host": "github"
+          }
+        ]
+      },
+      "result": null,
+      "draft": {
+        "body": "Looks good.",
+        "event": "APPROVE",
+        "comments": [
+          {
+            "path": "src/app.py",
+            "line": 3,
+            "side": "RIGHT",
+            "body": "Nice name.",
+            "severity": "nit"
+          }
+        ]
+      },
+      "session_id": null,
+      "cwd": "<tmp>/pr7",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [],
+      "terminal_open": false,
+      "artifacts": [
+        "notes.txt",
+        "review.md"
+      ],
+      "artifact_times": {
+        "notes.txt": "<ts>",
+        "review.md": "<ts>"
+      },
+      "saved_artifacts": {
+        "review.md": "reviews/parser/review.md"
+      },
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "mode must be 'draft' or 'publish'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "mode must be 'draft' or 'publish'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "GitHub has no drafts for issue comments"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item is held, not ready"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid draft",
+      "errors": [
+        "event must be one of ['APPROVE', 'COMMENT', 'REQUEST_CHANGES']",
+        "comments must be a list of at most 100"
+      ]
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "gh exited with 1: HTTP 422: Unprocessable Entity"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "Bitbucket has no review that waits unseen: publish it, or copy the text"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "pr",
+      "source_key": "acme/api#7",
+      "version": "abc1234",
+      "title": "Fix the parser",
+      "url": "https://github.com/acme/api/pull/7",
+      "author": "dev-b",
+      "status": "published",
+      "meta": {
+        "repo": "acme/api",
+        "number": 7,
+        "head_sha": "abc1234",
+        "followup_issues": [
+          {
+            "number": 42,
+            "url": "https://github.com/acme/api/issues/42",
+            "title": "Follow up on the parser",
+            "host": "github"
+          }
+        ]
+      },
+      "result": null,
+      "draft": {
+        "body": "Looks good.",
+        "event": "APPROVE",
+        "comments": [
+          {
+            "path": "src/app.py",
+            "line": 3,
+            "side": "RIGHT",
+            "body": "Nice name.",
+            "severity": "nit"
+          }
+        ]
+      },
+      "session_id": null,
+      "cwd": "<tmp>/pr7",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": {
+        "url": "https://github.com/acme/api/pull/7#pullrequestreview-701",
+        "review_id": 701,
+        "state": "APPROVED",
+        "note": "Review submitted."
+      },
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 2,
+      "kind": "pr",
+      "source_key": "acme/api#8",
+      "version": "h8",
+      "title": "Speed up the cache",
+      "url": "https://github.com/acme/api/pull/8",
+      "author": "dev-b",
+      "status": "drafted",
+      "meta": {
+        "repo": "acme/api",
+        "number": 8,
+        "head_sha": "h8"
+      },
+      "result": null,
+      "draft": {
+        "body": "Two notes.",
+        "event": "COMMENT",
+        "comments": []
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": {
+        "url": "https://github.com/acme/api/pull/8/files",
+        "review_id": 801,
+        "state": "PENDING",
+        "note": "Pending review created: only you can see it until you submit it on GitHub."
+      },
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 3,
+      "kind": "issue",
+      "source_key": "acme/api#9",
+      "version": "c9",
+      "title": "Crash on start",
+      "url": "https://github.com/acme/api/issues/9",
+      "author": "dev-b",
+      "status": "published",
+      "meta": {
+        "repo": "acme/api",
+        "number": 9
+      },
+      "result": null,
+      "draft": {
+        "body": "Fixed in main."
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": {
+        "url": "https://github.com/acme/api/issues/9#issuecomment-901",
+        "comment_id": 901,
+        "note": "Comment posted."
+      },
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item is published, not ready"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item is held, not ready"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this item has no session to finalize"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the session returned an invalid draft",
+      "errors": [
+        "body must be text of at most 65536 characters"
+      ]
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "claude exited with 1: unexpected call: claude -p --output-format json --json-schema {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"summary\", \"reply\", \"injection_suspected\", \"injection_note\", \"memory\"], \"properties\": {\"summary\": {\"type\": \"string\"}, \"reply\": {\"type\": \"string\"}, \"injection_suspected\": {\"type\": \"boolean\"}, \"injection_note\": {\"type\": \"string\"}, \"memory\": {\"type\": \"array\", \"maxItems\": 5, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"scope\", \"note\"], \"properties\": {\"scope\": {\"type\": \"string\", \"enum\": [\"repo\", \"general\"]}, \"note\": {\"type\": \"string\", \"maxLength\": 400}}}}}} --permission-mode dontAsk --max-budget-usd 3 --tools Read,Grep,Glob --restricted --strict-mcp-config --allowedTools Read,Grep,Glob --add-dir <tmp>/context --resume s-fail"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 13,
+      "kind": "issue",
+      "source_key": "acme/api#22",
+      "version": "c22",
+      "title": "Good answer",
+      "url": "",
+      "author": "dev-b",
+      "status": "ready",
+      "meta": {
+        "repo": "acme/api",
+        "number": 22
+      },
+      "result": {
+        "reply": "a",
+        "summary": "Asked about a crash"
+      },
+      "draft": {
+        "body": "Fixed in the next release."
+      },
+      "session_id": "s-good",
+      "cwd": "<tmp>/dev-a",
+      "cost_usd": 0.25,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-13",
+          "tool": "claude",
+          "purpose": "analysis",
+          "session_id": "s-good",
+          "created_at": "<ts>"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 15,
+      "kind": "pr",
+      "source_key": "acme/api#24",
+      "version": "h24",
+      "title": "Review again",
+      "url": "",
+      "author": "dev-b",
+      "status": "ready",
+      "meta": {
+        "repo": "acme/api",
+        "number": 24,
+        "head_sha": "h24"
+      },
+      "result": null,
+      "draft": {
+        "body": "Please add a test.",
+        "event": "REQUEST_CHANGES",
+        "comments": [
+          {
+            "path": "src/app.py",
+            "line": 2,
+            "side": "RIGHT",
+            "body": "Test this.",
+            "severity": "important"
+          }
+        ]
+      },
+      "session_id": "s-pr",
+      "cwd": "<tmp>/dev-a",
+      "cost_usd": 0.5,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-15",
+          "tool": "claude",
+          "purpose": "analysis",
+          "session_id": "s-pr",
+          "created_at": "<ts>"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [
+        {
+          "id": 4,
+          "kind": "issue",
+          "source_key": "acme/api#10",
+          "title": "Slow start",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 5,
+          "kind": "pr",
+          "source_key": "acme/api#11",
+          "title": "Held change",
+          "url": "",
+          "author": "dev-b",
+          "status": "held",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 6,
+          "kind": "pr",
+          "source_key": "acme/api#12",
+          "title": "Bad draft",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 7,
+          "kind": "pr",
+          "source_key": "acme/api#13",
+          "title": "Rejected review",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 8,
+          "kind": "pr",
+          "source_key": "bitbucket:acme/api#3",
+          "title": "Bitbucket change",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 9,
+          "kind": "pr",
+          "source_key": "acme/none#1",
+          "title": "No repository",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 10,
+          "kind": "pr",
+          "source_key": "acme/web#3",
+          "title": "Web change",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "beta",
+          "project_name": "Beta",
+          "pr_state": "open"
+        },
+        {
+          "id": 11,
+          "kind": "issue",
+          "source_key": "acme/api#20",
+          "title": "No session",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 12,
+          "kind": "issue",
+          "source_key": "acme/api#21",
+          "title": "Bad answer",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.1,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 13,
+          "kind": "issue",
+          "source_key": "acme/api#22",
+          "title": "Good answer",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.25,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 14,
+          "kind": "issue",
+          "source_key": "acme/api#23",
+          "title": "Failed run",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 15,
+          "kind": "pr",
+          "source_key": "acme/api#24",
+          "title": "Review again",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.5,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        }
+      ],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": 3,
+        "kind": "issue",
+        "source_key": "acme/api#9",
+        "title": "Crash on start",
+        "url": "https://github.com/acme/api/issues/9",
+        "author": "dev-b",
+        "status": "published",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 2,
+        "kind": "pr",
+        "source_key": "acme/api#8",
+        "title": "Speed up the cache",
+        "url": "https://github.com/acme/api/pull/8",
+        "author": "dev-b",
+        "status": "drafted",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 1,
+        "kind": "pr",
+        "source_key": "acme/api#7",
+        "title": "Fix the parser",
+        "url": "https://github.com/acme/api/pull/7",
+        "author": "dev-b",
+        "status": "published",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      }
+    ]
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "published",
+          "{\"repo\": \"acme/api\", \"number\": 7, \"head_sha\": \"abc1234\", \"followup_issues\": [{\"number\": 42, \"url\": \"https://github.com/acme/api/issues/42\", \"title\": \"Follow up on the parser\", \"host\": \"github\"}]}",
+          null,
+          "{\"body\": \"Looks good.\", \"event\": \"APPROVE\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 3, \"side\": \"RIGHT\", \"body\": \"Nice name.\", \"severity\": \"nit\"}]}",
+          null,
+          0.0,
+          null,
+          "{\"url\": \"https://github.com/acme/api/pull/7#pullrequestreview-701\", \"review_id\": 701, \"state\": \"APPROVED\", \"note\": \"Review submitted.\"}",
+          "<ts>"
+        ],
+        [
+          2,
+          "drafted",
+          "{\"repo\": \"acme/api\", \"number\": 8, \"head_sha\": \"h8\"}",
+          null,
+          "{\"body\": \"Two notes.\", \"event\": \"COMMENT\", \"comments\": []}",
+          null,
+          0.0,
+          null,
+          "{\"url\": \"https://github.com/acme/api/pull/8/files\", \"review_id\": 801, \"state\": \"PENDING\", \"note\": \"Pending review created: only you can see it until you submit it on GitHub.\"}",
+          "<ts>"
+        ],
+        [
+          3,
+          "published",
+          "{\"repo\": \"acme/api\", \"number\": 9}",
+          null,
+          "{\"body\": \"Fixed in main.\"}",
+          null,
+          0.0,
+          null,
+          "{\"url\": \"https://github.com/acme/api/issues/9#issuecomment-901\", \"comment_id\": 901, \"note\": \"Comment posted.\"}",
+          "<ts>"
+        ],
+        [
+          4,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 10}",
+          null,
+          "{\"body\": \"Soon.\"}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          5,
+          "held",
+          "{\"repo\": \"acme/api\", \"number\": 11, \"head_sha\": \"h11\", \"held\": \"open before the repository was linked\"}",
+          null,
+          "{\"body\": \"Looks good.\", \"event\": \"APPROVE\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 3, \"side\": \"RIGHT\", \"body\": \"Nice name.\", \"severity\": \"nit\"}]}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          6,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 12, \"head_sha\": \"h12\"}",
+          null,
+          "{\"body\": \"x\"}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          7,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 13, \"head_sha\": \"h13\"}",
+          null,
+          "{\"body\": \"Looks good.\", \"event\": \"APPROVE\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 3, \"side\": \"RIGHT\", \"body\": \"Nice name.\", \"severity\": \"nit\"}]}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          8,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 3, \"head_sha\": \"bb3\", \"host\": \"bitbucket\"}",
+          null,
+          "{\"body\": \"Looks good.\", \"event\": \"APPROVE\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 3, \"side\": \"RIGHT\", \"body\": \"Nice name.\", \"severity\": \"nit\"}]}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          9,
+          "ready",
+          "{\"number\": 1}",
+          null,
+          "{\"body\": \"Looks good.\", \"event\": \"APPROVE\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 3, \"side\": \"RIGHT\", \"body\": \"Nice name.\", \"severity\": \"nit\"}]}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          10,
+          "ready",
+          "{\"repo\": \"acme/web\", \"number\": 3, \"head_sha\": \"w3\"}",
+          null,
+          "{\"body\": \"Looks good.\", \"event\": \"APPROVE\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 3, \"side\": \"RIGHT\", \"body\": \"Nice name.\", \"severity\": \"nit\"}]}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          11,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 20}",
+          null,
+          "{\"body\": \"a\"}",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          12,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 21}",
+          null,
+          "{\"body\": \"a\"}",
+          "s-bad",
+          0.1,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          13,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 22}",
+          "{\"reply\": \"a\", \"summary\": \"Asked about a crash\"}",
+          "{\"body\": \"Fixed in the next release.\"}",
+          "s-good",
+          0.25,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          14,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 23}",
+          null,
+          "{\"body\": \"a\"}",
+          "s-fail",
+          0.0,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          15,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 24, \"head_sha\": \"h24\"}",
+          null,
+          "{\"body\": \"Please add a test.\", \"event\": \"REQUEST_CHANGES\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 2, \"side\": \"RIGHT\", \"body\": \"Test this.\", \"severity\": \"important\"}]}",
+          "s-pr",
+          0.5,
+          null,
+          null,
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "sessions.open",
+          "[]"
+        ]
+      ],
+      "usage": [
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/9/issue\", \"status\": 502}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/10/issue\", \"status\": 502}"
+        ],
+        [
+          "item.followup_issue",
+          "pr",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"host\": \"github\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/5/publish\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/7/publish\", \"status\": 502}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/8/publish\", \"status\": 502}"
+        ],
+        [
+          "item.transition",
+          "pr",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"to\": \"published\", \"edited_draft\": false, \"mode\": \"publish\"}"
+        ],
+        [
+          "item.transition",
+          "pr",
+          "alpha",
+          null,
+          2,
+          null,
+          null,
+          "{\"to\": \"drafted\", \"edited_draft\": false, \"mode\": \"draft\"}"
+        ],
+        [
+          "item.transition",
+          "issue",
+          "alpha",
+          null,
+          3,
+          null,
+          null,
+          "{\"to\": \"published\", \"edited_draft\": false, \"mode\": \"publish\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/publish\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/5/finalize\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/11/finalize\", \"status\": 502}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/14/finalize\", \"status\": 502}"
+        ]
+      ]
+    },
+    "files": {
+      "gh_log": {
+        "mode": "644",
+        "content": "api user --jq .login\napi -X POST repos/acme/web/issues --input -\napi -X POST repos/acme/api/issues --input -\napi -X POST repos/acme/api/pulls/13/reviews --input -\napi -X POST repos/acme/api/pulls/7/reviews --input -\napi -X POST repos/acme/api/pulls/8/reviews --input -\napi -X POST repos/acme/api/issues/9/comments --input -\n"
+      },
+      "claude_log": {
+        "mode": "644",
+        "content": "-p --output-format json --json-schema {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"summary\", \"reply\", \"injection_suspected\", \"injection_note\", \"memory\"], \"properties\": {\"summary\": {\"type\": \"string\"}, \"reply\": {\"type\": \"string\"}, \"injection_suspected\": {\"type\": \"boolean\"}, \"injection_note\": {\"type\": \"string\"}, \"memory\": {\"type\": \"array\", \"maxItems\": 5, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"scope\", \"note\"], \"properties\": {\"scope\": {\"type\": \"string\", \"enum\": [\"repo\", \"general\"]}, \"note\": {\"type\": \"string\", \"maxLength\": 400}}}}}} --permission-mode dontAsk --max-budget-usd 3 --tools Read,Grep,Glob --restricted --strict-mcp-config --allowedTools Read,Grep,Glob --add-dir <tmp>/context --resume s-bad\n-p --output-format json --json-schema {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"summary\", \"reply\", \"injection_suspected\", \"injection_note\", \"memory\"], \"properties\": {\"summary\": {\"type\": \"string\"}, \"reply\": {\"type\": \"string\"}, \"injection_suspected\": {\"type\": \"boolean\"}, \"injection_note\": {\"type\": \"string\"}, \"memory\": {\"type\": \"array\", \"maxItems\": 5, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"scope\", \"note\"], \"properties\": {\"scope\": {\"type\": \"string\", \"enum\": [\"repo\", \"general\"]}, \"note\": {\"type\": \"string\", \"maxLength\": 400}}}}}} --permission-mode dontAsk --max-budget-usd 3 --tools Read,Grep,Glob --restricted --strict-mcp-config --allowedTools Read,Grep,Glob --add-dir <tmp>/context --resume s-fail\n-p --output-format json --json-schema {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"summary\", \"reply\", \"injection_suspected\", \"injection_note\", \"memory\"], \"properties\": {\"summary\": {\"type\": \"string\"}, \"reply\": {\"type\": \"string\"}, \"injection_suspected\": {\"type\": \"boolean\"}, \"injection_note\": {\"type\": \"string\"}, \"memory\": {\"type\": \"array\", \"maxItems\": 5, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"scope\", \"note\"], \"properties\": {\"scope\": {\"type\": \"string\", \"enum\": [\"repo\", \"general\"]}, \"note\": {\"type\": \"string\", \"maxLength\": 400}}}}}} --permission-mode dontAsk --max-budget-usd 3 --tools Read,Grep,Glob --restricted --strict-mcp-config --allowedTools Read,Grep,Glob --add-dir <tmp>/context --resume s-good\n-p --output-format json --json-schema {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"summary\", \"verdict\", \"review_body\", \"comments\", \"injection_suspected\", \"injection_note\", \"memory\", \"risk\", \"risk_reason\"], \"properties\": {\"summary\": {\"type\": \"string\"}, \"verdict\": {\"type\": \"string\", \"enum\": [\"APPROVE\", \"COMMENT\", \"REQUEST_CHANGES\"]}, \"risk\": {\"type\": \"string\", \"enum\": [\"low\", \"medium\", \"high\"]}, \"risk_reason\": {\"type\": \"string\"}, \"review_body\": {\"type\": \"string\"}, \"comments\": {\"type\": \"array\", \"maxItems\": 50, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"path\", \"line\", \"side\", \"body\", \"severity\"], \"properties\": {\"path\": {\"type\": \"string\"}, \"line\": {\"type\": \"integer\", \"minimum\": 1}, \"side\": {\"type\": \"string\", \"enum\": [\"LEFT\", \"RIGHT\"]}, \"body\": {\"type\": \"string\"}, \"severity\": {\"type\": \"string\", \"enum\": [\"important\", \"nit\"]}}}}, \"injection_suspected\": {\"type\": \"boolean\"}, \"injection_note\": {\"type\": \"string\"}, \"memory\": {\"type\": \"array\", \"maxItems\": 5, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"scope\", \"note\"], \"properties\": {\"scope\": {\"type\": \"string\", \"enum\": [\"repo\", \"general\"]}, \"note\": {\"type\": \"string\", \"maxLength\": 400}}}}}} --permission-mode dontAsk --max-budget-usd 3 --tools Read,Grep,Glob --restricted --strict-mcp-config --allowedTools Read,Grep,Glob --add-dir <tmp>/context --resume s-pr\n"
+      },
+      "alpha_index": {
+        "mode": "600",
+        "content": "[\n  {\n    \"path\": \"reviews/parser/review-2.md\",\n    \"title\": \"review\",\n    \"note\": \"\",\n    \"repo\": \"acme/api\",\n    \"source_item\": 1,\n    \"source_rel\": \"review.md\",\n    \"source_title\": \"Fix the parser\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"reviews/parser/review.md\",\n    \"title\": \"Parser review\",\n    \"note\": \"Keep for the release\",\n    \"repo\": \"acme/api\",\n    \"source_item\": 1,\n    \"source_rel\": \"review.md\",\n    \"source_title\": \"Fix the parser\",\n    \"saved_at\": \"<ts>\"\n  }\n]\n"
+      },
+      "beta_index": {
+        "mode": "600",
+        "content": "[\n  {\n    \"path\": \"notes.txt\",\n    \"title\": \"notes\",\n    \"note\": \"\",\n    \"repo\": \"acme/api\",\n    \"source_item\": 1,\n    \"source_rel\": \"notes.txt\",\n    \"source_title\": \"Fix the parser\",\n    \"saved_at\": \"<ts>\"\n  }\n]\n"
+      },
+      "saved": {
+        "mode": "600",
+        "content": "# Review\n\nThe parser.\n"
+      },
+      "saved_again": {
+        "mode": "600",
+        "content": "# Review\n\nThe parser.\n"
+      },
+      "saved_beta": {
+        "mode": "600",
+        "content": "Plain notes\n"
+      },
+      "alpha_dir": {
+        "mode": "755",
+        "content": null
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

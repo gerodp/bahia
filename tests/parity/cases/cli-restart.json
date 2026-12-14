@@ -1,0 +1,34 @@
+{
+  "name": "cli-restart",
+  "steps": [
+    {
+      "kind": "cli",
+      "argv": [
+        "restart",
+        "--detached"
+      ]
+    },
+    {
+      "kind": "sql",
+      "sql": []
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "restart"
+      ]
+    },
+    {
+      "kind": "file",
+      "path": "<tmp>/xdg/data/bahia/bahia.pid",
+      "content": "not json\n"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "restart",
+        "--detached"
+      ]
+    }
+  ]
+}

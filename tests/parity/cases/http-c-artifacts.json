@@ -1,0 +1,779 @@
+{
+  "name": "http-c-artifacts",
+  "steps": [
+    {
+      "kind": "file",
+      "path": "<tmp>/config.json",
+      "content": {
+        "projects": [
+          {
+            "id": "alpha",
+            "name": "Alpha",
+            "repos": [
+              "acme/api"
+            ],
+            "slack_servers": [],
+            "color": "teal",
+            "github": {
+              "pull_requests": false,
+              "issues": false,
+              "ignore_authors": []
+            }
+          },
+          {
+            "id": "beta",
+            "name": "Beta",
+            "repos": [
+              "acme/web"
+            ],
+            "slack_servers": [],
+            "color": "pink",
+            "github": {
+              "pull_requests": false,
+              "issues": false,
+              "ignore_authors": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "serve_start"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "nope",
+        "folder": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": 5,
+        "folder": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": "   "
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": "a/../b"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": ".git"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": "a\\b"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": "café"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": "1/2/3/4/5/6/7/8/9"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": " /drafts/ 2026 /"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/folder",
+      "body": {
+        "project": "alpha",
+        "folder": "drafts/2026"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "nope",
+        "path": "a.md",
+        "content": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "path": "a.md",
+        "content": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": 5,
+        "content": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "a.md"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "a.md",
+        "content": " \n\t"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "notes/",
+        "content": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "../x.md",
+        "content": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "notes/Plan Ü.md",
+        "content": "# Plan\n\nShip it, café.\n",
+        "title": "The   plan\n",
+        "session": "coordination"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "notes/Plan Ü.md",
+        "content": "# Plan, again\n",
+        "session": "coordination"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": " report.JSON ",
+        "content": "{\"a\": 1}\n",
+        "title": "",
+        "session": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "tables/data.csv",
+        "content": "a,b\n1,2\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "pages/page.html",
+        "content": "<p>hi</p>\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u1/Ñandú ﬁle.md",
+        "content": "# Ñandú\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u2/日本.md",
+        "content": "x\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u3/x.m-d",
+        "content": "x\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u4/data.tar.GZ",
+        "content": "x\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u5/bundle.tgz",
+        "content": "x\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u6/pic.svgz",
+        "content": "x\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+        "content": "x\n",
+        "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT  end"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u8/my_file--name.TXT",
+        "content": "x\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/write",
+      "body": {
+        "project": "alpha",
+        "path": "u9/.hidden.md",
+        "content": "x\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "nope",
+        "path": "x.md"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "notes/Plan-U.md",
+        "title": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "notes/Plan-U.md",
+        "folder": []
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "nothing.md"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "index.json"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "notes/Plan-U-2.md",
+        "folder": "../x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "notes/Plan-U-2.md",
+        "folder": "archive",
+        "title": "Old plan",
+        "note": "Kept for\nreference"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "report.json",
+        "title": "",
+        "note": ""
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/update",
+      "body": {
+        "project": "alpha",
+        "path": "u8/my_file--name.txt",
+        "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn!"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/delete",
+      "body": {
+        "project": "nope",
+        "path": "x.md"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/delete",
+      "body": {
+        "project": "alpha"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/delete",
+      "body": {
+        "project": "alpha",
+        "path": "gone.md"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/delete",
+      "body": {
+        "project": "alpha",
+        "path": "index.json"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/artifacts/delete",
+      "body": {
+        "project": "alpha",
+        "path": "tables/data.csv"
+      }
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/notes/Plan-U.md"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/notes/Plan-U.md?download=1"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/notes%2FPlan-U.md"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/report.json"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/pages/page.html"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/pages/page.html?download=true"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/index.json"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/missing.md"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/tables/data.csv"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/%2e%2e/%2e%2e/config.json"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/.index-x"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/beta/notes/Plan-U.md"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/zz_bad/notes/Plan-U.md"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/u3/x"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/u4/data.tar.gz"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/u5/bundle.tgz"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/u6/pic.svgz"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/u8/my_file--name.txt"
+    },
+    {
+      "kind": "http",
+      "path": "/artifacts/alpha/u1/Nandu-file.md?download=1"
+    },
+    {
+      "kind": "http",
+      "path": "/api/artifacts?project=alpha"
+    },
+    {
+      "kind": "http",
+      "path": "/api/artifacts/by-session?key=coordination"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "--json"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "--project",
+        "nope"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "--project",
+        "beta"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "--json"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>",
+        "BAHIA_PROJECT": "beta"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "--project",
+        "nope"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "write",
+        "--path",
+        "cli/x.md"
+      ],
+      "stdin": "x\n",
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "write",
+        "--path",
+        "cli/x.md",
+        "--project",
+        "alpha"
+      ],
+      "stdin": "x\n"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "write",
+        "--path",
+        "cli/empty.md",
+        "--project",
+        "alpha"
+      ],
+      "stdin": "",
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "write",
+        "--path",
+        "cli/From the CLI.md",
+        "--title",
+        "From the CLI"
+      ],
+      "stdin": "# From the CLI\n",
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>",
+        "BAHIA_PROJECT": "alpha",
+        "BAHIA_SESSION": "coordination-alpha"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "--project",
+        "beta",
+        "write",
+        "--path",
+        "more/second.md"
+      ],
+      "stdin": "second\n",
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "write",
+        "--path",
+        "more/third.md",
+        "--project",
+        "beta"
+      ],
+      "stdin": "third\n",
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>",
+        "BAHIA_PROJECT": "alpha"
+      }
+    },
+    {
+      "kind": "http",
+      "path": "/api/artifacts/by-session?key=coordination-alpha"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "--project",
+        "alpha"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "dump",
+      "files": {
+        "root": "<tmp>/xdg/data/bahia/artifacts",
+        "alpha": "<tmp>/xdg/data/bahia/artifacts/alpha",
+        "index": "<tmp>/xdg/data/bahia/artifacts/alpha/index.json",
+        "plan": "<tmp>/xdg/data/bahia/artifacts/alpha/notes/Plan-U.md",
+        "plan_moved_from": "<tmp>/xdg/data/bahia/artifacts/alpha/notes/Plan-U-2.md",
+        "plan_moved": "<tmp>/xdg/data/bahia/artifacts/alpha/archive/Plan-U-2.md",
+        "archive": "<tmp>/xdg/data/bahia/artifacts/alpha/archive",
+        "notes": "<tmp>/xdg/data/bahia/artifacts/alpha/notes",
+        "report": "<tmp>/xdg/data/bahia/artifacts/alpha/report.json",
+        "tables": "<tmp>/xdg/data/bahia/artifacts/alpha/tables",
+        "drafts": "<tmp>/xdg/data/bahia/artifacts/alpha/drafts/2026",
+        "cli": "<tmp>/xdg/data/bahia/artifacts/alpha/cli/From-the-CLI.md",
+        "beta_index": "<tmp>/xdg/data/bahia/artifacts/beta/index.json",
+        "beta_second": "<tmp>/xdg/data/bahia/artifacts/beta/more/second.md"
+      }
+    },
+    {
+      "kind": "serve_stop"
+    }
+  ]
+}

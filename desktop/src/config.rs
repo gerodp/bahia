@@ -1,0 +1,346 @@
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use url::Url;
+
+pub const DEFAULT_PORT: u16 = 8765;
+
+/// Runtime configuration resolved from CLI arguments and environment variables.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DesktopConfig {
+    pub port: u16,
+    pub binary: Option<PathBuf>,
+    pub data_dir: PathBuf,
+}
+
+/// How the desktop window should handle a URL request.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum NavigationAction {
+    /// Load directly inside the current webview.
+    AllowInWebview,
+    /// Open in a secondary managed Bahia window (same-origin `_blank` / `window.open`).
+    OpenSecondaryWindow(Url),
+    /// Hand off to the operating system's default browser (`http` / `https` only).
+    OpenInSystemBrowser(Url),
+    /// Reject the navigation (unsafe or unsupported scheme).
+    Block,
+}
+
+impl DesktopConfig {
+    pub fn from_process() -> Self {
+        let args: Vec<String> = std::env::args().skip(1).collect();
+        let env: HashMap<String, String> = std::env::vars().collect();
+        Self::parse(&args, &env)
+    }
+
+    pub fn parse(args: &[String], env: &HashMap<String, String>) -> Self {
+        let mut port = env
+            .get("BAHIA_PORT")
+            .and_then(|v| v.parse::<u16>().ok())
+            .filter(|&p| p > 0)
+            .unwrap_or(DEFAULT_PORT);
+
+        let mut iter = args.iter();
+        while let Some(arg) = iter.next() {
+            if arg == "--port" {
+                if let Some(val) = iter.next()
+                    && let Ok(parsed) = val.parse::<u16>()
+                    && parsed > 0
+                {
+                    port = parsed;
+                }
+            } else if let Some(val) = arg.strip_prefix("--port=")
+                && let Ok(parsed) = val.parse::<u16>()
+                && parsed > 0
+            {
+                port = parsed;
+            }
+        }
+
+        let binary = env.get("BAHIA_BIN").filter(|v| !v.is_empty()).map(PathBuf::from);
+        let data_dir = resolve_data_dir(env);
+
+        Self { port, binary, data_dir }
+    }
+
+    pub fn desk_url(&self) -> Url {
+        desk_url(self.port)
+    }
+}
+
+/// Base URL of the local bahia HTTP server.
+pub fn desk_url(port: u16) -> Url {
+    Url::parse(&format!("http://127.0.0.1:{port}/")).expect("valid loopback URL")
+}
+
+/// Resolve the data folder the same way the core `bahia` binary does.
+pub fn resolve_data_dir(env: &HashMap<String, String>) -> PathBuf {
+    if let Some(data) = env.get("BAHIA_DATA").filter(|v| !v.is_empty()) {
+        return PathBuf::from(data);
+    }
+    if let Some(xdg) = env.get("XDG_DATA_HOME").filter(|v| !v.is_empty()) {
+        return PathBuf::from(xdg).join("bahia");
+    }
+    let home = env
+        .get("HOME")
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/"));
+    home.join(".local").join("share").join("bahia")
+}
+
+/// Find the `bahia` CLI binary: explicit override, then `~/.cargo/bin/bahia`, then `PATH`.
+pub fn resolve_binary(
+    configured: Option<&Path>,
+    home: Option<&Path>,
+    path_env: Option<&str>,
+    exists: &dyn Fn(&Path) -> bool,
+) -> Option<PathBuf> {
+    if let Some(path) = configured
+        && exists(path)
+    {
+        return Some(path.to_path_buf());
+    }
+    if let Some(home) = home {
+        let cargo_bin = home.join(".cargo").join("bin").join("bahia");
+        if exists(&cargo_bin) {
+            return Some(cargo_bin);
+        }
+    }
+    if let Some(paths) = path_env {
+        for dir in std::env::split_paths(paths) {
+            let candidate = dir.join("bahia");
+            if exists(&candidate) {
+                return Some(candidate);
+            }
+        }
+    }
+    None
+}
+
+/// Whether `url` targets the local bahia server on `port`.
+pub fn is_desk_origin(url: &Url, port: u16) -> bool {
+    if url.scheme() != "http" {
+        return false;
+    }
+    let Some(host) = url.host_str() else {
+        return false;
+    };
+    let host_ok = host.eq_ignore_ascii_case("127.0.0.1") || host.eq_ignore_ascii_case("localhost");
+    host_ok && url.port_or_known_default() == Some(port)
+}
+
+/// Whether `url` is Tauri's internal bundled splash-screen origin or `about:blank`.
+fn is_internal_app_url(url: &Url) -> bool {
+    if url.as_str() == "about:blank" {
+        return true;
+    }
+    if url.scheme() == "tauri" {
+        return true;
+    }
+    url.scheme() == "http" && url.host_str() == Some("tauri.localhost")
+}
+
+/// Decide what to do with a top-level navigation inside a webview.
+pub fn classify_navigation(url: &Url, port: u16) -> NavigationAction {
+    if is_internal_app_url(url) || is_desk_origin(url, port) {
+        return NavigationAction::AllowInWebview;
+    }
+    if matches!(url.scheme(), "http" | "https") {
+        return NavigationAction::OpenInSystemBrowser(url.clone());
+    }
+    NavigationAction::Block
+}
+
+/// Decide what to do when the page calls `window.open` or clicks a `target="_blank"` link.
+pub fn classify_new_window(url: &Url, port: u16) -> NavigationAction {
+    if is_desk_origin(url, port) {
+        return NavigationAction::OpenSecondaryWindow(url.clone());
+    }
+    if matches!(url.scheme(), "http" | "https") {
+        return NavigationAction::OpenInSystemBrowser(url.clone());
+    }
+    NavigationAction::Block
+}
+
+/// Shell-safe single-quoted argument for POSIX sh / zsh.
+pub fn shell_quote(value: &str) -> String {
+    if value.is_empty() {
+        return "''".to_string();
+    }
+    let mut out = String::with_capacity(value.len() + 2);
+    out.push('\'');
+    for ch in value.chars() {
+        if ch == '\'' {
+            out.push_str("'\\''");
+        } else {
+            out.push(ch);
+        }
+    }
+    out.push('\'');
+    out
+}
+
+/// Build the argv that starts `bahia serve --port <port>` through the user's login shell,
+/// so the daemon inherits PATH (`claude`, `gh`, `git`) and `BAHIA_ASSETS` even when launched
+/// from Spotlight or the Dock.
+pub fn daemon_login_shell_argv(shell: &str, binary: &Path, port: u16) -> Vec<String> {
+    let script = format!("exec \"$0\" serve --port {port}");
+    vec![
+        shell.to_string(),
+        "-lic".to_string(),
+        script,
+        binary.to_string_lossy().into_owned(),
+    ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn env_of(pairs: &[(&str, &str)]) -> HashMap<String, String> {
+        pairs
+            .iter()
+            .map(|(k, v)| ((*k).to_string(), (*v).to_string()))
+            .collect()
+    }
+
+    #[test]
+    fn parses_default_port_and_cli_overrides() {
+        let env = env_of(&[("HOME", "/Users/dev")]);
+        let cfg = DesktopConfig::parse(&[], &env);
+        assert_eq!(cfg.port, DEFAULT_PORT);
+        assert_eq!(cfg.data_dir, PathBuf::from("/Users/dev/.local/share/bahia"));
+
+        let env_port = env_of(&[("HOME", "/Users/dev"), ("BAHIA_PORT", "8790")]);
+        let cfg = DesktopConfig::parse(&[], &env_port);
+        assert_eq!(cfg.port, 8790);
+
+        let args = vec!["--port".to_string(), "8791".to_string()];
+        let cfg = DesktopConfig::parse(&args, &env_port);
+        assert_eq!(cfg.port, 8791);
+
+        let args_eq = vec!["--port=8792".to_string()];
+        let cfg = DesktopConfig::parse(&args_eq, &env_port);
+        assert_eq!(cfg.port, 8792);
+
+        let invalid = vec!["--port=0".to_string(), "--port".to_string(), "abc".to_string()];
+        let cfg = DesktopConfig::parse(&invalid, &env_port);
+        assert_eq!(cfg.port, 8790);
+    }
+
+    #[test]
+    fn resolves_data_dir_precedence() {
+        let home = env_of(&[("HOME", "/Users/dev")]);
+        assert_eq!(resolve_data_dir(&home), PathBuf::from("/Users/dev/.local/share/bahia"));
+
+        let xdg = env_of(&[("HOME", "/Users/dev"), ("XDG_DATA_HOME", "/tmp/xdg")]);
+        assert_eq!(resolve_data_dir(&xdg), PathBuf::from("/tmp/xdg/bahia"));
+
+        let explicit = env_of(&[
+            ("HOME", "/Users/dev"),
+            ("XDG_DATA_HOME", "/tmp/xdg"),
+            ("BAHIA_DATA", "/tmp/custom"),
+        ]);
+        assert_eq!(resolve_data_dir(&explicit), PathBuf::from("/tmp/custom"));
+    }
+
+    #[test]
+    fn resolves_binary_in_expected_order() {
+        let custom = PathBuf::from("/opt/bahia");
+        let cargo = PathBuf::from("/Users/dev/.cargo/bin/bahia");
+        let usr_local = PathBuf::from("/usr/local/bin/bahia");
+
+        let found = resolve_binary(
+            Some(&custom),
+            Some(Path::new("/Users/dev")),
+            Some("/usr/local/bin"),
+            &|p| p == custom || p == cargo || p == usr_local,
+        );
+        assert_eq!(found, Some(custom.clone()));
+
+        let found = resolve_binary(
+            Some(&custom),
+            Some(Path::new("/Users/dev")),
+            Some("/usr/local/bin"),
+            &|p| p == cargo || p == usr_local,
+        );
+        assert_eq!(found, Some(cargo));
+
+        let found = resolve_binary(None, Some(Path::new("/Users/dev")), Some("/bin:/usr/local/bin"), &|p| {
+            p == usr_local
+        });
+        assert_eq!(found, Some(usr_local));
+
+        let found = resolve_binary(None, Some(Path::new("/Users/dev")), Some("/bin"), &|_| false);
+        assert_eq!(found, None);
+    }
+
+    #[test]
+    fn classifies_navigation_urls_safely() {
+        let same_ip = Url::parse("http://127.0.0.1:8765/memory").unwrap();
+        assert_eq!(classify_navigation(&same_ip, 8765), NavigationAction::AllowInWebview);
+
+        let same_localhost = Url::parse("http://localhost:8765/artifacts#project=a").unwrap();
+        assert_eq!(
+            classify_navigation(&same_localhost, 8765),
+            NavigationAction::AllowInWebview
+        );
+
+        let splash = Url::parse("tauri://localhost/index.html").unwrap();
+        assert_eq!(classify_navigation(&splash, 8765), NavigationAction::AllowInWebview);
+
+        let other_port = Url::parse("http://127.0.0.1:9999/").unwrap();
+        assert_eq!(
+            classify_navigation(&other_port, 8765),
+            NavigationAction::OpenInSystemBrowser(other_port)
+        );
+
+        let github = Url::parse("https://github.com/acme/api/pull/42").unwrap();
+        assert_eq!(
+            classify_navigation(&github, 8765),
+            NavigationAction::OpenInSystemBrowser(github)
+        );
+
+        let file_url = Url::parse("file:///etc/passwd").unwrap();
+        assert_eq!(classify_navigation(&file_url, 8765), NavigationAction::Block);
+
+        let js_url = Url::parse("javascript:alert(1)").unwrap();
+        assert_eq!(classify_navigation(&js_url, 8765), NavigationAction::Block);
+    }
+
+    #[test]
+    fn classifies_new_window_urls() {
+        let artifact = Url::parse("http://127.0.0.1:8765/artifacts#project=acme").unwrap();
+        assert_eq!(
+            classify_new_window(&artifact, 8765),
+            NavigationAction::OpenSecondaryWindow(artifact)
+        );
+
+        let github = Url::parse("https://github.com/acme/api/issues/7").unwrap();
+        assert_eq!(
+            classify_new_window(&github, 8765),
+            NavigationAction::OpenInSystemBrowser(github)
+        );
+
+        let file_url = Url::parse("file:///tmp/x.html").unwrap();
+        assert_eq!(classify_new_window(&file_url, 8765), NavigationAction::Block);
+    }
+
+    #[test]
+    fn quotes_shell_arguments_and_builds_login_shell_argv() {
+        assert_eq!(shell_quote(""), "''");
+        assert_eq!(shell_quote("/a/b"), "'/a/b'");
+        assert_eq!(shell_quote("it's ok"), "'it'\\''s ok'");
+
+        let argv = daemon_login_shell_argv("/bin/zsh", Path::new("/Users/dev/.cargo/bin/bahia"), 8765);
+        assert_eq!(
+            argv,
+            vec![
+                "/bin/zsh",
+                "-lic",
+                "exec \"$0\" serve --port 8765",
+                "/Users/dev/.cargo/bin/bahia",
+            ]
+        );
+    }
+}

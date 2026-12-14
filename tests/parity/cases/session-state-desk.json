@@ -1,0 +1,92 @@
+{
+  "name": "session-state-desk",
+  "steps": [
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "coordination",
+        "working",
+        "--antigravity"
+      ],
+      "stdin": {
+        "hookEventName": "PreInvocation",
+        "conversationId": "49fe8936-7975-48e3-b2ba-2e4562390cf9"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "coordination",
+        "waiting",
+        "--antigravity"
+      ],
+      "stdin": {
+        "hookEventName": "Stop",
+        "conversationId": "../x; rm -rf"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "coordination",
+        "working",
+        "--antigravity"
+      ],
+      "stdin": {
+        "conversationId": 7
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "review-1",
+        "waiting"
+      ],
+      "stdin": {
+        "hook_event_name": "Stop",
+        "session_id": "s",
+        "last_assistant_message": "Looks good."
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "coordination",
+        "working",
+        "--antigravity"
+      ],
+      "stdin": {
+        "hookEventName": "PreInvocation",
+        "conversationId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "kind": "dump",
+      "tables": {
+        "items": "SELECT id, kind, status, meta, updated_at FROM items ORDER BY id",
+        "state": "SELECT key, value FROM state ORDER BY key",
+        "task_events": "SELECT id, item_id, kind, summary, detail, created_at FROM task_events ORDER BY id",
+        "usage_events": {
+          "db": "usage.db",
+          "sql": "SELECT ts, event, kind, project, tool, item_id, duration_ms, cost_usd, meta FROM usage_events ORDER BY id"
+        }
+      },
+      "files": {
+        "data": "<tmp>/xdg/data/bahia",
+        "bahia.db": {
+          "path": "<tmp>/xdg/data/bahia/bahia.db",
+          "content": false
+        },
+        "usage.db": {
+          "path": "<tmp>/xdg/data/bahia/usage.db",
+          "content": false
+        }
+      }
+    }
+  ]
+}

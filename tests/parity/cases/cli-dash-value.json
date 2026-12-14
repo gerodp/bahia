@@ -1,0 +1,9 @@
+{
+  "name": "cli-dash-value",
+  "deviation": 15,
+  "steps": [
+    {"kind": "cli", "argv": ["session-state", "-x y", "working"], "stdin": {"hook_event_name": "UserPromptSubmit"}},
+    {"kind": "cli", "argv": ["task-state", "-1 2", "working"]},
+    {"kind": "cli", "argv": ["session-state", "item-1", "working"], "stdin": {"hook_event_name": "UserPromptSubmit"}}
+  ]
+}

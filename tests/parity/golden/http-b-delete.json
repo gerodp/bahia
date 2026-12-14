@@ -1,0 +1,324 @@
+[
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "commits": 1,
+      "uncommitted": false
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "commits": 0,
+      "uncommitted": true
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "only a task can be deleted"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "deleted": 2
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "deleted": 3
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "deleted": 4
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "deleted": 5
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 6,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "After the deletes",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [
+        {
+          "id": 6,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "After the deletes",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        }
+      ],
+      "review": [
+        {
+          "id": 1,
+          "kind": "pr",
+          "source_key": "acme/api#7",
+          "title": "Fix the parser",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        }
+      ],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": []
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "pr",
+          "acme/api#7",
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 7, \"head_sha\": \"h7\"}",
+          null,
+          null
+        ],
+        [
+          6,
+          "task",
+          "task:<key>",
+          "backlog",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\"}",
+          null,
+          null
+        ]
+      ],
+      "sessions": [],
+      "task_events": [],
+      "state": [
+        [
+          "deleted_item",
+          "5"
+        ],
+        [
+          "sessions.open",
+          "[]"
+        ]
+      ],
+      "usage": [
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/delete\", \"status\": 502}"
+        ],
+        [
+          "item.created",
+          "task",
+          "alpha",
+          "claude",
+          6,
+          "{}"
+        ]
+      ]
+    },
+    "files": {
+      "branch2": null,
+      "branch3": null,
+      "worktrees": null,
+      "work4": null,
+      "main": {
+        "mode": "644",
+        "content": "259960c2c654e20ce58c51e66d821f65565d0973\n"
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

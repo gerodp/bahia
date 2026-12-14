@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bahia-token" content="{{TOKEN}}">
+  <title>bahia · memory</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1><a href="/">bahia</a> · memory</h1>
+    <nav>
+      <a class="button" href="/">Back to the desk</a>
+      <a class="button" href="/artifacts">Artifacts</a>
+      <a class="button" href="/settings">Settings</a>
+    </nav>
+  </header>
+  <div class="settings-layout">
+    <nav class="settings-nav" id="memory-nav" aria-label="Memories"></nav>
+    <main class="settings-main">
+      <section class="settings-section" aria-labelledby="memory-title">
+        <div class="memory-head">
+          <div class="memory-title-wrap">
+            <h2 id="memory-title"></h2>
+            <span id="memory-provider" class="memory-provider" hidden></span>
+          </div>
+          <div class="memory-tools">
+            <button type="button" id="memory-fill" title="Runs one agent over the default branch and your recent Claude Code sessions in this repository">Fill from repo and sessions</button>
+            <a class="button" id="memory-improve" href="/#session=memory">Improve with Claude</a>
+            <button type="button" id="memory-edit">Edit</button>
+          </div>
+        </div>
+        <p class="hint" id="memory-hint"></p>
+        <p class="fill-status" id="memory-fill-status" role="status"></p>
+        <div id="memory-body" class="markdown"></div>
+        <div id="memory-editor" hidden>
+          <textarea rows="28" spellcheck="false" aria-label="Memory text"></textarea>
+          <div class="actions">
+            <button type="button" class="primary" id="memory-save">Save</button>
+            <button type="button" id="memory-cancel">Cancel</button>
+            <span id="memory-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/markdown.js"></script>
+  <script src="/static/projects.js"></script>
+  <script src="/static/memory.js"></script>
+</body>
+</html>

@@ -1,0 +1,1021 @@
+{
+ "texts": [
+  [
+   "---\nname: a\ndescription: b\n---\n",
+   [
+    "a",
+    "b"
+   ]
+  ],
+  [
+   "---\r\nname: crlf\r\ndescription: Windows lines\r\n---\r\nbody\r\n",
+   [
+    "crlf",
+    "Windows lines"
+   ]
+  ],
+  [
+   "---  \nname: 'quoted'\ndescription: \"double\"\n---",
+   [
+    "quoted",
+    "double"
+   ]
+  ],
+  [
+   "---\nname: x\n---\n# Title\n\n  First real line  \nSecond\n",
+   [
+    "x",
+    "First real line"
+   ]
+  ],
+  [
+   "---\nNAME: Upper\nDescription: |\n  one\n\n  two\n   three\nother: z\n---\n",
+   [
+    "Upper",
+    "one two three"
+   ]
+  ],
+  [
+   "---\ndescription: >\n\n---\nbody line\n",
+   [
+    null,
+    "body line"
+   ]
+  ],
+  [
+   "---\nname:\ndescription:\n---\n",
+   [
+    null,
+    ""
+   ]
+  ],
+  [
+   "---\n name: indented\nno colon here\n: empty key\nname: 'a\"\n---\n",
+   [
+    "'a\"",
+    ""
+   ]
+  ],
+  [
+   "---\nname: \"\"\ndescription: ''\n---\nfallback\n",
+   [
+    null,
+    "fallback"
+   ]
+  ],
+  [
+   "no frontmatter\n---\nname: ignored\n---\n",
+   [
+    null,
+    "no frontmatter"
+   ]
+  ],
+  [
+   "---\nname: open\nnever closed\n",
+   [
+    null,
+    "---"
+   ]
+  ],
+  [
+   "---\n---\n",
+   [
+    null,
+    "---"
+   ]
+  ],
+  [
+   "---\n\n---\n",
+   [
+    null,
+    ""
+   ]
+  ],
+  [
+   "",
+   [
+    null,
+    ""
+   ]
+  ],
+  [
+   "#only heading\n#another\n",
+   [
+    null,
+    ""
+   ]
+  ],
+  [
+   "---\ndescription: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \n---\n",
+   [
+    null,
+    "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+   ]
+  ],
+  [
+   "---\ndescription: tab\there\u001cfile-sep nbsp em\n---\n",
+   [
+    null,
+    "tab here"
+   ]
+  ],
+  [
+   "---\u001c\nname: py-space-after-dashes\n---\n",
+   [
+    "py-space-after-dashes",
+    ""
+   ]
+  ],
+  [
+   "---\nname: a\n---x\nname: b\n---\n",
+   [
+    "b",
+    ""
+   ]
+  ],
+  [
+   "---\nname: multi\n---\n---\nname: second\n---\n",
+   [
+    "multi",
+    "---"
+   ]
+  ],
+  [
+   "---\ndescription: |-\n\tTabbed\n\tblock\n---\n",
+   [
+    null,
+    "Tabbed block"
+   ]
+  ],
+  [
+   "---\nname: ünï\ndescription: ñ\n---\n",
+   [
+    "ünï",
+    "ñ"
+   ]
+  ],
+  [
+   "---\nname: v description: line-sep\n---\n",
+   [
+    "v",
+    "line-sep"
+   ]
+  ]
+ ],
+ "names": [
+  [
+   null,
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "  ",
+   null
+  ],
+  [
+   "/",
+   null
+  ],
+  [
+   "//x",
+   "x"
+  ],
+  [
+   "/release",
+   "release"
+  ],
+  [
+   "ops:deploy",
+   "ops:deploy"
+  ],
+  [
+   "../escape",
+   null
+  ],
+  [
+   "a..b",
+   null
+  ],
+  [
+   "bad name",
+   null
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   null
+  ],
+  [
+   ".hidden",
+   null
+  ],
+  [
+   "-dash",
+   null
+  ],
+  [
+   "x/y",
+   "x/y"
+  ],
+  [
+   "ünï",
+   null
+  ],
+  [
+   " trimmed \n",
+   "trimmed"
+  ],
+  [
+   "ok\n",
+   "ok"
+  ],
+  [
+   "Ok_1.2:3/4-5",
+   "Ok_1.2:3/4-5"
+  ],
+  [
+   " nbsp",
+   "nbsp"
+  ]
+ ],
+ "tree": [
+  [
+   "file",
+   "repo/.claude/skills/b-skill/SKILL.md",
+   "---\nname: B-Skill\n---\nBee\n"
+  ],
+  [
+   "file",
+   "repo/.claude/skills/a-skill/SKILL.md",
+   "Ay\n"
+  ],
+  [
+   "file",
+   "repo/.claude/skills/.hidden/SKILL.md",
+   "Hidden\n"
+  ],
+  [
+   "file",
+   "repo/.claude/skills/no-md/README.md",
+   "none\n"
+  ],
+  [
+   "file",
+   "repo/.claude/skills/bad name/SKILL.md",
+   "---\nname: also bad\n---\n"
+  ],
+  [
+   "file",
+   "repo/.claude/skills/fallback/SKILL.md",
+   "---\nname: bad name\n---\nfalls back to the folder\n"
+  ],
+  [
+   "file",
+   "repo/.claude/skills/notdir",
+   "a file\n"
+  ],
+  [
+   "file",
+   "repo/.claude/skills/bytes/SKILL.md",
+   {
+    "bytes": [
+     255,
+     254,
+     66,
+     97,
+     100,
+     32,
+     98,
+     121,
+     116,
+     101,
+     115,
+     13,
+     10,
+     108,
+     105,
+     110,
+     101,
+     32,
+     116,
+     119,
+     111,
+     10
+    ]
+   }
+  ],
+  [
+   "file",
+   "repo/.claude/skills/long/SKILL.md",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/top.md",
+   "Top command\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/a.md",
+   "A\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/a/b.md",
+   "A slash b\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/a.b.md",
+   "Dotted stem\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/.secret/x.md",
+   "hidden folder\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/deep/er/est.md",
+   "Deep\n"
+  ],
+  [
+   "dir",
+   "repo/.claude/commands/folder.md"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/folder.md/inner.md",
+   "Inside a folder named .md\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/notes.txt",
+   "not markdown\n"
+  ],
+  [
+   "file",
+   "repo/.claude/commands/UPPER.MD",
+   "case\n"
+  ],
+  [
+   "file",
+   "outside/linked/via-link.md",
+   "Through a link\n"
+  ],
+  [
+   "link",
+   "repo/.claude/commands/linked",
+   "../../../outside/linked"
+  ],
+  [
+   "link",
+   "repo/.claude/commands/file-link.md",
+   "../../../outside/linked/via-link.md"
+  ],
+  [
+   "file",
+   "repo/.agents/skills/agent-one/SKILL.md",
+   "Agent one\n"
+  ],
+  [
+   "file",
+   "repo/.agents/commands/ignored.md",
+   "not scanned\n"
+  ],
+  [
+   "file",
+   "repo/.agent/skills/A-SKILL/SKILL.md",
+   "Duplicate by case\n"
+  ],
+  [
+   "file",
+   "home/.claude/skills/video/SKILL.md",
+   "---\nname: video\n---\nRecord\n"
+  ],
+  [
+   "file",
+   "home/.claude/commands/ship.md",
+   "Ship it\n"
+  ],
+  [
+   "file",
+   "home/.gemini/config/skills/cfg/SKILL.md",
+   "Config\n"
+  ],
+  [
+   "file",
+   "home/.gemini/antigravity/skills/video/SKILL.md",
+   "Agy video\n"
+  ],
+  [
+   "file",
+   "home/.gemini/antigravity-cli/skills/cli/SKILL.md",
+   "Cli\n"
+  ],
+  [
+   "file",
+   "home/.agents/skills/delta/SKILL.md",
+   "Delta\n"
+  ],
+  [
+   "file",
+   "home/.agents/commands/ignored.md",
+   "Only Claude's commands\n"
+  ],
+  [
+   "file",
+   "other-claude/skills/zeta/SKILL.md",
+   "Zeta\n"
+  ]
+ ],
+ "repo_files": [
+  [
+   ".claude/skills/release/SKILL.md",
+   "---\nname: release\n---\nTag\n"
+  ],
+  [
+   ".agents/skills/smoke/SKILL.md",
+   "Smoke\n"
+  ],
+  [
+   ".agent/skills/one/SKILL.md",
+   "One\n"
+  ],
+  [
+   ".claude/commands/bench.md",
+   "Bench\n"
+  ],
+  [
+   ".claude/commands/ns/sub/cmd.md",
+   "Nested\n"
+  ],
+  [
+   ".claude/commands/.hidden/x.md",
+   "hidden\n"
+  ],
+  [
+   ".claude/commands/x.txt",
+   "not md\n"
+  ],
+  [
+   "./.claude/skills/dot/SKILL.md",
+   "Leading dot slash\n"
+  ],
+  [
+   ".claude//skills/double/SKILL.md",
+   "Double slash\n"
+  ],
+  [
+   ".github/skills/no/SKILL.md",
+   "wrong root\n"
+  ],
+  [
+   ".claude/skills/too/deep/SKILL.md",
+   "too deep\n"
+  ],
+  [
+   ".claude/commands/.md",
+   "empty stem\n"
+  ],
+  [
+   ".claude/skills/crlf/SKILL.md",
+   "---\r\nname: crlf-name\r\ndescription: From CRLF\r\n---\r\n"
+  ]
+ ],
+ "calls": [
+  {
+   "repo": "repo",
+   "tool": "claude",
+   "counts": {
+    "top": 3,
+    "video": 3,
+    "B-Skill": 1
+   },
+   "found": [
+    {
+     "name": "top",
+     "description": "Top command",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/top.md",
+     "uses": 3
+    },
+    {
+     "name": "video",
+     "description": "Record",
+     "source": "claude",
+     "path": "<root>/home/.claude/skills/video/SKILL.md",
+     "uses": 3
+    },
+    {
+     "name": "B-Skill",
+     "description": "Bee",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/b-skill/SKILL.md",
+     "uses": 1
+    },
+    {
+     "name": "a",
+     "description": "A",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/a.md",
+     "uses": 0
+    },
+    {
+     "name": "a-skill",
+     "description": "Ay",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/a-skill/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "a.b",
+     "description": "Dotted stem",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/a.b.md",
+     "uses": 0
+    },
+    {
+     "name": "a:b",
+     "description": "A slash b",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/a/b.md",
+     "uses": 0
+    },
+    {
+     "name": "agent-one",
+     "description": "Agent one",
+     "source": "repo",
+     "path": "<root>/repo/.agents/skills/agent-one/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "bytes",
+     "description": "��Bad bytes",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/bytes/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "deep:er:est",
+     "description": "Deep",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/deep/er/est.md",
+     "uses": 0
+    },
+    {
+     "name": "fallback",
+     "description": "falls back to the folder",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/fallback/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "file-link",
+     "description": "Through a link",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/file-link.md",
+     "uses": 0
+    },
+    {
+     "name": "folder.md:inner",
+     "description": "Inside a folder named .md",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/folder.md/inner.md",
+     "uses": 0
+    },
+    {
+     "name": "long",
+     "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/long/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "ship",
+     "description": "Ship it",
+     "source": "claude",
+     "path": "<root>/home/.claude/commands/ship.md",
+     "uses": 0
+    },
+    {
+     "name": "cfg",
+     "description": "Config",
+     "source": "agy",
+     "path": "<root>/home/.gemini/config/skills/cfg/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cli",
+     "description": "Cli",
+     "source": "agy",
+     "path": "<root>/home/.gemini/antigravity-cli/skills/cli/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "delta",
+     "description": "Delta",
+     "source": "agy",
+     "path": "<root>/home/.agents/skills/delta/SKILL.md",
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "repo": "repo",
+   "tool": "antigravity",
+   "counts": {},
+   "found": [
+    {
+     "name": "a",
+     "description": "A",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/a.md",
+     "uses": 0
+    },
+    {
+     "name": "a-skill",
+     "description": "Ay",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/a-skill/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "a.b",
+     "description": "Dotted stem",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/a.b.md",
+     "uses": 0
+    },
+    {
+     "name": "a:b",
+     "description": "A slash b",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/a/b.md",
+     "uses": 0
+    },
+    {
+     "name": "agent-one",
+     "description": "Agent one",
+     "source": "repo",
+     "path": "<root>/repo/.agents/skills/agent-one/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "B-Skill",
+     "description": "Bee",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/b-skill/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "bytes",
+     "description": "��Bad bytes",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/bytes/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "deep:er:est",
+     "description": "Deep",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/deep/er/est.md",
+     "uses": 0
+    },
+    {
+     "name": "fallback",
+     "description": "falls back to the folder",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/fallback/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "file-link",
+     "description": "Through a link",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/file-link.md",
+     "uses": 0
+    },
+    {
+     "name": "folder.md:inner",
+     "description": "Inside a folder named .md",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/folder.md/inner.md",
+     "uses": 0
+    },
+    {
+     "name": "long",
+     "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "source": "repo",
+     "path": "<root>/repo/.claude/skills/long/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "top",
+     "description": "Top command",
+     "source": "repo",
+     "path": "<root>/repo/.claude/commands/top.md",
+     "uses": 0
+    },
+    {
+     "name": "cfg",
+     "description": "Config",
+     "source": "agy",
+     "path": "<root>/home/.gemini/config/skills/cfg/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cli",
+     "description": "Cli",
+     "source": "agy",
+     "path": "<root>/home/.gemini/antigravity-cli/skills/cli/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "delta",
+     "description": "Delta",
+     "source": "agy",
+     "path": "<root>/home/.agents/skills/delta/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "video",
+     "description": "Agy video",
+     "source": "agy",
+     "path": "<root>/home/.gemini/antigravity/skills/video/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "ship",
+     "description": "Ship it",
+     "source": "claude",
+     "path": "<root>/home/.claude/commands/ship.md",
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "repo": "missing-repo",
+   "repo_files": true,
+   "tool": "claude",
+   "counts": {
+    "bench": 2
+   },
+   "found": [
+    {
+     "name": "bench",
+     "description": "Bench",
+     "source": "repo",
+     "path": ".claude/commands/bench.md",
+     "uses": 2
+    },
+    {
+     "name": "crlf-name",
+     "description": "From CRLF",
+     "source": "repo",
+     "path": ".claude/skills/crlf/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "dot",
+     "description": "Leading dot slash",
+     "source": "repo",
+     "path": "./.claude/skills/dot/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "double",
+     "description": "Double slash",
+     "source": "repo",
+     "path": ".claude//skills/double/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "ns:sub:cmd",
+     "description": "Nested",
+     "source": "repo",
+     "path": ".claude/commands/ns/sub/cmd.md",
+     "uses": 0
+    },
+    {
+     "name": "one",
+     "description": "One",
+     "source": "repo",
+     "path": ".agent/skills/one/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "release",
+     "description": "Tag",
+     "source": "repo",
+     "path": ".claude/skills/release/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "smoke",
+     "description": "Smoke",
+     "source": "repo",
+     "path": ".agents/skills/smoke/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "ship",
+     "description": "Ship it",
+     "source": "claude",
+     "path": "<root>/home/.claude/commands/ship.md",
+     "uses": 0
+    },
+    {
+     "name": "video",
+     "description": "Record",
+     "source": "claude",
+     "path": "<root>/home/.claude/skills/video/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cfg",
+     "description": "Config",
+     "source": "agy",
+     "path": "<root>/home/.gemini/config/skills/cfg/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cli",
+     "description": "Cli",
+     "source": "agy",
+     "path": "<root>/home/.gemini/antigravity-cli/skills/cli/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "delta",
+     "description": "Delta",
+     "source": "agy",
+     "path": "<root>/home/.agents/skills/delta/SKILL.md",
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "repo_files": true,
+   "tool": "antigravity",
+   "counts": {},
+   "claude_dir": "other-claude",
+   "agy_dirs": [],
+   "found": [
+    {
+     "name": "bench",
+     "description": "Bench",
+     "source": "repo",
+     "path": ".claude/commands/bench.md",
+     "uses": 0
+    },
+    {
+     "name": "crlf-name",
+     "description": "From CRLF",
+     "source": "repo",
+     "path": ".claude/skills/crlf/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "dot",
+     "description": "Leading dot slash",
+     "source": "repo",
+     "path": "./.claude/skills/dot/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "double",
+     "description": "Double slash",
+     "source": "repo",
+     "path": ".claude//skills/double/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "ns:sub:cmd",
+     "description": "Nested",
+     "source": "repo",
+     "path": ".claude/commands/ns/sub/cmd.md",
+     "uses": 0
+    },
+    {
+     "name": "one",
+     "description": "One",
+     "source": "repo",
+     "path": ".agent/skills/one/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "release",
+     "description": "Tag",
+     "source": "repo",
+     "path": ".claude/skills/release/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "smoke",
+     "description": "Smoke",
+     "source": "repo",
+     "path": ".agents/skills/smoke/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "zeta",
+     "description": "Zeta",
+     "source": "claude",
+     "path": "<root>/other-claude/skills/zeta/SKILL.md",
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "tool": "claude",
+   "counts": {},
+   "claude_dir": "other-claude",
+   "found": [
+    {
+     "name": "zeta",
+     "description": "Zeta",
+     "source": "claude",
+     "path": "<root>/other-claude/skills/zeta/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cfg",
+     "description": "Config",
+     "source": "agy",
+     "path": "<root>/home/.gemini/config/skills/cfg/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cli",
+     "description": "Cli",
+     "source": "agy",
+     "path": "<root>/home/.gemini/antigravity-cli/skills/cli/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "delta",
+     "description": "Delta",
+     "source": "agy",
+     "path": "<root>/home/.agents/skills/delta/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "video",
+     "description": "Agy video",
+     "source": "agy",
+     "path": "<root>/home/.gemini/antigravity/skills/video/SKILL.md",
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "tool": "claude",
+   "counts": {},
+   "repo_files_empty": true,
+   "found": [
+    {
+     "name": "ship",
+     "description": "Ship it",
+     "source": "claude",
+     "path": "<root>/home/.claude/commands/ship.md",
+     "uses": 0
+    },
+    {
+     "name": "video",
+     "description": "Record",
+     "source": "claude",
+     "path": "<root>/home/.claude/skills/video/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cfg",
+     "description": "Config",
+     "source": "agy",
+     "path": "<root>/home/.gemini/config/skills/cfg/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "cli",
+     "description": "Cli",
+     "source": "agy",
+     "path": "<root>/home/.gemini/antigravity-cli/skills/cli/SKILL.md",
+     "uses": 0
+    },
+    {
+     "name": "delta",
+     "description": "Delta",
+     "source": "agy",
+     "path": "<root>/home/.agents/skills/delta/SKILL.md",
+     "uses": 0
+    }
+   ]
+  }
+ ]
+}

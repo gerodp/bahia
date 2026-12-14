@@ -1,0 +1,226 @@
+{
+  "name": "http-a-deviations",
+  "deviation": [
+    4,
+    8,
+    9,
+    10,
+    16
+  ],
+  "steps": [
+    {
+      "kind": "serve_start"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/nowhere",
+      "body": "{bad"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/nowhere",
+      "body": "{\"a\": }"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/nowhere",
+      "body": "{} x"
+    },
+    {
+      "kind": "http",
+      "raw": "POST /nowhere HTTP/1.1\r\nHost: 127.0.0.1:<port>\r\nX-Bahia-Token: <token>\r\nContent-Length: 1\r\n\r\n{"
+    },
+    {
+      "kind": "http",
+      "raw": "POST /nowhere HTTP/1.1\r\nHost: 127.0.0.1:<port>\r\nX-Bahia-Token: <token>\r\nContent-Length: 1000000000000000000000000000000\r\n\r\n"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/nowhere",
+      "body": "{\u0000}\u0000"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/nowhere",
+      "body": "﻿{}"
+    },
+    {
+      "kind": "http",
+      "path": "/api/usage/summary?days=%D9%A3"
+    },
+    {
+      "kind": "http",
+      "path": "/api/feed?limit=%D9%A3"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/settings",
+      "body": {
+        "projects": [
+          {
+            "id": [
+              "alpha"
+            ],
+            "name": "Alpha",
+            "repos": [
+              "acme/api"
+            ],
+            "local_repos": [
+              "<tmp>/dev-a"
+            ],
+            "slack_servers": [],
+            "color": "teal"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/settings",
+      "body": {
+        "projects": [
+          {
+            "id": {
+              "a": 1
+            },
+            "name": "Alpha",
+            "repos": [
+              "acme/api"
+            ],
+            "local_repos": [
+              "<tmp>/dev-a"
+            ],
+            "slack_servers": [],
+            "color": "teal"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/settings",
+      "body": {
+        "projects": [
+          {
+            "id": "alpha",
+            "name": "Alpha",
+            "repos": [
+              "acme/api"
+            ],
+            "local_repos": [
+              "<tmp>/dev-a"
+            ],
+            "slack_servers": [],
+            "color": [
+              "teal"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/usage",
+      "body": {
+        "events": [
+          {
+            "event": {
+              "a": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/usage",
+      "body": {
+        "events": [
+          {
+            "event": "ui.action"
+          },
+          {
+            "event": [
+              "ui.action"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "http",
+      "path": "/api/settings"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/settings",
+      "body": {
+        "projects": [
+          {
+            "id": "alpha",
+            "name": "Alpha",
+            "repos": [
+              "acme/api"
+            ],
+            "local_repos": [
+              "<tmp>/dev-a"
+            ],
+            "slack_servers": [],
+            "color": "teal"
+          }
+        ],
+        "mcp": {
+          "http": true
+        }
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/mcp",
+      "token": false,
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/mcp",
+      "token": false,
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          }
+        }
+      },
+      "headers": {
+        "MCP-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/list"
+      }
+    },
+    {
+      "kind": "serve_stop"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "cli-app-macos",
+  "platforms": [
+    "macos"
+  ],
+  "steps": [
+    {
+      "kind": "fake",
+      "program": "open",
+      "rules": [
+        {
+          "match": "*"
+        }
+      ]
+    },
+    {
+      "kind": "file",
+      "path": "<tmp>/home/Applications/Chrome Apps.localized/aaa-other.app/Contents/Info.plist",
+      "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>CrAppModeShortcutURL</key>\n\t<string>http://127.0.0.1:1/</string>\n</dict>\n</plist>\n"
+    },
+    {
+      "kind": "file",
+      "path": "<tmp>/home/Applications/Chrome Apps.localized/broken.app/Contents/Info.plist",
+      "content": "not a plist\n"
+    },
+    {
+      "kind": "serve_start"
+    },
+    {
+      "kind": "file",
+      "path": "<tmp>/home/Applications/Chrome Apps.localized/bahia.app/Contents/Info.plist",
+      "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>CrAppModeShortcutURL</key>\n\t<string>http://127.0.0.1:<port>/</string>\n</dict>\n</plist>\n"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "open",
+        "--start",
+        "--port",
+        "<port>"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "install-app",
+        "--port",
+        "8799"
+      ]
+    },
+    {
+      "kind": "dump",
+      "files": {
+        "app": "<tmp>/home/Applications/bahia.app",
+        "contents": "<tmp>/home/Applications/bahia.app/Contents",
+        "plist": {
+          "path": "<tmp>/home/Applications/bahia.app/Contents/Info.plist",
+          "content": false
+        },
+        "script": {
+          "path": "<tmp>/home/Applications/bahia.app/Contents/MacOS/bahia",
+          "content": false
+        },
+        "resources": "<tmp>/home/Applications/bahia.app/Contents/Resources",
+        "icon": {
+          "path": "<tmp>/home/Applications/bahia.app/Contents/Resources/bahia.icns",
+          "content": false
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "install-app",
+        "--po",
+        "8799"
+      ]
+    },
+    {
+      "kind": "file",
+      "path": "<tmp>/home/Applications/bahia.app/Contents/Info.plist",
+      "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>CFBundleIdentifier</key>\n\t<string>com.example.other</string>\n</dict>\n</plist>\n"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "install-app"
+      ]
+    },
+    {
+      "kind": "file",
+      "path": "<tmp>/home/Applications/bahia.app/Contents/Info.plist",
+      "content": "not a plist\n"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "install-app"
+      ]
+    },
+    {
+      "kind": "serve_stop"
+    },
+    {
+      "kind": "dump",
+      "files": {
+        "open_log": "<tmp>/log/open.log"
+      }
+    }
+  ]
+}

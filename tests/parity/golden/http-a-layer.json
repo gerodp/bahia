@@ -1,0 +1,919 @@
+[
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "language": "en",
+      "agents": {
+        "max_parallel": 2,
+        "max_budget_usd": 3.0,
+        "model": "",
+        "session_tool": "claude"
+      },
+      "github": {
+        "poll_minutes": 5,
+        "issues_per_day": 20,
+        "issues_per_author_per_day": 3
+      },
+      "bitbucket": {
+        "email": ""
+      },
+      "slack": {
+        "enabled": false,
+        "poll_minutes": 10,
+        "model": "haiku"
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "terminal": {
+        "theme": "bahia"
+      },
+      "mcp": {
+        "http": false
+      },
+      "artifacts": {
+        "dir": "",
+        "remote": ""
+      },
+      "code": {
+        "dir": ""
+      }
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": []
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "limit must be a number from 1 to 200"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "days must be a number from 1 to 365"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "days must be a number from 1 to 365"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": []
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 501,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 501</p>\n        <p>Message: Unsupported method ('PUT').</p>\n        <p>Error code explanation: 501 - Server does not support this operation.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "status": 501,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 501</p>\n        <p>Message: Unsupported method ('DELETE').</p>\n        <p>Error code explanation: 501 - Server does not support this operation.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "status": 501,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": ""
+  },
+  {
+    "status": 501,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 501</p>\n        <p>Message: Unsupported method ('OPTIONS').</p>\n        <p>Error code explanation: 501 - Server does not support this operation.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "status": 501,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 501</p>\n        <p>Message: Unsupported method ('get').</p>\n        <p>Error code explanation: 501 - Server does not support this operation.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 400</p>\n        <p>Message: Bad request syntax ('GET /a b HTTP/1.1').</p>\n        <p>Error code explanation: 400 - Bad request syntax or unsupported method.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "answer": null
+  },
+  {
+    "status": 414,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 414</p>\n        <p>Message: Request-URI Too Long.</p>\n        <p>Error code explanation: 414 - URI is too long.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "status": 431,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 431</p>\n        <p>Message: Line too long.</p>\n        <p>Error code explanation: 431 - got more than 65536 bytes when reading header line.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 431,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 431</p>\n        <p>Message: Too many headers.</p>\n        <p>Error code explanation: 431 - got more than 100 headers.</p>\n    </body>\n</html>\n"
+  },
+  {
+    "status": 413,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "request body too large"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 413,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "request body too large"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 413,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "request body too large"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "missing or wrong token"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "language": "en",
+      "agents": {
+        "max_parallel": 2,
+        "max_budget_usd": 3.0,
+        "model": "",
+        "session_tool": "claude"
+      },
+      "github": {
+        "poll_minutes": 5,
+        "issues_per_day": 20,
+        "issues_per_author_per_day": 3
+      },
+      "bitbucket": {
+        "email": ""
+      },
+      "slack": {
+        "enabled": false,
+        "poll_minutes": 10,
+        "model": "haiku"
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "terminal": {
+        "theme": "bahia"
+      },
+      "mcp": {
+        "http": false
+      },
+      "artifacts": {
+        "dir": "",
+        "remote": ""
+      },
+      "code": {
+        "dir": ""
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "name": "artifact-guard",
+  "steps": [
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "<tmp>/scratchpad/diagram.html",
+          "content": "<p>"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "<tmp>/scratchpad/notes.MD"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "../elsewhere/notes.md"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "<tmp>/dev-a/.bahia-artifacts/plan.html"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "docs/guide.md"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "<tmp>/library/alpha/design/flow.svg"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "<tmp>/home/.claude/plans/plan.md"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "<tmp>/scratchpad/seed.py"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": 5
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "<tmp>/scratchpad/x.html"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": "not json"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a",
+        "<tmp>/library/alpha"
+      ],
+      "stdin": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "<tmp>/home/.claude/plans/plan.md"
+        }
+      },
+      "env": {
+        "CLAUDE_CONFIG_DIR": null
+      }
+    }
+  ]
+}

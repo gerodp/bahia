@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "me",
+    "conversations",
+    "injection_suspected",
+    "injection_note"
+  ],
+  "properties": {
+    "me": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "user_id",
+        "name"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "conversations": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel_id",
+          "channel_name",
+          "thread_ts",
+          "permalink",
+          "kind",
+          "last_ts",
+          "last_from_me",
+          "messages"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "string"
+          },
+          "channel_name": {
+            "type": "string"
+          },
+          "thread_ts": {
+            "type": "string"
+          },
+          "permalink": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "dm",
+              "mention",
+              "thread",
+              "channel"
+            ]
+          },
+          "last_ts": {
+            "type": "string"
+          },
+          "last_from_me": {
+            "type": "boolean"
+          },
+          "messages": {
+            "type": "array",
+            "maxItems": 15,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "author",
+                "ts",
+                "text",
+                "from_me"
+              ],
+              "properties": {
+                "author": {
+                  "type": "string"
+                },
+                "ts": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "from_me": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "injection_suspected": {
+      "type": "boolean"
+    },
+    "injection_note": {
+      "type": "string"
+    }
+  }
+}

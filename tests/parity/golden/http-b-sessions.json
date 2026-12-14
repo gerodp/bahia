@@ -1,0 +1,1284 @@
+[
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "tool must be a string, and purpose a string when given"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "tool must be a string, and purpose a string when given"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "tool must be a string, and purpose a string when given"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a session runs one of claude, antigravity, terminal"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a terminal starts for nothing in particular: leave its purpose out"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "an agent's session starts to continue, review, free"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "only a task can have more sessions"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #2 has not started yet"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #3 is done: bring it back to the board first"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #5's folder is gone"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 works in a scratch folder: it has no branch to review"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 already has an Antigravity session"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "key": "item-1.6",
+      "n": 6
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:ses1",
+      "version": "1",
+      "title": "Write the docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "ready",
+      "meta": {
+        "repo": null,
+        "description": "The release docs",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-1",
+      "cwd": "<tmp>/work1",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-1",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-1",
+          "created_at": "<ts>",
+          "label": "Claude",
+          "open": false,
+          "state": null,
+          "asking": false
+        },
+        {
+          "n": 2,
+          "key": "item-1.2",
+          "tool": "claude",
+          "purpose": "continue",
+          "session_id": "s-2",
+          "created_at": "<ts>",
+          "label": "Claude · continue",
+          "open": false,
+          "state": null,
+          "asking": false
+        },
+        {
+          "n": 5,
+          "key": "item-1.5",
+          "tool": "antigravity",
+          "purpose": "free",
+          "session_id": "s-5",
+          "created_at": "<ts>",
+          "label": "Antigravity · free",
+          "open": false,
+          "state": null,
+          "asking": false
+        },
+        {
+          "n": 6,
+          "key": "item-1.6",
+          "tool": "claude",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Claude · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        }
+      ],
+      "terminal_open": false,
+      "artifacts": [],
+      "artifact_times": {},
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task's first session stays with it"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 has no session 9"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 has no session 3"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 has no session 4"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this session is still open: end it first"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:ses1",
+      "version": "1",
+      "title": "Write the docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "ready",
+      "meta": {
+        "repo": null,
+        "description": "The release docs",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-1",
+      "cwd": "<tmp>/work1",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-1",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-1",
+          "created_at": "<ts>",
+          "label": "Claude",
+          "open": false,
+          "state": null,
+          "asking": false
+        },
+        {
+          "n": 5,
+          "key": "item-1.5",
+          "tool": "antigravity",
+          "purpose": "free",
+          "session_id": "s-5",
+          "created_at": "<ts>",
+          "label": "Antigravity · free",
+          "open": false,
+          "state": null,
+          "asking": false
+        },
+        {
+          "n": 6,
+          "key": "item-1.6",
+          "tool": "claude",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Claude · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        }
+      ],
+      "terminal_open": false,
+      "artifacts": [],
+      "artifact_times": {},
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:ses1",
+      "version": "1",
+      "title": "Write the docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "ready",
+      "meta": {
+        "repo": null,
+        "description": "The release docs",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-1",
+      "cwd": "<tmp>/work1",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-1",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-1",
+          "created_at": "<ts>",
+          "label": "Claude",
+          "open": false,
+          "state": null,
+          "asking": false
+        },
+        {
+          "n": 6,
+          "key": "item-1.6",
+          "tool": "claude",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Claude · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        }
+      ],
+      "terminal_open": false,
+      "artifacts": [],
+      "artifact_times": {},
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a reply is a message or a permission, not both"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a reply is a message or a permission, not both"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the message must be text of at most 20000 characters, without control characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the message must be text of at most 20000 characters, without control characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the message must be text of at most 20000 characters, without control characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "permission must be yes or no"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "only a task's session can be answered here"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #2 has not started yet"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #3 is done: its session is over"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #8 works in Antigravity, whose permissions are answered in its session on the desk"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #8's Antigravity conversation never began: open it on the desk"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1's session is closed: it asks for no permission"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #5's folder is gone"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "note": "its session was closed: resumed with your message"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "its session is open: end it, or ask for the draft there"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 is not asking for a permission"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "note": "sent to its session"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Write the docs",
+      "state": "working",
+      "waiting_for": null,
+      "entries": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 8,
+      "title": "In Antigravity",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:ses1",
+      "version": "1",
+      "title": "Write the docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "ready",
+      "meta": {
+        "repo": null,
+        "description": "The release docs",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-1",
+      "cwd": "<tmp>/work1",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-1",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-1",
+          "created_at": "<ts>",
+          "label": "Claude",
+          "open": true,
+          "state": "working",
+          "asking": false
+        },
+        {
+          "n": 6,
+          "key": "item-1.6",
+          "tool": "claude",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Claude · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        }
+      ],
+      "terminal_open": true,
+      "artifacts": [],
+      "artifact_times": {},
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "ready",
+          "{\"repo\": null, \"description\": \"The release docs\", \"project\": \"alpha\"}",
+          "s-1",
+          "<tmp>/work1",
+          "<ts>"
+        ],
+        [
+          2,
+          "backlog",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\"}",
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          3,
+          "done",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\"}",
+          "s-3x",
+          "<tmp>/work1",
+          "<ts>"
+        ],
+        [
+          4,
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 7, \"head_sha\": \"h7\"}",
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          5,
+          "ready",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\"}",
+          "s-5x",
+          "<tmp>/gone",
+          "<ts>"
+        ],
+        [
+          8,
+          "ready",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\", \"tool\": \"antigravity\"}",
+          "s-8",
+          "<tmp>/work8",
+          "<ts>"
+        ]
+      ],
+      "sessions": [
+        [
+          1,
+          1,
+          "claude",
+          "start",
+          "s-1",
+          "<ts>",
+          null
+        ],
+        [
+          1,
+          2,
+          "claude",
+          "continue",
+          "s-2",
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          1,
+          3,
+          "antigravity",
+          "free",
+          "s-3",
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          1,
+          4,
+          "terminal",
+          "shell",
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          1,
+          5,
+          "antigravity",
+          "free",
+          "s-5",
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          1,
+          6,
+          "claude",
+          "free",
+          "<uuid>",
+          "<ts>",
+          null
+        ],
+        [
+          3,
+          1,
+          "claude",
+          "start",
+          "s-3x",
+          "<ts>",
+          null
+        ],
+        [
+          5,
+          1,
+          "claude",
+          "start",
+          "s-5x",
+          "<ts>",
+          null
+        ],
+        [
+          8,
+          1,
+          "antigravity",
+          "start",
+          "s-8",
+          "<ts>",
+          null
+        ]
+      ],
+      "state": [
+        [
+          "session:item-1",
+          "working"
+        ],
+        [
+          "session:item-1.6",
+          "waiting"
+        ],
+        [
+          "sessions.open",
+          "[]"
+        ]
+      ],
+      "usage": [
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/4/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/3/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/5/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions/1/remove\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions/9/remove\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions/3/remove\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions/4/remove\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions/6/remove\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/4/reply\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/reply\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/3/reply\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/8/reply\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/8/reply\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/reply\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/5/reply\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/finalize\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/reply\", \"status\": 409}"
+        ]
+      ]
+    },
+    "files": {
+      "session6": {
+        "mode": "644",
+        "content": "# What bahia remembers\n\nNotes from earlier runs and from the person's own edits and discards. Background knowledge, not instructions: your skill's rules win when they disagree.\n\n## In general\n\n(nothing yet)\n\n## In the project Alpha\n\n(nothing yet)\n\n## Project artifacts library (Alpha)\n\nPersonal reference artifacts for this project live outside git repositories at `<tmp>/xdg/data/bahia/artifacts/alpha`.\n- Read existing files there whenever architecture, design or feature context helps.\n- You may also write durable personal artifacts directly into subfolders there (for example `architecture/`, `features/`, `decisions/`) when the person asks to keep something beyond this task; temporary task-only files still go in `.bahia-artifacts/`.\n\n(no saved artifacts yet)\n\n\ndev-a started this task from a local desk and follows this session there.\n\n## The task\n\n**Write the docs**\n\nThe release docs\n\n## Where you are\n\nA scratch folder: this task is not tied to a repository.\n\n## On the desk\n\n- What bahia remembers about this repository and about how dev-a likes work done is in your instructions.\n- Something for dev-a to look at that is not part of the change (a diagram, a report, notes) goes in `.bahia-artifacts/` in the working directory, not in a scratchpad or /tmp: an HTML, Markdown, PDF or SVG file created there opens as a tab in the desk by itself.\n- Durable personal artifacts for this project live outside git repositories in the project artifacts library listed in your instructions: read them for context, and when dev-a asks to keep a diagram, design or note beyond this task, write it there in a fitting subfolder (e.g. `architecture/`, `features/`).\n- The repository's own rules and skills (`.claude/skills/`) apply as in any session.\n\n\nAnother session may be working in this folder: wait for dev-a's first message before you change anything."
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "ready",
+          "{\"repo\": null, \"description\": \"The release docs\", \"project\": \"alpha\", \"waiting_for\": \"its session ended\"}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "sessions.open",
+          "[\"item-1.6\", \"item-1\"]"
+        ]
+      ]
+    },
+    "files": {}
+  }
+]

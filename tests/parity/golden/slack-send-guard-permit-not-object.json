@@ -1,0 +1,7 @@
+[
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"bahia could not check this send: the Slack send permit is not a JSON object\"}}\n",
+    "stderr": ""
+  }
+]

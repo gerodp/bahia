@@ -1,0 +1,1602 @@
+[
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "folder must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "folder must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "folder name cannot be empty"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid folder name: '..'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid folder name: '.git'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid folder path: 'a\\\\b'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid folder name: 'café'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "folder nesting is at most 8 levels deep"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "folder": "drafts/2026"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "folder": "drafts/2026"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "path and content must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "path and content must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "nothing to write"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the path must end with a file name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid folder name: '..'"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "notes/Plan-U.md",
+      "folder": "notes",
+      "name": "Plan-U.md",
+      "title": "The plan",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": "coordination",
+      "saved_at": "<ts>",
+      "size": 24,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/notes/Plan-U.md"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "notes/Plan-U-2.md",
+      "folder": "notes",
+      "name": "Plan-U-2.md",
+      "title": "Plan U",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": "coordination",
+      "saved_at": "<ts>",
+      "size": 14,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/notes/Plan-U-2.md"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "report.json",
+      "folder": "",
+      "name": "report.json",
+      "title": "report",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 9,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/report.json"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "tables/data.csv",
+      "folder": "tables",
+      "name": "data.csv",
+      "title": "data",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 8,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/tables/data.csv"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "pages/page.html",
+      "folder": "pages",
+      "name": "page.html",
+      "title": "page",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 10,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/pages/page.html"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u1/Nandu-file.md",
+      "folder": "u1",
+      "name": "Nandu-file.md",
+      "title": "Nandu file",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 10,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u1/Nandu-file.md"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u2/artifact.md",
+      "folder": "u2",
+      "name": "artifact.md",
+      "title": "artifact",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u2/artifact.md"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u3/x",
+      "folder": "u3",
+      "name": "x",
+      "title": "x",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u3/x"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u4/data.tar.gz",
+      "folder": "u4",
+      "name": "data.tar.gz",
+      "title": "data.tar",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u4/data.tar.gz"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u5/bundle.tgz",
+      "folder": "u5",
+      "name": "bundle.tgz",
+      "title": "bundle",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u5/bundle.tgz"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u6/pic.svgz",
+      "folder": "u6",
+      "name": "pic.svgz",
+      "title": "pic",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u6/pic.svgz"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+      "folder": "u7",
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+      "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u8/my_file--name.txt",
+      "folder": "u8",
+      "name": "my_file--name.txt",
+      "title": "my file name",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u8/my_file--name.txt"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u9/hidden.md",
+      "folder": "u9",
+      "name": "hidden.md",
+      "title": "hidden",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u9/hidden.md"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "path must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "title, note and folder must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "title, note and folder must be text"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such saved artifact"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such saved artifact"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid folder name: '..'"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "archive/Plan-U-2.md",
+      "folder": "archive",
+      "name": "Plan-U-2.md",
+      "title": "Old plan",
+      "note": "Kept for reference",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": "coordination",
+      "saved_at": "<ts>",
+      "size": 14,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/archive/Plan-U-2.md"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "report.json",
+      "folder": "",
+      "name": "report.json",
+      "title": "report",
+      "note": "",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 9,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/report.json"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "alpha",
+      "path": "u8/my_file--name.txt",
+      "folder": "u8",
+      "name": "my_file--name.txt",
+      "title": "my file name",
+      "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "repo": null,
+      "source_item": null,
+      "source_rel": null,
+      "source_title": "",
+      "source_session": null,
+      "saved_at": "<ts>",
+      "size": 2,
+      "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u8/my_file--name.txt"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "path must be text"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such saved artifact"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such saved artifact"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "deleted": true
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": {
+      "length": 11520,
+      "fnv1a": "ff99a6cc07de9694"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/markdown; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"Plan-U.md\"; filename*=UTF-8''Plan-U.md"
+    },
+    "body": "# Plan\n\nShip it, café.\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": {
+      "length": 11520,
+      "fnv1a": "ff99a6cc07de9694"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": {
+      "a": 1
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<p>hi</p>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"page.html\"; filename*=UTF-8''page.html"
+    },
+    "body": "<p>hi</p>\n"
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"x\"; filename*=UTF-8''x"
+    },
+    "body": "x\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/x-tar",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"data.tar.gz\"; filename*=UTF-8''data.tar.gz"
+    },
+    "body": "x\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/x-tar",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"bundle.tgz\"; filename*=UTF-8''bundle.tgz"
+    },
+    "body": "x\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "image/svg+xml",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"pic.svgz\"; filename*=UTF-8''pic.svgz"
+    },
+    "body": "x\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "x\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/markdown; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"Nandu-file.md\"; filename*=UTF-8''Nandu-file.md"
+    },
+    "body": "# Ñandú\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "root": "<tmp>/xdg/data/bahia/artifacts",
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "color": "teal",
+          "dir": "<tmp>/xdg/data/bahia/artifacts/alpha",
+          "folders": [
+            "archive",
+            "drafts",
+            "drafts/2026",
+            "notes",
+            "pages",
+            "u1",
+            "u2",
+            "u3",
+            "u4",
+            "u5",
+            "u6",
+            "u7",
+            "u8",
+            "u9"
+          ],
+          "items": [
+            {
+              "project": "alpha",
+              "path": "report.json",
+              "folder": "",
+              "name": "report.json",
+              "title": "report",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 9,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/report.json"
+            },
+            {
+              "project": "alpha",
+              "path": "archive/Plan-U-2.md",
+              "folder": "archive",
+              "name": "Plan-U-2.md",
+              "title": "Old plan",
+              "note": "Kept for reference",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": "coordination",
+              "saved_at": "<ts>",
+              "size": 14,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/archive/Plan-U-2.md"
+            },
+            {
+              "project": "alpha",
+              "path": "notes/Plan-U.md",
+              "folder": "notes",
+              "name": "Plan-U.md",
+              "title": "The plan",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": "coordination",
+              "saved_at": "<ts>",
+              "size": 24,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/notes/Plan-U.md"
+            },
+            {
+              "project": "alpha",
+              "path": "pages/page.html",
+              "folder": "pages",
+              "name": "page.html",
+              "title": "page",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 10,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/pages/page.html"
+            },
+            {
+              "project": "alpha",
+              "path": "u1/Nandu-file.md",
+              "folder": "u1",
+              "name": "Nandu-file.md",
+              "title": "Nandu file",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 10,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u1/Nandu-file.md"
+            },
+            {
+              "project": "alpha",
+              "path": "u2/artifact.md",
+              "folder": "u2",
+              "name": "artifact.md",
+              "title": "artifact",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u2/artifact.md"
+            },
+            {
+              "project": "alpha",
+              "path": "u3/x",
+              "folder": "u3",
+              "name": "x",
+              "title": "x",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u3/x"
+            },
+            {
+              "project": "alpha",
+              "path": "u4/data.tar.gz",
+              "folder": "u4",
+              "name": "data.tar.gz",
+              "title": "data.tar",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u4/data.tar.gz"
+            },
+            {
+              "project": "alpha",
+              "path": "u5/bundle.tgz",
+              "folder": "u5",
+              "name": "bundle.tgz",
+              "title": "bundle",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u5/bundle.tgz"
+            },
+            {
+              "project": "alpha",
+              "path": "u6/pic.svgz",
+              "folder": "u6",
+              "name": "pic.svgz",
+              "title": "pic",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u6/pic.svgz"
+            },
+            {
+              "project": "alpha",
+              "path": "u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+              "folder": "u7",
+              "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+              "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md"
+            },
+            {
+              "project": "alpha",
+              "path": "u8/my_file--name.txt",
+              "folder": "u8",
+              "name": "my_file--name.txt",
+              "title": "my file name",
+              "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u8/my_file--name.txt"
+            },
+            {
+              "project": "alpha",
+              "path": "u9/hidden.md",
+              "folder": "u9",
+              "name": "hidden.md",
+              "title": "hidden",
+              "note": "",
+              "repo": null,
+              "source_item": null,
+              "source_rel": null,
+              "source_title": "",
+              "source_session": null,
+              "saved_at": "<ts>",
+              "size": 2,
+              "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/u9/hidden.md"
+            }
+          ]
+        }
+      ],
+      "backup": {
+        "state": "off"
+      }
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "project": "alpha",
+        "path": "archive/Plan-U-2.md",
+        "folder": "archive",
+        "name": "Plan-U-2.md",
+        "title": "Old plan",
+        "note": "Kept for reference",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": "coordination",
+        "saved_at": "<ts>",
+        "size": 14,
+        "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/archive/Plan-U-2.md"
+      },
+      {
+        "project": "alpha",
+        "path": "notes/Plan-U.md",
+        "folder": "notes",
+        "name": "Plan-U.md",
+        "title": "The plan",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": "coordination",
+        "saved_at": "<ts>",
+        "size": 24,
+        "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/notes/Plan-U.md"
+      }
+    ]
+  },
+  {
+    "exit": 0,
+    "stdout": "Artifacts library: <tmp>/xdg/data/bahia/artifacts\n\nAlpha (alpha) · 13 saved · <tmp>/xdg/data/bahia/artifacts/alpha\n  report.json  (report)\n  archive/Plan-U-2.md  (Old plan) — Kept for reference\n  notes/Plan-U.md  (The plan)\n  pages/page.html  (page)\n  u1/Nandu-file.md  (Nandu file)\n  u2/artifact.md  (artifact)\n  u3/x  (x)\n  u4/data.tar.gz  (data.tar)\n  u5/bundle.tgz  (bundle)\n  u6/pic.svgz  (pic)\n  u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md  (TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT)\n  u8/my_file--name.txt  (my file name) — nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n  u9/hidden.md  (hidden)\n\nBeta (beta) · 0 saved · <tmp>/xdg/data/bahia/artifacts/beta\n  (none yet)\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"root\": \"<tmp>/xdg/data/bahia/artifacts\",\n  \"projects\": [\n    {\n      \"id\": \"alpha\",\n      \"name\": \"Alpha\",\n      \"color\": \"teal\",\n      \"dir\": \"<tmp>/xdg/data/bahia/artifacts/alpha\",\n      \"folders\": [\n        \"archive\",\n        \"drafts\",\n        \"drafts/2026\",\n        \"notes\",\n        \"pages\",\n        \"u1\",\n        \"u2\",\n        \"u3\",\n        \"u4\",\n        \"u5\",\n        \"u6\",\n        \"u7\",\n        \"u8\",\n        \"u9\"\n      ],\n      \"items\": [\n        {\n          \"project\": \"alpha\",\n          \"path\": \"report.json\",\n          \"folder\": \"\",\n          \"name\": \"report.json\",\n          \"title\": \"report\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 9,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/report.json\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"archive/Plan-U-2.md\",\n          \"folder\": \"archive\",\n          \"name\": \"Plan-U-2.md\",\n          \"title\": \"Old plan\",\n          \"note\": \"Kept for reference\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": \"coordination\",\n          \"saved_at\": \"<ts>\",\n          \"size\": 14,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/archive/Plan-U-2.md\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"notes/Plan-U.md\",\n          \"folder\": \"notes\",\n          \"name\": \"Plan-U.md\",\n          \"title\": \"The plan\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": \"coordination\",\n          \"saved_at\": \"<ts>\",\n          \"size\": 24,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/notes/Plan-U.md\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"pages/page.html\",\n          \"folder\": \"pages\",\n          \"name\": \"page.html\",\n          \"title\": \"page\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 10,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/pages/page.html\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u1/Nandu-file.md\",\n          \"folder\": \"u1\",\n          \"name\": \"Nandu-file.md\",\n          \"title\": \"Nandu file\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 10,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u1/Nandu-file.md\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u2/artifact.md\",\n          \"folder\": \"u2\",\n          \"name\": \"artifact.md\",\n          \"title\": \"artifact\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u2/artifact.md\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u3/x\",\n          \"folder\": \"u3\",\n          \"name\": \"x\",\n          \"title\": \"x\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u3/x\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u4/data.tar.gz\",\n          \"folder\": \"u4\",\n          \"name\": \"data.tar.gz\",\n          \"title\": \"data.tar\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u4/data.tar.gz\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u5/bundle.tgz\",\n          \"folder\": \"u5\",\n          \"name\": \"bundle.tgz\",\n          \"title\": \"bundle\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u5/bundle.tgz\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u6/pic.svgz\",\n          \"folder\": \"u6\",\n          \"name\": \"pic.svgz\",\n          \"title\": \"pic\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u6/pic.svgz\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md\",\n          \"folder\": \"u7\",\n          \"name\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md\",\n          \"title\": \"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u8/my_file--name.txt\",\n          \"folder\": \"u8\",\n          \"name\": \"my_file--name.txt\",\n          \"title\": \"my file name\",\n          \"note\": \"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u8/my_file--name.txt\"\n        },\n        {\n          \"project\": \"alpha\",\n          \"path\": \"u9/hidden.md\",\n          \"folder\": \"u9\",\n          \"name\": \"hidden.md\",\n          \"title\": \"hidden\",\n          \"note\": \"\",\n          \"repo\": null,\n          \"source_item\": null,\n          \"source_rel\": null,\n          \"source_title\": \"\",\n          \"source_session\": null,\n          \"saved_at\": \"<ts>\",\n          \"size\": 2,\n          \"abs_path\": \"<tmp>/xdg/data/bahia/artifacts/alpha/u9/hidden.md\"\n        }\n      ]\n    },\n    {\n      \"id\": \"beta\",\n      \"name\": \"Beta\",\n      \"color\": \"pink\",\n      \"dir\": \"<tmp>/xdg/data/bahia/artifacts/beta\",\n      \"folders\": [],\n      \"items\": []\n    }\n  ],\n  \"backup\": {\n    \"state\": \"off\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no such project: nope\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "Artifacts library: <tmp>/xdg/data/bahia/artifacts\n\nBeta (beta) · 0 saved · <tmp>/xdg/data/bahia/artifacts/beta\n  (none yet)\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"root\": \"<tmp>/xdg/data/bahia/artifacts\",\n  \"projects\": [\n    {\n      \"id\": \"beta\",\n      \"name\": \"Beta\",\n      \"color\": \"pink\",\n      \"dir\": \"<tmp>/xdg/data/bahia/artifacts/beta\",\n      \"folders\": [],\n      \"items\": []\n    }\n  ],\n  \"backup\": {\n    \"state\": \"off\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no such project\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: this session sees every project: name the library's with --project\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no running desk here: this command works in sessions started by `bahia serve`\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: nothing to write\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "Saved in the artifacts library of alpha: cli/From-the-CLI.md\n<tmp>/xdg/data/bahia/artifacts/alpha/cli/From-the-CLI.md\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "Saved in the artifacts library of beta: more/second.md\n<tmp>/xdg/data/bahia/artifacts/beta/more/second.md\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "Saved in the artifacts library of beta: more/third.md\n<tmp>/xdg/data/bahia/artifacts/beta/more/third.md\n",
+    "stderr": ""
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "project": "alpha",
+        "path": "cli/From-the-CLI.md",
+        "folder": "cli",
+        "name": "From-the-CLI.md",
+        "title": "From the CLI",
+        "note": "",
+        "repo": null,
+        "source_item": null,
+        "source_rel": null,
+        "source_title": "",
+        "source_session": "coordination-alpha",
+        "saved_at": "<ts>",
+        "size": 15,
+        "abs_path": "<tmp>/xdg/data/bahia/artifacts/alpha/cli/From-the-CLI.md"
+      }
+    ]
+  },
+  {
+    "exit": 0,
+    "stdout": "Artifacts library: <tmp>/xdg/data/bahia/artifacts\n\nAlpha (alpha) · 14 saved · <tmp>/xdg/data/bahia/artifacts/alpha\n  report.json  (report)\n  archive/Plan-U-2.md  (Old plan) — Kept for reference\n  cli/From-the-CLI.md  (From the CLI)\n  notes/Plan-U.md  (The plan)\n  pages/page.html  (page)\n  u1/Nandu-file.md  (Nandu file)\n  u2/artifact.md  (artifact)\n  u3/x  (x)\n  u4/data.tar.gz  (data.tar)\n  u5/bundle.tgz  (bundle)\n  u6/pic.svgz  (pic)\n  u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md  (TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT)\n  u8/my_file--name.txt  (my file name) — nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n  u9/hidden.md  (hidden)\n\n",
+    "stderr": ""
+  },
+  {
+    "tables": {},
+    "files": {
+      "root": {
+        "mode": "755",
+        "content": null
+      },
+      "alpha": {
+        "mode": "755",
+        "content": null
+      },
+      "index": {
+        "mode": "600",
+        "content": "[\n  {\n    \"path\": \"archive/Plan-U-2.md\",\n    \"title\": \"Old plan\",\n    \"note\": \"Kept for reference\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"source_session\": \"coordination\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"cli/From-the-CLI.md\",\n    \"title\": \"From the CLI\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"source_session\": \"coordination-alpha\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"notes/Plan-U.md\",\n    \"title\": \"The plan\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"source_session\": \"coordination\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"pages/page.html\",\n    \"title\": \"page\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"report.json\",\n    \"title\": \"report\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u1/Nandu-file.md\",\n    \"title\": \"Nandu file\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u2/artifact.md\",\n    \"title\": \"artifact\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u3/x\",\n    \"title\": \"x\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u4/data.tar.gz\",\n    \"title\": \"data.tar\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u5/bundle.tgz\",\n    \"title\": \"bundle\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u6/pic.svgz\",\n    \"title\": \"pic\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u7/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md\",\n    \"title\": \"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u8/my_file--name.txt\",\n    \"title\": \"my file name\",\n    \"note\": \"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"u9/hidden.md\",\n    \"title\": \"hidden\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  }\n]\n"
+      },
+      "plan": {
+        "mode": "600",
+        "content": "# Plan\n\nShip it, café.\n"
+      },
+      "plan_moved_from": null,
+      "plan_moved": {
+        "mode": "600",
+        "content": "# Plan, again\n"
+      },
+      "archive": {
+        "mode": "755",
+        "content": null
+      },
+      "notes": {
+        "mode": "755",
+        "content": null
+      },
+      "report": {
+        "mode": "600",
+        "content": "{\"a\": 1}\n"
+      },
+      "tables": null,
+      "drafts": {
+        "mode": "755",
+        "content": null
+      },
+      "cli": {
+        "mode": "600",
+        "content": "# From the CLI\n"
+      },
+      "beta_index": {
+        "mode": "600",
+        "content": "[\n  {\n    \"path\": \"more/second.md\",\n    \"title\": \"second\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  },\n  {\n    \"path\": \"more/third.md\",\n    \"title\": \"third\",\n    \"note\": \"\",\n    \"repo\": null,\n    \"source_item\": null,\n    \"source_rel\": null,\n    \"source_title\": \"\",\n    \"saved_at\": \"<ts>\"\n  }\n]\n"
+      },
+      "beta_second": {
+        "mode": "600",
+        "content": "second\n"
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

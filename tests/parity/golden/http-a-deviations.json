@@ -1,0 +1,439 @@
+[
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "key must be a string at line 1 column 2"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "expected value at line 1 column 7"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "trailing characters at line 1 column 4"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "EOF while parsing an object at line 1 column 1"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "key must be a string at line 1 column 2"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "expected value at line 1 column 1"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "days must be a number from 1 to 365"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "limit must be a number from 1 to 200"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "project id ['alpha'] must be lowercase letters, digits and dashes (at most 40)"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "project id {'a': 1} must be lowercase letters, digits and dashes (at most 40)"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the color of project Alpha must be one of teal, pink, amber, indigo, green, brown, orange, purple"
+    }
+  },
+  {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "TypeError: unhashable type: 'dict'"
+    }
+  },
+  {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "TypeError: unhashable type: 'list'"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "language": "en",
+      "agents": {
+        "max_parallel": 2,
+        "max_budget_usd": 3.0,
+        "model": "",
+        "session_tool": "claude"
+      },
+      "github": {
+        "poll_minutes": 5,
+        "issues_per_day": 20,
+        "issues_per_author_per_day": 3
+      },
+      "bitbucket": {
+        "email": ""
+      },
+      "slack": {
+        "enabled": false,
+        "poll_minutes": 10,
+        "model": "haiku"
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "terminal": {
+        "theme": "bahia"
+      },
+      "mcp": {
+        "http": false
+      },
+      "artifacts": {
+        "dir": "",
+        "remote": ""
+      },
+      "code": {
+        "dir": ""
+      }
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "language": "en",
+      "agents": {
+        "max_parallel": 2,
+        "max_budget_usd": 3.0,
+        "model": "",
+        "session_tool": "claude"
+      },
+      "github": {
+        "poll_minutes": 5,
+        "issues_per_day": 20,
+        "issues_per_author_per_day": 3
+      },
+      "bitbucket": {
+        "email": ""
+      },
+      "slack": {
+        "enabled": false,
+        "poll_minutes": 10,
+        "model": "haiku"
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "terminal": {
+        "theme": "bahia"
+      },
+      "mcp": {
+        "http": true
+      },
+      "artifacts": {
+        "dir": "",
+        "remote": ""
+      },
+      "code": {
+        "dir": ""
+      }
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "bahia",
+          "version": "0.2.0"
+        }
+      }
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "resultType": "complete",
+        "tools": [
+          {
+            "name": "list_projects",
+            "title": "List projects",
+            "description": "The desk's open projects, as a JSON list of {id, name}. Use an id as create_task's project.",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "create_task",
+            "title": "Create a task",
+            "description": "Create a task in one of the desk's projects, in the project's default repository. The task is not started: its coding session waits for the person, who reads the description on the desk and decides what to do with it. With session false it gets no session at all: it waits in the backlog until the person starts it. Write the description for that person, in Markdown, and quote text that comes from someone else (an email, a message) as a quote.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "What to do, in at most 200 characters."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Markdown, at most 20000 characters. May be empty."
+                },
+                "project": {
+                  "type": "string",
+                  "description": "The project's id, from list_projects."
+                },
+                "session": {
+                  "type": "boolean",
+                  "description": "true (the default): the task gets its checkout and an agent session, which waits for the person. false: neither yet; the task waits in the backlog (TODO) for the person to start it."
+                }
+              },
+              "required": [
+                "title",
+                "description",
+                "project"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "ttlMs": 3600000,
+        "cacheScope": "public",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "bahia",
+            "version": "0.2.0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

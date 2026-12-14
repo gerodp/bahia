@@ -1,0 +1,34 @@
+[
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "[bahia] task-state: this database predates local tasks; open it once with python-final, then start again\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "[bahia] session-state: this database predates local tasks; open it once with python-final, then start again\n"
+  },
+  {
+    "tables": {
+      "schema": [
+        [
+          "items",
+          "CREATE TABLE items (id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('pr', 'issue', 'slack')), source_key TEXT NOT NULL, version TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL, author TEXT NOT NULL, status TEXT NOT NULL, meta TEXT NOT NULL DEFAULT '{}', result TEXT, draft TEXT, session_id TEXT, cwd TEXT, cost_usd REAL NOT NULL DEFAULT 0, error TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE (source_key, version))"
+        ],
+        [
+          "sqlite_autoindex_items_1",
+          null
+        ]
+      ],
+      "items": [
+        [
+          1,
+          "pr",
+          "ready"
+        ]
+      ]
+    },
+    "files": {}
+  }
+]

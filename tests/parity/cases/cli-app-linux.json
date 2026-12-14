@@ -1,0 +1,46 @@
+{
+  "name": "cli-app-linux",
+  "platforms": [
+    "linux"
+  ],
+  "steps": [
+    {
+      "kind": "fake",
+      "program": "google-chrome",
+      "rules": [
+        {
+          "match": "*"
+        }
+      ]
+    },
+    {
+      "kind": "serve_start"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "open",
+        "--start",
+        "--port",
+        "<port>"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "install-app",
+        "--port",
+        "8799"
+      ]
+    },
+    {
+      "kind": "dump",
+      "files": {
+        "app": "<tmp>/home/Applications/bahia.app"
+      }
+    },
+    {
+      "kind": "serve_stop"
+    }
+  ]
+}

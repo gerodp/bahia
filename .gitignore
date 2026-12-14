@@ -1,0 +1,19 @@
+# Local data never belongs in the repo
+*.db
+*.db-wal
+*.db-shm
+config.json
+
+# Your own notes for this checkout
+CLAUDE.local.md
+NEXT-SESSION.md
+
+# Rust build output
+/target
+/desktop/target
+/desktop/gen
+
+# Caches left by the Python build in checkouts that had it
+__pycache__/
+*.pyc
+.venv/

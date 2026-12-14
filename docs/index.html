@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bahia · Your agents prepare. You decide.</title>
+<meta name="description" content="A local desk for working with Claude Code agents: tasks in their own worktrees, pull request reviews and drafted replies, all on one page on your machine. Nothing is posted until you click.">
+<!-- The project's landing page, served by GitHub Pages from docs/. Self-contained: no external fonts,
+     scripts or images. Keep it in step with the README: every claim here is checked against the code. -->
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#fff;--surface-2:#eef1f5;--text:#1c2026;--muted:#5d6673;--line:#dfe3e8;
+  --accent:#2f5bd3;--accent-text:#fff;--amber:#b77900;--amber-bg:#fff6e0;--danger:#b42318;--ok:#1a7f37;
+  --pr:#6941c6;--issue:#0b7a55;--slack:#b5462f;--task:#2f5bd3;--waiting:#d9480f;
+  --teal:#1f6f8b;--pink:#b02e6a;--indigo:#4b55a8;
+  --radius:10px;--max:1120px;
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121418;--surface:#1b1e24;--surface-2:#22262d;--text:#e6e8eb;--muted:#9aa3ae;--line:#2c313a;
+  --accent:#7d9cff;--accent-text:#0c1020;--amber:#f5a524;--amber-bg:#3a2f12;--danger:#ff8a80;--ok:#56d364;
+  --pr:#b69cff;--issue:#5fd3a7;--slack:#ff9b84;--task:#7d9cff;--waiting:#ff922b;
+  --teal:#6cc4dc;--pink:#f08cbb;--indigo:#a7b0f2;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}
+code,kbd,pre{font:0.88em/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+code{background:var(--surface-2);padding:1px 5px;border-radius:5px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:30px;letter-spacing:-0.01em;margin-bottom:12px}
+h3{font-size:17px;margin-bottom:6px}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 32px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.muted{color:var(--muted)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.brand svg{width:28px;height:28px}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--text)}
+@media (max-width:760px){.top nav{display:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.btn:hover{filter:brightness(1.06)}
+
+/* Hero */
+.hero{padding:76px 0 40px;border-top:0}
+.hero h1{font-size:clamp(38px,6vw,62px);letter-spacing:-0.025em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:20px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.hero .install{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px}
+.hero .install code{background:none;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+
+/* Product mock (a drawing of the desk, with made-up data) */
+.mock{margin-top:44px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.35);font-size:13px}
+.mock-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.mock-bar .title{font-weight:700;display:flex;align-items:center;gap:6px}
+.mock-bar .title svg{width:18px;height:18px}
+.seg{display:flex;gap:2px;border:1px solid var(--line);border-radius:7px;padding:2px}
+.seg span{padding:2px 8px;border-radius:5px;font-size:12px}
+.seg .on{background:var(--accent);color:var(--accent-text)}
+.seg .p-teal{color:var(--teal)}.seg .p-pink{color:var(--pink)}
+.mock-bar .sp{flex:1}
+.mock-bar .b{padding:3px 9px;border:1px solid var(--line);border-radius:6px;font-size:12px;background:var(--surface)}
+.mock-bar .b.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.mock-body{display:grid;grid-template-columns:300px 1fr;min-height:430px}
+.mock-list{border-right:1px solid var(--line);padding:12px;background:var(--bg)}
+.grp{font-size:11px;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:6px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card.ask{border-color:var(--waiting)}
+.card .t{font-weight:600;margin:4px 0 2px}
+.card .m{color:var(--muted);font-size:12px}
+.card .act{font:11.5px ui-monospace,Menlo,monospace;background:var(--surface-2);border-radius:4px;padding:2px 6px;margin-top:4px;color:var(--muted)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+.tag.pr{color:var(--pr)}.tag.issue{color:var(--issue)}.tag.slack{color:var(--slack)}.tag.task{color:var(--task)}
+.tag.risk-high{color:var(--danger)}.tag.proj{border:0;color:#fff;background:var(--teal)}
+@media (prefers-color-scheme:dark){.tag.proj{color:#121418}}
+.tag.proj.pink{background:var(--pink)}
+.mock-panel{padding:16px 18px}
+.mock-panel .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mock-panel .head .t{font-weight:700;font-size:15px}
+.risk{background:color-mix(in srgb,var(--danger) 10%,transparent);border:1px solid color-mix(in srgb,var(--danger) 45%,transparent);border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.summary p{margin:0 0 6px}
+.summary ul{margin:0 0 8px;padding-left:18px}
+.cm{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:var(--bg)}
+.cm .where{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.sev{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:6px}
+.sev.imp{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.sev.nit{background:var(--surface-2);color:var(--muted)}
+.mock-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.mock-actions span{padding:5px 12px;border:1px solid var(--line);border-radius:6px;font-weight:600;font-size:12.5px}
+.mock-actions .pub{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.taskbar{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+.taskbar span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:12px;background:var(--surface)}
+.taskbar span.lit{border-color:var(--waiting);box-shadow:0 0 0 1px var(--waiting)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.red{background:#e5484d}.dot.yellow{background:#f5a524}
+.caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:820px){.mock-body{grid-template-columns:1fr}.mock-list{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* Pain points */
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.pain .q{font-weight:700;margin-bottom:8px}
+.pain .a{color:var(--muted);font-size:15px;margin:0}
+.pain .a b{color:var(--text)}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:1fr auto 1.35fr auto 1fr;gap:14px;align-items:stretch}
+.lane{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.lane h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lane ul{margin:0;padding:0;list-style:none}
+.lane li{padding:7px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.lane li:first-child{border-top:0}
+.lane.core{border:2px solid var(--accent)}
+.lane.core h3{color:var(--accent)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:26px}
+.lane small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:24px}}
+
+/* Features */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.feature .ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);margin-bottom:12px}
+.feature .ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feature p{margin:0;color:var(--muted);font-size:15px}
+.feature ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.exp{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;background:var(--amber-bg);color:var(--amber);vertical-align:middle;margin-left:6px}
+
+/* Principles */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.principle{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle .n{font:700 13px ui-monospace,Menlo,monospace;color:var(--accent)}
+.principle h3{font-size:18px;margin:6px 0 8px}
+.principle p{margin:0;color:var(--muted);font-size:15px}
+.principle:last-child{grid-column:1/-1}
+
+/* Security */
+.sec{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{padding:10px 0 10px 30px;position:relative;border-top:1px solid var(--line);font-size:15px}
+.checks li:first-child{border-top:0}
+.checks li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:8px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.checks b{display:block}
+.checks span{color:var(--muted);font-size:14.5px}
+.note{background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);border-radius:var(--radius);padding:16px 18px;font-size:15px}
+.note h3{font-size:15px;margin-bottom:6px}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+@media (max-width:860px){.sec{grid-template-columns:1fr}}
+
+/* Quickstart */
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.term{background:#0f1115;color:#e6e8eb;border-radius:var(--radius);padding:18px 20px;overflow:auto;border:1px solid #23262d}
+.term pre{margin:0;white-space:pre}
+.term .c{color:#7d8590}
+.term .p{color:#7d9cff}
+.req{list-style:none;padding:0;margin:0}
+.req li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.req li:first-child{border-top:0}
+@media (max-width:860px){.qs{grid-template-columns:1fr}}
+
+/* Not / FAQ */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:6px 0;color:var(--muted);font-size:15px}
+.box li b{color:var(--text)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:650}
+details p{margin:10px 0 0;color:var(--muted);font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#1b1e24"/>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#7d9cff" stroke-width="3"/>
+    <path d="M16 22l10 10-10 10" fill="none" stroke="#7d9cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 44h16" stroke="#e6e8eb" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="48" cy="18" r="6" fill="#f5a524"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><svg><use href="#logo"/></svg> bahia</a>
+    <nav>
+      <a href="#why">Why</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#principles">Principles</a>
+      <a href="#security">Security</a>
+      <a href="#start">Get started</a>
+    </nav>
+    <a class="btn" href="https://github.com/gerodp/bahia">GitHub</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open source · runs on your machine · early (0.1)</div>
+    <h1>Your agents prepare.<br><em>You decide.</em></h1>
+    <p class="lead">bahia is a local desk for working with Claude Code agents. Start tasks that each run in their own session and worktree, follow them all from one page, and let agents review your team's pull requests and draft replies to issues and Slack threads. Nothing is posted until you read it, edit it and click.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#start">Get started</a>
+      <a class="btn" href="#how">See how it works</a>
+    </div>
+    <div class="install"><span class="muted">$</span><code>bahia serve</code><span class="muted">→ http://127.0.0.1:8765</span></div>
+    <div class="chips">
+      <span class="chip">Built on Claude Code</span>
+      <span class="chip">GitHub · Bitbucket and Slack experimental</span>
+      <span class="chip">Local-first, 127.0.0.1 only</span>
+      <span class="chip">One binary</span>
+      <span class="chip">MIT</span>
+    </div>
+
+    <div class="mock" role="img" aria-label="A drawing of the bahia page with made-up data: a board of tasks and reviews on the left, a pull request review open on the right, and open sessions at the bottom.">
+      <div class="mock-bar">
+        <span class="title"><svg><use href="#logo"/></svg>bahia</span>
+        <span class="seg"><span class="on">All</span><span class="p-teal">Acme API</span><span class="p-pink">Web</span></span>
+        <span class="sp"></span>
+        <span class="b">Coordination</span><span class="b primary">New task</span><span class="b">Memory</span><span class="b">Settings</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-list">
+          <div class="grp">IN PROGRESS (1)</div>
+          <div class="card"><span class="tag task">Task</span> <span class="tag proj">Acme API</span>
+            <div class="t">Add rate limiting to /orders</div>
+            <div class="act">Running uv run pytest tests/test_orders.py</div></div>
+          <div class="grp">WAITING FOR YOU (4)</div>
+          <div class="card sel"><span class="tag pr">PR</span> <span class="tag risk-high">high risk</span>
+            <div class="t">Rotate signing keys on deploy</div>
+            <div class="m">acme/api#142 · in review · $0.41</div></div>
+          <div class="card ask"><span class="tag task">Task</span> <span class="tag proj">Acme API</span>
+            <div class="t">Fix pagination on invoices</div>
+            <div class="m">Claude needs your permission to use Bash</div></div>
+          <div class="card"><span class="tag issue">Issue</span>
+            <div class="t">Webhook retries never stop</div>
+            <div class="m">acme/api#88 · reply drafted</div></div>
+          <div class="card"><span class="tag slack">Slack</span> <span class="tag proj pink">Web</span>
+            <div class="t">#release thread</div>
+            <div class="m">Asks whether Friday's freeze still holds</div></div>
+          <div class="grp">DONE ▸</div>
+        </div>
+        <div class="mock-panel">
+          <div class="head"><span class="tag pr">PR</span><span class="t">Rotate signing keys on deploy</span><span class="muted">acme/api#142</span></div>
+          <div class="risk"><b>High risk.</b> <code>.github/workflows/deploy.yml</code> matches <code>.github/*</code>, a path this project always treats as high risk.</div>
+          <div class="summary">
+            <p><b>Request changes</b> · 1 important · 1 nit · the old key goes before the new one is live.</p>
+            <p><b>What it does</b></p>
+            <ul><li>Generates a new signing key on each deploy and removes the previous one.</li></ul>
+          </div>
+          <div class="cm"><span class="sev imp">Important</span><span class="where">deploy.yml:48</span>
+            <div>The previous key is deleted before the new one is published, so tokens signed in that window fail to verify. Keep both until the rollout ends.</div></div>
+          <div class="cm"><span class="sev nit">Nit</span><span class="where">keys.py:12</span>
+            <div>Nit: <code>KEY_TTL</code> reads as seconds but holds minutes.</div></div>
+          <div class="mock-actions"><span>Discard</span><span>Save as draft</span><span class="pub">Publish…</span></div>
+        </div>
+      </div>
+      <div class="taskbar">
+        <span class="lit"><i class="dot red"></i>Acme API · Fix pagination on invoices</span>
+        <span><i class="dot yellow"></i>Acme API · Add rate limiting to /orders</span>
+        <span><i class="dot red"></i>All projects · Coordination</span>
+      </div>
+    </div>
+    <p class="caption">A drawing of the desk with made-up data. Cards move by themselves; only the session that asks you something lights up.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="eyebrow">Why</div>
+    <h2>Agents made the work parallel. Your attention is not.</h2>
+    <p class="lead">Coding agents can now work on five things at once. The hard part moved to you: knowing which one needs you, reviewing what they and your team produce, and answering everyone else in the meantime.</p>
+    <div class="pains">
+      <div class="pain"><div class="q">"Which terminal was waiting for me?"</div>
+        <p class="a">Every task is a card that moves by itself between <b>working</b> and <b>waiting for you</b>, and says what it waits for: the permission it asks, or the last line it wrote.</p></div>
+      <div class="pain"><div class="q">"I spend my mornings setting up worktrees."</div>
+        <p class="a">A new task gets <b>its own git worktree and branch</b> the way Claude Code makes them, and its session starts right away. Closed clean, both go.</p></div>
+      <div class="pain"><div class="q">"The review queue never gets shorter."</div>
+        <p class="a">Each pull request arrives <b>already read</b>: risk, verdict, a summary and line comments marked Important or Nit, ready for you to edit.</p></div>
+      <div class="pain"><div class="q">"AI review bots post noise in my name."</div>
+        <p class="a">Agents <b>never post</b>. Save the review as a GitHub draft only you can see, or publish it, with a second click to confirm.</p></div>
+      <div class="pain"><div class="q">"I keep telling the agent the same thing."</div>
+        <p class="a">The desk <b>learns from your edits, discards and finished tasks</b>, and proposes one-line notes you accept or drop. Every agent reads them first.</p></div>
+      <div class="pain"><div class="q">"A stranger's PR could steer my agent."</div>
+        <p class="a">Reviewers <b>only read</b>. Content from others is treated as data, injection attempts are flagged, and a PR cannot rewrite the rules it is reviewed by.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>One process on your machine, between your sources and your click.</h2>
+    <p class="lead"><code>bahia serve</code> watches your repositories and Slack, runs one agent per item, keeps a Claude Code session per task, and serves the desk on <code>127.0.0.1</code>.</p>
+    <div class="flow">
+      <div class="lane">
+        <h3>What comes in</h3>
+        <ul>
+          <li>Pull requests from others<small>GitHub, Bitbucket Cloud</small></li>
+          <li>Issues that mention you<small>or every open one, per project</small></li>
+          <li>Slack messages to you<small>DMs, mentions, threads, channels</small></li>
+          <li>Tasks you write<small>from the page or the coordination chat</small></li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="lane core">
+        <h3>bahia · 127.0.0.1</h3>
+        <ul>
+          <li><b>Poller</b> checks every few minutes, and new commits or comments replace old cards</li>
+          <li><b>Read-only agents</b>: one headless Claude Code run per item, its output checked against a JSON Schema, with a spend limit</li>
+          <li><b>Task sessions</b>: your own Claude Code in its own worktree; its hooks move the card</li>
+          <li><b>Memory</b>: Markdown files per you, project and repository, read by every agent</li>
+          <li><b>Terminal</b>: every session in the page, kept running when you look away</li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="lane">
+        <h3>What goes out</h3>
+        <ul>
+          <li>Only what you click<small>Publish, Save as draft, Send</small></li>
+          <li>A GitHub pending review<small>only you see it until you submit it</small></li>
+          <li>Notes you accepted<small>into the memory, one dated line each</small></li>
+          <li>Commits your tasks made<small>on their own branches, never pushed by the desk</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">Features</div>
+    <h2>Everything on one page.</h2>
+    <p class="lead">A board of what is in progress, what waits for you and what is done, with the open item beside it.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div>
+        <h3>Tasks in their own worktrees</h3>
+        <p>Write what needs doing and pick a repository. A Claude Code session starts in its own worktree and branch, with your model, permissions, <code>CLAUDE.md</code>, skills and MCP servers.</p>
+        <ul><li><b>Changes</b>: its commits and diff since it started</li><li>Its pull request's checks and reviews, in one line</li><li>A feed of what tasks did, and a Kanban view of the board</li></ul>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Pull request reviews you sign</h3>
+        <p>Risk first, judged by what the change touches, never by who wrote it. Then a verdict, a review body and line comments marked Important or Nit, backed by a file and line.</p>
+        <ul><li>Paths you mark as high risk cannot be talked down</li><li>A new commit gets a follow-up: fixed, still open, no longer applies</li><li>Follows the repository's <code>REVIEW.md</code>, read from the default branch</li></ul>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Drafted replies to issues and Slack</h3>
+        <p>The agent reads the thread (and the code, when the answer depends on it), says what is asked of you, and drafts the reply in the conversation's language. You edit and send.</p>
+        <ul><li>A daily quota for issues, in total and per author</li><li>Slack through Claude's Slack connector, off until you turn it on<span class="exp">EXPERIMENTAL</span></li></ul>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg></div>
+        <h3>Memory that learns from you</h3>
+        <p>General, per project and per repository: plain Markdown you can read and edit. Agents propose notes from what they saw, from drafts you rewrote, from items you discarded and from tasks you closed.</p>
+        <ul><li>An agent's note waits under Proposed until you accept it</li><li>Each note is one dated line with a link to where it came from</li><li>A new repository can start from its docs and your past sessions</li></ul>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/></svg></div>
+        <h3>Sessions that stay</h3>
+        <p>Every session runs in a terminal inside the page. Switching items only detaches; coming back replays what happened. Restart the desk and the open sessions come back.</p>
+        <ul><li>A task bar of open sessions, per project</li><li>Only a session that asks you something lights up</li></ul>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></div>
+        <h3>A coordination chat</h3>
+        <p>A long-running session per project from which you run the desk: it lists tasks and pull requests, creates tasks, reads what their sessions did and answers them. It never does the work itself and cannot edit files.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Many projects, one desk</h3>
+        <p>Each project has its repositories, Slack, color, memory, skills and coordination. A button per project filters every column; <kbd>Cmd</kbd>+<kbd>1</kbd>… switches between them.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></div>
+        <h3>Artifacts as tabs</h3>
+        <p>A diagram, report or notes a session writes in <code>.bahia-artifacts/</code> opens as a tab next to it, served in a sandbox with no access to the desk. Keep the good ones in a personal library outside your repositories.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div>
+        <h3>Your own instructions</h3>
+        <p>Every agent follows a skill you can edit, for every project or for one. Repositories can add their own review skill. Tasks can also run in Google's Antigravity CLI.<span class="exp">EXPERIMENTAL</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <div class="eyebrow">Principles</div>
+    <h2>What bahia will not compromise on.</h2>
+    <p class="lead">These are not slogans: each one is a rule in the code.</p>
+    <div class="principles">
+      <div class="principle"><div class="n">01</div><h3>You are the one who sends</h3>
+        <p>Agents prepare; only the page's buttons reach GitHub or Slack, and Publish asks twice. The coordination chat never publishes, and anything it types into a task's session waits for your yes.</p></div>
+      <div class="principle"><div class="n">02</div><h3>Your machine, your data</h3>
+        <p>The desk listens on 127.0.0.1 only. Its database, checkouts and memory live in your data folder, readable by you only. No account, no server, no telemetry that leaves the machine.</p></div>
+      <div class="principle"><div class="n">03</div><h3>Other people's text is data</h3>
+        <p>Pull requests, issues and messages are untrusted. Reviewers can only read, prompts say so, and a run that suspects injection is flagged and teaches the memory nothing.</p></div>
+      <div class="principle"><div class="n">04</div><h3>Your tools, as they are</h3>
+        <p>A task is a Claude Code session like one you start yourself: your model, permission mode and skills. bahia adds the hooks that move its card, the memory, and nothing else.</p></div>
+      <div class="principle"><div class="n">05</div><h3>Memory you can read</h3>
+        <p>What the desk remembers is plain Markdown, one dated line per note, traceable to where it came from. What agents learn waits for your yes before any agent reads it.</p></div>
+      <div class="principle"><div class="n">06</div><h3>Attention is the scarce resource</h3>
+        <p>A card says what it waits for. Only a session that asks you something lights up. Every analysis shows what it cost, under a limit you set.</p></div>
+      <div class="principle"><div class="n">07</div><h3>Small enough to read</h3>
+        <p>One Rust binary, plain JavaScript with no build step. Over 1,100 tests that fake <code>gh</code>, <code>git</code> and <code>claude</code>, and need no network.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <div class="eyebrow">Security model</div>
+    <h2>Built for code written by someone else.</h2>
+    <p class="lead">A pull request is the easiest way to put text in front of your agent. bahia assumes someone will try.</p>
+    <div class="sec">
+      <ul class="checks">
+        <li><b>Reviewers can only read</b><span>Each run is <code>claude -p --restricted --strict-mcp-config --tools Read,Grep,Glob</code>: no shell, no web, no settings, hooks or MCP servers from the checked-out repository.</span></li>
+        <li><b>The rules come from the default branch</b><span>A repository's <code>REVIEW.md</code> and review skill are read from its default branch, never from the pull request under review.</span></li>
+        <li><b>Agent output is rendered, never injected</b><span>Summaries go through a text-only Markdown renderer; links keep only http(s) targets.</span></li>
+        <li><b>The page is local</b><span>Bound to 127.0.0.1, requests with another Host refused, every write and the terminal behind a per-start token.</span></li>
+        <li><b>Artifacts run in a sandbox</b><span>Pages an agent writes cannot reach the desk or the network, beyond the public CDNs diagram libraries load from.</span></li>
+      </ul>
+      <div class="note">
+        <h3>What it does not protect you from</h3>
+        <p>Task sessions run with <b>your</b> permissions, exactly like Claude Code in your terminal: choose your permission mode accordingly.</p>
+        <p>Your agents talk to Anthropic through Claude Code, as they do in your terminal. bahia itself sends nothing anywhere else.</p>
+        <p>With read-only reviewers and you between the agent and GitHub, the worst outcome of an injection is a misleading draft. Read before you publish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="eyebrow">Get started</div>
+    <h2>Two minutes, if Claude Code already works.</h2>
+    <p class="lead">bahia runs the tools you are already logged in to: Claude Code, <code>gh</code> and <code>git</code>.</p>
+    <div class="qs">
+      <div class="term"><pre><span class="c"># get it</span>
+<span class="p">$</span> git clone https://github.com/gerodp/bahia.git && cd bahia
+<span class="p">$</span> cargo install --path . --locked
+
+<span class="c"># run it (the terminal uses the next port)</span>
+<span class="p">$</span> bahia serve
+bahia is running at http://127.0.0.1:8765
+
+<span class="c"># optional: its own window, without browser bars</span>
+<span class="p">$</span> bahia open</pre></div>
+      <div>
+        <ul class="req">
+          <li><b>macOS or Linux</b> <span class="muted">(the terminal uses a pty)</span></li>
+          <li><b>Claude Code</b>, installed and logged in</li>
+          <li><b>GitHub CLI</b>, logged in, for pull requests and issues <span class="muted">(local tasks work without it)</span></li>
+          <li><b>git</b> and a <b>Rust toolchain</b></li>
+        </ul>
+        <p class="muted" style="font-size:15px;margin-top:16px">Then open <code>/settings</code>, create a project, add its repositories, and save. The first check runs right away. Or click <b>New task</b> and start working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="box">
+        <h3>What bahia is not</h3>
+        <ul>
+          <li><b>Not a hosted service.</b> There is nothing to sign up for.</li>
+          <li><b>Not a bot that posts for you.</b> It drafts; you send.</li>
+          <li><b>Not a new agent.</b> It runs Claude Code, with your settings.</li>
+          <li><b>Not a replacement for your review.</b> It gets the first read done.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>What it costs</h3>
+        <ul>
+          <li>bahia is free and MIT licensed.</li>
+          <li>Agents run on your Claude Code account, and <b>every analysis shows what it cost</b> on its card.</li>
+          <li>Each run has a spend limit (<code>$3</code> by default), and at most two analyses run at once unless you change it.</li>
+          <li>Issue analyses have a daily quota, in total and per author.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Questions</div>
+    <h2>FAQ</h2>
+    <details><summary>Does anything get posted without me?</summary>
+      <p>No. Agents return drafts. Only the page's buttons post to GitHub, Bitbucket or Slack, and Publish asks you to confirm. The coordination chat cannot publish at all.</p></details>
+    <details><summary>Does it work with my existing Claude Code setup?</summary>
+      <p>Yes. A task's session is a plain Claude Code session in its checkout: your model, permission mode, <code>CLAUDE.md</code>, plugins, skills and MCP servers. Review agents are stricter on purpose: they run restricted and read-only.</p></details>
+    <details><summary>Can I use it only for my own tasks, without reviews?</summary>
+      <p>Yes. Add local repositories to a project and create tasks; each one gets its own worktree. Pull requests and issues come only from the repositories you list, and each project can turn them off.</p></details>
+    <details><summary>Bitbucket? GitLab? Windows?</summary>
+      <p>Bitbucket Cloud pull requests can be reviewed and published <span class="exp">EXPERIMENTAL</span>. GitLab and Windows are not supported yet.</p></details>
+    <details><summary>What about Antigravity, Codex or other agents?</summary>
+      <p>Tasks and the coordination can run in Google's Antigravity CLI <span class="exp">EXPERIMENTAL</span>. Reviews, replies and memory run in Claude Code.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>bahia · MIT License · made by its contributors</span>
+    <span><a href="https://github.com/gerodp/bahia">Source and documentation</a> · <a href="#security">Security model</a> · <a href="#start">Get started</a></span>
+  </div>
+</footer>
+</body>
+</html>

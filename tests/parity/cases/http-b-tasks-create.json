@@ -1,0 +1,62 @@
+{
+  "name": "http-b-tasks-create",
+  "steps": [
+    {"kind": "file", "path": "<tmp>/config.json", "content": {"projects": [
+      {"id": "alpha", "name": "Alpha", "repos": ["acme/api"], "local_repos": ["<tmp>/dev-a"], "slack_servers": [], "color": "teal"},
+      {"id": "beta", "name": "Beta", "repos": ["acme/web"], "local_repos": ["<tmp>/dev-b"], "slack_servers": [], "color": "pink"}
+    ]}},
+    {"kind": "git", "cwd": "<tmp>/dev-a", "args": ["init", "--quiet"]},
+    {"kind": "file", "path": "<tmp>/dev-a/README.md", "content": "Alpha\n"},
+    {"kind": "git", "cwd": "<tmp>/dev-a", "args": ["add", "README.md"]},
+    {"kind": "git", "cwd": "<tmp>/dev-a", "args": ["commit", "--quiet", "-m", "Start"]},
+    {"kind": "git", "cwd": "<tmp>/dev-a", "args": ["branch", "feature"]},
+    {"kind": "git", "cwd": "<tmp>/dev-a", "args": ["remote", "add", "origin", "git@github.com:acme/api.git"]},
+    {"kind": "serve_start"},
+
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": "[1]"},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "   "}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": 5}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "description": 3}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "repo": "acme"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "repo": "acme/.."}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "repo": 7}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "project": "gamma"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "project": null}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "local_repo": "<tmp>/dev-b"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "repo": "acme/api", "local_repo": "<tmp>/dev-a"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "base": "main"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "local_repo": "<tmp>/dev-a", "base": "-x"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "tool": "vim"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "skill": "../x"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "skill": 5}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "untrusted": "yes"}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "backlog": 1}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "T", "local_repo": "<tmp>/dev-a", "base": "nope", "backlog": true}},
+
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "  Draft the notes  ", "backlog": true}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "Local work", "description": "In dev-a", "local_repo": "<tmp>/dev-a", "base": "feature", "backlog": true}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "Local later", "local_repo": "<tmp>/dev-a", "backlog": true}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "From another app", "description": "Untrusted text", "project": "beta", "tool": "antigravity", "skill": " /review-code ", "untrusted": true, "backlog": true}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "Repo task", "repo": "acme/web", "skill": "", "tool": "claude", "backlog": true}},
+    {"kind": "http", "method": "POST", "path": "/api/tasks", "body": {"title": "Repo in a folder", "repo": "acme/api", "skill": "review-code", "backlog": true}},
+
+    {"kind": "http", "path": "/api/board"},
+    {"kind": "http", "path": "/api/board?project=beta"},
+    {"kind": "http", "path": "/api/items/4"},
+    {
+      "kind": "dump",
+      "tables": {
+        "items": "SELECT id, kind, source_key, version, title, url, author, status, meta, result, draft, session_id, cwd, cost_usd, error, publish_info, created_at, updated_at FROM items ORDER BY id",
+        "sessions": "SELECT item_id, n, tool, purpose, session_id FROM sessions ORDER BY item_id, n",
+        "state": "SELECT key, value FROM state ORDER BY key",
+        "usage": {"db": "usage.db", "sql": "SELECT event, kind, project, tool, item_id, duration_ms, cost_usd, meta FROM usage_events ORDER BY id"}
+      },
+      "files": {
+        "config": "<tmp>/config.json"
+      }
+    },
+    {"kind": "serve_stop"}
+  ]
+}

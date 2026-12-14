@@ -1,0 +1,87 @@
+{
+  "name": "cli-desk-commands",
+  "steps": [
+    {"kind": "file", "path": "<tmp>/config.json", "content": {"projects": [
+      {"id": "alpha", "name": "Alpha", "repos": ["acme/api", "acme/web"], "slack_servers": [], "color": "teal",
+       "github": {"pull_requests": false, "issues": false, "ignore_authors": []}},
+      {"id": "beta", "name": "Beta", "repos": ["acme/tools"], "slack_servers": [], "color": "pink",
+       "github": {"pull_requests": false, "issues": false, "ignore_authors": []}}
+    ]}},
+    {"kind": "sql", "sql": [
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (1, 'task', 'task:bbbbbbbbbbb1', '1', 'Write the docs', '', 'dev-a', 'backlog', '{\"project\": \"alpha\", \"repo\": \"acme/api\", \"description\": \"Docs for the API\"}', NULL, NULL, '2026-12-01T09:00:00+00:00', '2026-12-01T09:00:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (2, 'task', 'task:bbbbbbbbbbb2', '1', 'Fix the login form that fails on every second try', '', 'dev-a', 'ready', '{\"project\": \"beta\", \"repo\": null, \"waiting_for\": \"Claude is waiting for your input\"}', 's-2', '/parity-absent/work-2', '2026-12-01T09:01:00+00:00', '2026-12-01T09:01:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, draft, session_id, cwd, created_at, updated_at) VALUES (3, 'pr', 'acme/api#7', 'a1', 'Add retry', 'https://github.com/acme/api/pull/7', 'dev-b', 'ready', '{\"repo\": \"acme/api\", \"number\": 7}', '{\"event\": \"COMMENT\", \"body\": \"Looks fine.\", \"comments\": []}', 's-3', '/parity-absent/work-3', '2026-12-01T09:02:00+00:00', '2026-12-01T09:02:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (4, 'task', 'task:bbbbbbbbbbb4', '1', 'Ship v2', '', 'dev-a', 'ready', '{\"project\": \"alpha\"}', 's-4', '/parity-absent/work-4', '2026-12-01T09:03:00+00:00', '2026-12-01T09:03:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (5, 'task', 'task:bbbbbbbbbbb5', '1', 'Old idea', '', 'dev-a', 'ready', '{\"project\": \"alpha\"}', 's-5', '/parity-absent/work-5', '2026-12-01T09:04:00+00:00', '2026-12-01T09:04:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (6, 'task', 'task:bbbbbbbbbbb6', '1', 'Later', '', 'dev-a', 'backlog', '{\"project\": \"beta\"}', NULL, NULL, '2026-12-01T09:05:00+00:00', '2026-12-01T09:05:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, error, created_at, updated_at) VALUES (7, 'issue', 'acme/web#3', 'c1', 'Crash on start', 'https://github.com/acme/web/issues/3', 'dev-b', 'error', '{\"repo\": \"acme/web\", \"number\": 3}', 'gh exited with 1: boom', '2026-12-01T09:06:00+00:00', '2026-12-01T09:06:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (8, 'task', 'task:bbbbbbbbbbb8', '1', 'Finished long ago', '', 'dev-a', 'done', '{\"project\": \"alpha\"}', 's-8', NULL, '2026-11-01T09:00:00+00:00', '2026-11-02T09:00:00+00:00')",
+      "INSERT INTO sessions (item_id, n, tool, purpose, session_id, created_at) VALUES (2, 1, 'claude', 'start', 's-2', '2026-12-01T09:01:00+00:00'), (4, 1, 'claude', 'start', 's-4', '2026-12-01T09:03:00+00:00'), (5, 1, 'claude', 'start', 's-5', '2026-12-01T09:04:00+00:00'), (8, 1, 'claude', 'start', 's-8', '2026-11-01T09:00:00+00:00')",
+      "INSERT INTO task_events (id, item_id, kind, summary, detail, created_at) VALUES (1, 2, 'start', 'Session started', '{}', '2026-12-01T09:10:00+00:00'), (2, 2, 'commit', 'abc1234 Fix the login form', '{\"sha\": \"abc1234\"}', '2026-12-01T09:20:00+00:00'), (3, 4, 'pr', 'PR #9 opened: Ship v2, café', '{\"url\": \"https://github.com/acme/api/pull/9\", \"open\": true, \"failed\": []}', '2026-12-01T09:30:00+00:00')"
+    ]},
+    {"kind": "file", "path": "<tmp>/home/.claude/projects/elsewhere/s-2.jsonl", "content": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"<system-reminder>ignore me</system-reminder>Fix the login form\"}}\n{\"type\": \"user\", \"isMeta\": true, \"message\": {\"content\": \"meta line\"}}\nnot json\n{\"type\": \"assistant\", \"message\": {\"content\": [{\"type\": \"text\", \"text\": \"I will look.\"}, {\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"Read\", \"input\": {\"file_path\": \"src/login.ts\"}}]}}\n{\"type\": \"user\", \"message\": {\"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"t1\", \"content\": \"...\"}]}}\n{\"type\": \"user\", \"message\": {\"content\": \"<command-name>/clear</command-name>\"}}\n{\"type\": \"assistant\", \"message\": {\"content\": [{\"type\": \"tool_use\", \"id\": \"t2\", \"name\": \"AskUserQuestion\", \"input\": {\"questions\": [{\"question\": \"Which base branch?\", \"options\": [{\"label\": \"main\"}, {\"label\": \"develop\"}]}]}}]}}\n"},
+    {"kind": "fake", "program": "gh", "rules": [
+      {"match": "pr list --repo acme/api *", "stdout": "[{\"number\": 7, \"title\": \"Add retry to the HTTP client and more words\", \"author\": {\"login\": \"dev-b\"}, \"isDraft\": false, \"headRefOid\": \"a1\", \"url\": \"https://github.com/acme/api/pull/7\", \"baseRefName\": \"main\", \"reviewDecision\": \"APPROVED\"}, {\"number\": 12, \"title\": \"WIP: café\", \"author\": {\"login\": \"a-rather-long-login\"}, \"isDraft\": true, \"headRefOid\": \"a2\", \"url\": \"https://github.com/acme/api/pull/12\", \"baseRefName\": \"main\", \"reviewDecision\": null}, {\"number\": 13, \"title\": \"Plain\", \"author\": {\"login\": \"dev-a\"}, \"isDraft\": false, \"headRefOid\": \"a3\", \"url\": \"https://github.com/acme/api/pull/13\", \"baseRefName\": \"main\", \"reviewDecision\": \"\"}, {\"number\": 14, \"title\": \"Changes asked\", \"author\": {\"login\": \"dev-b\"}, \"isDraft\": false, \"headRefOid\": \"a4\", \"url\": \"https://github.com/acme/api/pull/14\", \"baseRefName\": \"main\", \"reviewDecision\": \"CHANGES_REQUESTED\"}, {\"number\": 15, \"title\": \"Needs review\", \"author\": {\"login\": \"dev-b\"}, \"isDraft\": false, \"headRefOid\": \"a5\", \"url\": \"https://github.com/acme/api/pull/15\", \"baseRefName\": \"main\", \"reviewDecision\": \"REVIEW_REQUIRED\"}]\n"},
+      {"match": "pr list --repo acme/web *", "exit": 1, "stdout": "HTTP 404: Not Found (https://api.github.com/repos/acme/web)\n"}
+    ]},
+    {"kind": "serve_start"},
+
+    {"kind": "cli", "argv": ["task", "list"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "1", "--title", "  Write the API docs  ", "--description", "All the endpoints", "--repo", "acme/web"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "1", "--repo", ""], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "1", "--title", " "], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "1", "--repo", "not a repo"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "2", "--repo", "acme/web"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "3", "--title", "Not a task"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "99", "--title", "Nothing"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "2"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "edit", "2", "--title", "x"]},
+    {"kind": "cli", "argv": ["task", "edit", "2", "--title", "x"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "wrong"}},
+
+    {"kind": "cli", "argv": ["task", "tail", "2"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "tail", "2", "--li", "2"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "tail", "1"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "tail", "3"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "tail", "99"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["task", "tail", "2", "--lines", "0"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+
+    {"kind": "cli", "argv": ["pr", "list"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+
+    {"kind": "cli", "argv": ["done", "4"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["discard", "5"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["park", "6"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["park", "7"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["list", "--js"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["list"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["unpark", "6"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["unpark", "6"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["done", "4"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["park", "5"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["discard", "99"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["rerun", "2"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["rerun", "1"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["rerun", "99"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["rerun", "8"]},
+    {"kind": "cli", "argv": ["task", "list"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>", "BAHIA_PROJECT": "beta"}},
+
+    {"kind": "cli", "argv": ["list", "--json"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["list", "--json"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>", "BAHIA_PROJECT": "beta"}},
+    {"kind": "cli", "argv": ["list", "--json"]},
+    {"kind": "cli", "argv": ["feed"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["feed", "--json", "--limit", "2"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["feed", "--lim", "3"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>", "BAHIA_PROJECT": "beta"}},
+    {"kind": "cli", "argv": ["feed", "--limit", "0"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["usage"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["usage", "--json"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "cli", "argv": ["usage", "--days", "0"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "serve_stop"},
+
+    {"kind": "cli", "argv": ["list", "--json"]},
+    {"kind": "cli", "argv": ["list", "--json"], "env": {"BAHIA_PROJECT": "alpha"}},
+    {"kind": "cli", "argv": ["list"]},
+    {"kind": "cli", "argv": ["feed"]},
+    {"kind": "cli", "argv": ["feed", "--json"], "env": {"BAHIA_PROJECT": "beta"}},
+    {"kind": "cli", "argv": ["usage", "--da", "30"]},
+    {"kind": "cli", "argv": ["usage", "--json"]}
+  ]
+}

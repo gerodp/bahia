@@ -1,0 +1,62 @@
+[
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"<tmp>/scratchpad/diagram.html is outside this task's working directory, where the desk never shows it. Something for the person to look at goes in <tmp>/dev-a/.bahia-artifacts/, where it opens as a tab of the task; something they asked to keep goes in the project's artifacts library, <tmp>/library/alpha. Write it there.\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"<tmp>/scratchpad/notes.MD is outside this task's working directory, where the desk never shows it. Something for the person to look at goes in <tmp>/dev-a/.bahia-artifacts/, where it opens as a tab of the task; something they asked to keep goes in the project's artifacts library, <tmp>/library/alpha. Write it there.\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"<tmp>/elsewhere/notes.md is outside this task's working directory, where the desk never shows it. Something for the person to look at goes in <tmp>/dev-a/.bahia-artifacts/, where it opens as a tab of the task; something they asked to keep goes in the project's artifacts library, <tmp>/library/alpha. Write it there.\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

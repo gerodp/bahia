@@ -1,0 +1,40 @@
+{
+  "name": "old-database",
+  "deviation": 6,
+  "steps": [
+    {
+      "kind": "sql",
+      "schema": false,
+      "sql": [
+        "CREATE TABLE items (id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('pr', 'issue', 'slack')), source_key TEXT NOT NULL, version TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL, author TEXT NOT NULL, status TEXT NOT NULL, meta TEXT NOT NULL DEFAULT '{}', result TEXT, draft TEXT, session_id TEXT, cwd TEXT, cost_usd REAL NOT NULL DEFAULT 0, error TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE (source_key, version))",
+        "INSERT INTO items (id, kind, source_key, version, title, url, author, status, created_at, updated_at) VALUES (1, 'pr', 'pr:acme/api#7', 'abc', 'A pull request', 'https://github.com/acme/api/pull/7', 'dev-a', 'ready', '2026-12-01T09:00:00+00:00', '2026-12-01T09:00:00+00:00')"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task-state",
+        "1",
+        "working"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "working"
+      ],
+      "stdin": {
+        "hook_event_name": "UserPromptSubmit"
+      }
+    },
+    {
+      "kind": "dump",
+      "tables": {
+        "schema": "SELECT name, sql FROM sqlite_master ORDER BY name",
+        "items": "SELECT id, kind, status FROM items"
+      }
+    }
+  ]
+}

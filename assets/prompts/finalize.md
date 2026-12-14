@@ -1,0 +1,1 @@
+${me} has gone through your work with you in this session. Produce the final version now, taking into account everything they asked for or agreed with you here. Follow the same rules as before and return the same output format, complete (not only what changed).

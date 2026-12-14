@@ -1,0 +1,1284 @@
+[
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:read1",
+      "version": "1",
+      "title": "Add the app",
+      "url": "",
+      "author": "dev-a",
+      "status": "parked",
+      "meta": {
+        "repo": null,
+        "description": "Write src/app.py",
+        "project": "alpha",
+        "local_repo": "<tmp>/dev-a",
+        "base": "main"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-tail",
+      "cwd": "<tmp>/dev-a",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-1",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-tail",
+          "created_at": "<ts>",
+          "label": "Claude",
+          "open": false,
+          "state": null,
+          "asking": false
+        }
+      ],
+      "terminal_open": false,
+      "artifacts": [],
+      "artifact_times": {},
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 2,
+      "kind": "pr",
+      "source_key": "acme/api#7",
+      "version": "abc1234",
+      "title": "Fix the parser",
+      "url": "https://github.com/acme/api/pull/7",
+      "author": "dev-b",
+      "status": "ready",
+      "meta": {
+        "repo": "acme/api",
+        "number": 7,
+        "head_sha": "abc1234"
+      },
+      "result": null,
+      "draft": {
+        "body": "Looks good.",
+        "event": "APPROVE",
+        "comments": []
+      },
+      "session_id": null,
+      "cwd": "<tmp>/pr7",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [],
+      "terminal_open": false,
+      "artifacts": [
+        "data.bin",
+        "notes.txt",
+        "report.html",
+        "sub/diagram.svg",
+        "summary.md"
+      ],
+      "artifact_times": {
+        "data.bin": "<ts>",
+        "notes.txt": "<ts>",
+        "report.html": "<ts>",
+        "sub/diagram.svg": "<ts>",
+        "summary.md": "<ts>"
+      },
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 3,
+      "kind": "task",
+      "source_key": "task:read3",
+      "version": "1",
+      "title": "Write the notes",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "Notes for the release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [],
+      "terminal_open": false,
+      "artifacts": [],
+      "artifact_times": {},
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 5,
+      "kind": "task",
+      "source_key": "task:read5",
+      "version": "1",
+      "title": "Pages to show",
+      "url": "",
+      "author": "dev-a",
+      "status": "parked",
+      "meta": {
+        "repo": null,
+        "description": "Artifacts of every kind",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": "<tmp>/t5",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [],
+      "terminal_open": false,
+      "artifacts": [
+        "UPPER.HTML",
+        "a+b.txt",
+        "bare.html",
+        "data.json",
+        "doc.htm",
+        "nohead.html",
+        "paper.pdf",
+        "pic.jpg",
+        "résumé notes.md",
+        "say \"hi\".txt",
+        "table.csv",
+        "with space.txt"
+      ],
+      "artifact_times": {
+        "UPPER.HTML": "<ts>",
+        "a+b.txt": "<ts>",
+        "bare.html": "<ts>",
+        "data.json": "<ts>",
+        "doc.htm": "<ts>",
+        "nohead.html": "<ts>",
+        "paper.pdf": "<ts>",
+        "pic.jpg": "<ts>",
+        "résumé notes.md": "<ts>",
+        "say \"hi\".txt": "<ts>",
+        "table.csv": "<ts>",
+        "with space.txt": "<ts>"
+      },
+      "saved_artifacts": {},
+      "project": "alpha"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this task has no repository"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this task has no repository"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this task has no checkout (not started yet, or cleaned up)"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "branch": "worktree-task-1",
+      "commits": [
+        "40fbd72 Add the app"
+      ],
+      "uncommitted": "",
+      "uncommitted_diff": "",
+      "uncommitted_truncated": false,
+      "diff": "diff --git a/src/app.py b/src/app.py\nnew file mode 100644\nindex 0000000..b376c99\n--- /dev/null\n+++ b/src/app.py\n@@ -0,0 +1 @@\n+print('hello')\n",
+      "truncated": false
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this task has no checkout (not started yet, or cleaned up)"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "this task has no checkout (not started yet, or cleaned up)"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "git exited with 128: fatal: ambiguous argument '0000000': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "diff": "diff --git a/src/app.py b/src/app.py\nnew file mode 100644\nindex 0000000..b376c99\n--- /dev/null\n+++ b/src/app.py\n@@ -0,0 +1 @@\n+print('hello')\n",
+      "truncated": false
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "only a task can be deleted"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "commits": 1,
+      "uncommitted": false
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "commits": 0,
+      "uncommitted": false
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "commits": 0,
+      "uncommitted": false
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "limit must be a number from 1 to 200"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "limit must be a number from 1 to 200"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "limit must be a number from 1 to 200"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "limit must be a number from 1 to 200"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "limit must be a number from 1 to 200"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "only a task's session can be read here"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Add the app",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": [
+        {
+          "who": "you",
+          "text": "Add the app"
+        },
+        {
+          "who": "claude",
+          "text": "Adding it now."
+        },
+        {
+          "who": "tool",
+          "tool": "Write",
+          "text": "src/app.py"
+        },
+        {
+          "who": "tool",
+          "tool": "Bash",
+          "text": "git commit -m 'Add the app'",
+          "pending": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Add the app",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": [
+        {
+          "who": "tool",
+          "tool": "Write",
+          "text": "src/app.py"
+        },
+        {
+          "who": "tool",
+          "tool": "Bash",
+          "text": "git commit -m 'Add the app'",
+          "pending": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Add the app",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": [
+        {
+          "who": "you",
+          "text": "Add the app"
+        },
+        {
+          "who": "claude",
+          "text": "Adding it now."
+        },
+        {
+          "who": "tool",
+          "tool": "Write",
+          "text": "src/app.py"
+        },
+        {
+          "who": "tool",
+          "tool": "Bash",
+          "text": "git commit -m 'Add the app'",
+          "pending": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Add the app",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": [
+        {
+          "who": "claude",
+          "text": "Adding it now."
+        },
+        {
+          "who": "tool",
+          "tool": "Write",
+          "text": "src/app.py"
+        },
+        {
+          "who": "tool",
+          "tool": "Bash",
+          "text": "git commit -m 'Add the app'",
+          "pending": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Add the app",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": [
+        {
+          "who": "tool",
+          "tool": "Bash",
+          "text": "git commit -m 'Add the app'",
+          "pending": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Add the app",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": [
+        {
+          "who": "tool",
+          "tool": "Bash",
+          "text": "git commit -m 'Add the app'",
+          "pending": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 3,
+      "title": "Write the notes",
+      "state": "backlog",
+      "waiting_for": null,
+      "entries": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 4,
+      "title": "Old local task",
+      "state": "closed",
+      "waiting_for": null,
+      "entries": []
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "Plain notes\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"notes.txt\"; filename*=UTF-8''notes.txt"
+    },
+    "body": "Plain notes\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<!doctype html><html><head><title>Report</title></head><body><p>Report</p></body></html>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<!doctype html><html><head><script>document.addEventListener('contextmenu',function(e){var t=String(getSelection());if(!t.trim())return;e.preventDefault();parent.postMessage({bahia:'selection',text:t,x:e.clientX,y:e.clientY},'http://127.0.0.1:<port>')});</script><title>Report</title></head><body><p>Report</p></body></html>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<!doctype html><html><head><title>Report</title></head><body><p>Report</p></body></html>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "image/svg+xml",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "image/svg+xml",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": {
+      "length": 11752,
+      "fnv1a": "75e43313e3627ea3"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/markdown; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"summary.md\"; filename*=UTF-8''summary.md"
+    },
+    "body": "# Summary\n\n- one\n- two\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"data.bin\"; filename*=UTF-8''data.bin"
+    },
+    "body": "raw"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<html lang=\"en\"><script>document.addEventListener('contextmenu',function(e){var t=String(getSelection());if(!t.trim())return;e.preventDefault();parent.postMessage({bahia:'selection',text:t,x:e.clientX,y:e.clientY},'http://127.0.0.1:<port>')});</script><body>x</body></html>"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<script>document.addEventListener('contextmenu',function(e){var t=String(getSelection());if(!t.trim())return;e.preventDefault();parent.postMessage({bahia:'selection',text:t,x:e.clientX,y:e.clientY},'http://127.0.0.1:<port>')});</script><p>bare</p>"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<!DOCTYPE html><HTML><HEAD lang=\"en\"><script>document.addEventListener('contextmenu',function(e){var t=String(getSelection());if(!t.trim())return;e.preventDefault();parent.postMessage({bahia:'selection',text:t,x:e.clientX,y:e.clientY},'http://127.0.0.1:<port>')});</script><title>U</title></HEAD><body>u</body></HTML>"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "<!doctype html><script>document.addEventListener('contextmenu',function(e){var t=String(getSelection());if(!t.trim())return;e.preventDefault();parent.postMessage({bahia:'selection',text:t,x:e.clientX,y:e.clientY},'http://127.0.0.1:<port>')});</script><p>htm</p>"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"doc.htm\"; filename*=UTF-8''doc.htm"
+    },
+    "body": "<!doctype html><p>htm</p>"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "plus\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "space\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/markdown; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"rsum notes.md\"; filename*=UTF-8''r%C3%A9sum%C3%A9%20notes.md"
+    },
+    "body": "# Résumé\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; frame-ancestors 'none'",
+      "content-disposition": "attachment; filename=\"say _hi_.txt\"; filename*=UTF-8''say%20_hi_.txt"
+    },
+    "body": "quoted\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": {
+      "a": 1
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "a,b\n1,2\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/pdf",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "frame-ancestors 'self'"
+    },
+    "body": "%PDF-1.4 not really\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "image/jpeg",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "sandbox; default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'none'; frame-ancestors 'self'"
+    },
+    "body": "not really a picture\n"
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [
+        {
+          "id": 3,
+          "kind": "task",
+          "source_key": "task:read3",
+          "title": "Write the notes",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        }
+      ],
+      "review": [
+        {
+          "id": 2,
+          "kind": "pr",
+          "source_key": "acme/api#7",
+          "title": "Fix the parser",
+          "url": "https://github.com/acme/api/pull/7",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        }
+      ],
+      "parked": [
+        {
+          "id": 1,
+          "kind": "task",
+          "source_key": "task:read1",
+          "title": "Add the app",
+          "url": "",
+          "author": "dev-a",
+          "status": "parked",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 5,
+          "kind": "task",
+          "source_key": "task:read5",
+          "title": "Pages to show",
+          "url": "",
+          "author": "dev-a",
+          "status": "parked",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": 4,
+        "kind": "task",
+        "source_key": "task:read4",
+        "title": "Old local task",
+        "url": "",
+        "author": "dev-a",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      }
+    ]
+  },
+  {
+    "serve_exit": 0
+  }
+]

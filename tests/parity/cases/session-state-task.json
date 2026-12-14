@@ -1,0 +1,171 @@
+{
+  "name": "session-state-task",
+  "steps": [
+    {
+      "kind": "sql",
+      "sql": [
+        "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, created_at, updated_at) VALUES (1, 'task', 'task:parity', '1', 'Parity task', '', 'dev-a', 'analyzing', '{}', 's-1', '2026-12-01T09:00:00+00:00', '2026-12-01T09:00:00+00:00')"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "working"
+      ],
+      "stdin": {
+        "hook_event_name": "UserPromptSubmit"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "working"
+      ],
+      "stdin": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "/w/src/bahia/store.py"
+        }
+      }
+    },
+    {
+      "kind": "dump",
+      "tables": {
+        "items": "SELECT id, kind, status, meta, updated_at FROM items ORDER BY id",
+        "state": "SELECT key, value FROM state ORDER BY key",
+        "task_events": "SELECT id, item_id, kind, summary, detail, created_at FROM task_events ORDER BY id",
+        "usage_events": {
+          "db": "usage.db",
+          "sql": "SELECT ts, event, kind, project, tool, item_id, duration_ms, cost_usd, meta FROM usage_events ORDER BY id"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "working"
+      ],
+      "stdin": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Which base branch?",
+              "options": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "waiting"
+      ],
+      "stdin": {
+        "hook_event_name": "Notification",
+        "notification_type": "idle_prompt",
+        "message": "Claude is waiting"
+      }
+    },
+    {
+      "kind": "dump",
+      "tables": {
+        "items": "SELECT id, kind, status, meta, updated_at FROM items ORDER BY id",
+        "state": "SELECT key, value FROM state ORDER BY key",
+        "task_events": "SELECT id, item_id, kind, summary, detail, created_at FROM task_events ORDER BY id",
+        "usage_events": {
+          "db": "usage.db",
+          "sql": "SELECT ts, event, kind, project, tool, item_id, duration_ms, cost_usd, meta FROM usage_events ORDER BY id"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "working"
+      ],
+      "stdin": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "  cargo   test\n --locked"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "waiting"
+      ],
+      "stdin": {
+        "hook_event_name": "Stop",
+        "last_assistant_message": "Done.\n\n- **Tests:** green\n- Ready for review?\n"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "working"
+      ],
+      "stdin": {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "ExitPlanMode",
+        "tool_input": {}
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "waiting"
+      ],
+      "stdin": {
+        "hook_event_name": "Notification",
+        "notification_type": "permission_prompt",
+        "message": "Claude needs your permission to use Bash"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "waiting"
+      ],
+      "stdin": {
+        "hook_event_name": "Stop",
+        "last_assistant_message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "kind": "dump",
+      "tables": {
+        "items": "SELECT id, kind, status, meta, updated_at FROM items ORDER BY id",
+        "state": "SELECT key, value FROM state ORDER BY key",
+        "task_events": "SELECT id, item_id, kind, summary, detail, created_at FROM task_events ORDER BY id",
+        "usage_events": {
+          "db": "usage.db",
+          "sql": "SELECT ts, event, kind, project, tool, item_id, duration_ms, cost_usd, meta FROM usage_events ORDER BY id"
+        }
+      }
+    }
+  ]
+}

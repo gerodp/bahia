@@ -1,0 +1,26 @@
+{
+  "name": "slack-send-guard-permit-not-object",
+  "deviation": 1,
+  "steps": [
+    {
+      "kind": "file",
+      "path": "<tmp>/permits/list.json",
+      "content": "[1]"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/list.json"
+      ],
+      "stdin": {
+        "tool_name": "mcp__claude_ai_Slack__slack_send_message",
+        "tool_input": {
+          "channel_id": "C9",
+          "thread_ts": "1700.1",
+          "message": "Hello"
+        }
+      }
+    }
+  ]
+}

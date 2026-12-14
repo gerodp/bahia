@@ -1,0 +1,59 @@
+{
+  "name": "slack-send-guard-number-types",
+  "deviation": 11,
+  "steps": [
+    {
+      "kind": "file",
+      "path": "<tmp>/permits/expected.json",
+      "content": {
+        "tool": "t",
+        "arguments": {
+          "n": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/expected.json"
+      ],
+      "stdin": {
+        "tool_name": "t",
+        "tool_input": {
+          "n": 1.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/expected.json"
+      ],
+      "stdin": {
+        "tool_name": "t",
+        "tool_input": {
+          "n": 1,
+          "ok": 1
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/expected.json"
+      ],
+      "stdin": {
+        "tool_name": "t",
+        "tool_input": {
+          "n": 1,
+          "ok": true
+        }
+      }
+    }
+  ]
+}

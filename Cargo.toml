@@ -1,0 +1,36 @@
+[package]
+name = "bahia"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "A local desk for Claude Code agents: tasks in their own worktrees, pull request reviews and drafted replies, and nothing posted until you click."
+readme = "README.md"
+repository = "https://github.com/gerodp/bahia"
+homepage = "https://github.com/gerodp/bahia"
+keywords = ["claude", "agents", "code-review", "git", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "bahia"
+path = "src/main.rs"
+
+[dependencies]
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+libc = "0.2"
+clap = { version = "4.6", features = ["derive"] }
+regex = "1.13"
+getrandom = "0.4"
+unicode-normalization = "0.1"
+ureq = "3.6"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+signal-hook = "0.4"
+
+[dev-dependencies]
+tempfile = "3"

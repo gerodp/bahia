@@ -1,0 +1,3317 @@
+[
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "missing or wrong token"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "missing or wrong token"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "missing or wrong token"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "missing or wrong token"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "body must be a JSON object"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "body must be a JSON object"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "body must be a JSON object"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "body must be a JSON object"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 413,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "request body too large"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid Content-Length"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "language must be a code like 'es' or 'en-GB'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unknown setting: surprise; unknown setting: agents.turbo; agents.max_parallel must be a whole number from 1 to 16"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "projects must be a list of at least one project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "project id alpha is used twice; project name alpha is used twice; the color of project alpha must be one of teal, pink, amber, indigo, green, brown, orange, purple; acme/api is listed twice in project alpha"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "language": "es",
+      "agents": {
+        "max_parallel": 3,
+        "max_budget_usd": 3.0,
+        "model": "",
+        "session_tool": "claude"
+      },
+      "github": {
+        "poll_minutes": 5,
+        "issues_per_day": 20,
+        "issues_per_author_per_day": 3
+      },
+      "bitbucket": {
+        "email": ""
+      },
+      "slack": {
+        "enabled": false,
+        "poll_minutes": 10,
+        "model": "haiku"
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "terminal": {
+        "theme": "bahia"
+      },
+      "mcp": {
+        "http": false
+      },
+      "artifacts": {
+        "dir": "",
+        "remote": ""
+      },
+      "code": {
+        "dir": ""
+      }
+    }
+  },
+  {
+    "tables": {},
+    "files": {
+      "config": {
+        "mode": "600",
+        "content": "{\n  \"language\": \"es\",\n  \"agents\": {\n    \"max_parallel\": 3,\n    \"max_budget_usd\": 3.0,\n    \"model\": \"\",\n    \"session_tool\": \"claude\"\n  },\n  \"github\": {\n    \"poll_minutes\": 5,\n    \"issues_per_day\": 20,\n    \"issues_per_author_per_day\": 3\n  },\n  \"bitbucket\": {\n    \"email\": \"\"\n  },\n  \"slack\": {\n    \"enabled\": false,\n    \"poll_minutes\": 10,\n    \"model\": \"haiku\"\n  },\n  \"projects\": [\n    {\n      \"id\": \"alpha\",\n      \"name\": \"Alpha\",\n      \"repos\": [\n        \"acme/api\"\n      ],\n      \"local_repos\": [\n        \"<tmp>/dev-a\"\n      ],\n      \"slack_servers\": [],\n      \"color\": \"teal\",\n      \"github\": {\n        \"pull_requests\": true,\n        \"issues\": true,\n        \"ignore_authors\": []\n      },\n      \"slack\": {\n        \"direct_messages\": true,\n        \"mentions\": false,\n        \"threads\": false,\n        \"channels\": [],\n        \"ignore_channels\": []\n      }\n    },\n    {\n      \"id\": \"web-team\",\n      \"name\": \"Web Team\",\n      \"repos\": [\n        \"acme/web\"\n      ],\n      \"slack_servers\": [],\n      \"color\": \"pink\",\n      \"github\": {\n        \"pull_requests\": true,\n        \"issues\": true,\n        \"ignore_authors\": []\n      },\n      \"slack\": {\n        \"direct_messages\": true,\n        \"mentions\": false,\n        \"threads\": false,\n        \"channels\": [],\n        \"ignore_channels\": []\n      }\n    }\n  ],\n  \"terminal\": {\n    \"theme\": \"bahia\"\n  },\n  \"mcp\": {\n    \"http\": false\n  },\n  \"artifacts\": {\n    \"dir\": \"\",\n    \"remote\": \"\"\n  },\n  \"code\": {\n    \"dir\": \"\"\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "language": "es",
+      "agents": {
+        "max_parallel": 3,
+        "max_budget_usd": 3.0,
+        "model": "",
+        "session_tool": "claude"
+      },
+      "github": {
+        "poll_minutes": 5,
+        "issues_per_day": 20,
+        "issues_per_author_per_day": 3
+      },
+      "bitbucket": {
+        "email": ""
+      },
+      "slack": {
+        "enabled": false,
+        "poll_minutes": 10,
+        "model": "haiku"
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "terminal": {
+        "theme": "bahia"
+      },
+      "mcp": {
+        "http": false
+      },
+      "artifacts": {
+        "dir": "",
+        "remote": ""
+      },
+      "code": {
+        "dir": ""
+      }
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "token must be text of at most 500 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "token must be text of at most 500 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "token must be text of at most 500 characters"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "global": true,
+      "projects": {}
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "global": true,
+      "projects": {
+        "alpha": true
+      }
+    }
+  },
+  {
+    "tables": {},
+    "files": {
+      "tokens": {
+        "mode": "600",
+        "content": "{\n  \"global\": \"placeholder-global\",\n  \"project:alpha\": \"placeholder-alpha\"\n}\n"
+      }
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "global": true,
+      "projects": {
+        "alpha": true
+      }
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "global": true,
+      "projects": {}
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "global": false,
+      "projects": {}
+    }
+  },
+  {
+    "tables": {},
+    "files": {
+      "tokens": {
+        "mode": "600",
+        "content": "{}\n"
+      }
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "email must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "email must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "token must be text"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "token must be text"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "bitbucket exited with 1: no Atlassian email in the settings (Bitbucket)"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "bitbucket exited with 1: no Atlassian email in the settings (Bitbucket)"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a project needs a name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the description must be text of at most 20000 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must have a kind (none, local, clone) and a value"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must have a kind (none, local, clone) and a value"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "say which repository, or choose none"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the color must be one of teal, pink, amber, indigo, green, brown, orange, purple"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "start must be true or false"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "Say which folder to clone into."
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "Paste the address of a repository on github.com or bitbucket.org."
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a project name must be 1 to 40 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "project name ALPHA is used twice"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "<tmp>/afile.txt is not the top folder of a git repository, nor an empty folder: choose another, or run git init in it yourself"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "beta",
+      "item": null,
+      "note": null
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": "gamma",
+      "item": null,
+      "note": null
+    }
+  },
+  {
+    "tables": {},
+    "files": {
+      "beta": {
+        "mode": "600",
+        "content": "# Beta\n\nContext for every repository and conversation in this project.\n\n## About this project\n\nThe web shop.\n\n## Notes\n"
+      },
+      "gamma": null,
+      "dev-c": {
+        "mode": "644",
+        "content": "ref: refs/heads/main\n"
+      }
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": {
+        "id": "gamma",
+        "name": "Gamma",
+        "repos": [],
+        "slack_servers": [],
+        "local_repos": [
+          "<tmp>/dev-c"
+        ],
+        "color": "amber",
+        "github": {
+          "pull_requests": true,
+          "issues": true,
+          "ignore_authors": []
+        },
+        "slack": {
+          "direct_messages": true,
+          "mentions": false,
+          "threads": false,
+          "channels": [],
+          "ignore_channels": []
+        },
+        "closed": true
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "closed": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": {
+        "id": "gamma",
+        "name": "Gamma",
+        "repos": [],
+        "slack_servers": [],
+        "local_repos": [
+          "<tmp>/dev-c"
+        ],
+        "color": "amber",
+        "github": {
+          "pull_requests": true,
+          "issues": true,
+          "ignore_authors": []
+        },
+        "slack": {
+          "direct_messages": true,
+          "mentions": false,
+          "threads": false,
+          "channels": [],
+          "ignore_channels": []
+        },
+        "closed": true
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "closed": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "Reopen Gamma to add repositories: a closed project is not watched."
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": {
+        "id": "gamma",
+        "name": "Gamma",
+        "repos": [],
+        "slack_servers": [],
+        "local_repos": [
+          "<tmp>/dev-c"
+        ],
+        "color": "amber",
+        "github": {
+          "pull_requests": true,
+          "issues": true,
+          "ignore_authors": []
+        },
+        "slack": {
+          "direct_messages": true,
+          "mentions": false,
+          "threads": false,
+          "channels": [],
+          "ignore_channels": []
+        }
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "project": {
+        "id": "gamma",
+        "name": "Gamma",
+        "repos": [],
+        "slack_servers": [],
+        "local_repos": [
+          "<tmp>/dev-c"
+        ],
+        "color": "amber",
+        "github": {
+          "pull_requests": true,
+          "issues": true,
+          "ignore_authors": []
+        },
+        "slack": {
+          "direct_messages": true,
+          "mentions": false,
+          "threads": false,
+          "channels": [],
+          "ignore_channels": []
+        }
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "send folder, or clone and into"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "send folder, or clone and into"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "send folder, or clone and into"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "send folder, or clone and into"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "No git repository at <tmp>/missing."
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "<tmp>/afile.txt is not the top folder of a git repository."
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-b"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [
+        {
+          "path": "<tmp>/dev-b",
+          "found": true,
+          "host": null,
+          "repo": null
+        }
+      ],
+      "note": null
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "<tmp>/dev-b is already in Beta."
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "Paste the address of a repository on github.com or bitbucket.org."
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "Say which folder to clone into."
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-b",
+            "<tmp>/web"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [
+        {
+          "path": "<tmp>/dev-b",
+          "found": true,
+          "host": null,
+          "repo": null
+        },
+        {
+          "path": "<tmp>/web",
+          "found": true,
+          "host": null,
+          "repo": null,
+          "origin": "<tmp>/remotes/acme/web.git"
+        }
+      ],
+      "note": null
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "<tmp>/dev-b is already in Beta."
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-b",
+            "<tmp>/web",
+            "<tmp>/dev-d"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [
+        {
+          "path": "<tmp>/dev-b",
+          "found": true,
+          "host": null,
+          "repo": null
+        },
+        {
+          "path": "<tmp>/web",
+          "found": true,
+          "host": null,
+          "repo": null,
+          "origin": "<tmp>/remotes/acme/web.git"
+        },
+        {
+          "path": "<tmp>/dev-d",
+          "found": true,
+          "host": "github",
+          "repo": "acme/web",
+          "url": "https://github.com/acme/web",
+          "watched": false,
+          "watched_by": "Web Team"
+        }
+      ],
+      "note": "Its pull requests and issues go to Web Team, which has acme/web: here it is for tasks only."
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [
+            "acme/shop"
+          ],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-b",
+            "<tmp>/web",
+            "<tmp>/dev-d",
+            "<tmp>/dev-e"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [
+        {
+          "path": "<tmp>/dev-b",
+          "found": true,
+          "host": null,
+          "repo": null
+        },
+        {
+          "path": "<tmp>/web",
+          "found": true,
+          "host": null,
+          "repo": null,
+          "origin": "<tmp>/remotes/acme/web.git"
+        },
+        {
+          "path": "<tmp>/dev-d",
+          "found": true,
+          "host": "github",
+          "repo": "acme/web",
+          "url": "https://github.com/acme/web",
+          "watched": false,
+          "watched_by": "Web Team"
+        },
+        {
+          "path": "<tmp>/dev-e",
+          "found": true,
+          "host": "github",
+          "repo": "acme/shop",
+          "url": "https://github.com/acme/shop",
+          "watched": true
+        }
+      ],
+      "note": null
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "repositories": [
+        {
+          "path": "<tmp>/dev-b",
+          "found": true,
+          "host": null,
+          "repo": null
+        },
+        {
+          "path": "<tmp>/web",
+          "found": true,
+          "host": null,
+          "repo": null,
+          "origin": "<tmp>/remotes/acme/web.git"
+        },
+        {
+          "path": "<tmp>/dev-d",
+          "found": true,
+          "host": "github",
+          "repo": "acme/web",
+          "url": "https://github.com/acme/web",
+          "watched": false,
+          "watched_by": "Web Team"
+        },
+        {
+          "path": "<tmp>/dev-e",
+          "found": true,
+          "host": "github",
+          "repo": "acme/shop",
+          "url": "https://github.com/acme/shop",
+          "watched": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "repositories": [
+        {
+          "path": null,
+          "found": false,
+          "host": "github",
+          "repo": "acme/web",
+          "url": "https://github.com/acme/web",
+          "watched": true
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-b",
+            "<tmp>/web",
+            "<tmp>/dev-d"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [
+        {
+          "path": "<tmp>/dev-b",
+          "found": true,
+          "host": null,
+          "repo": null
+        },
+        {
+          "path": "<tmp>/web",
+          "found": true,
+          "host": null,
+          "repo": null,
+          "origin": "<tmp>/remotes/acme/web.git"
+        },
+        {
+          "path": "<tmp>/dev-d",
+          "found": true,
+          "host": "github",
+          "repo": "acme/web",
+          "url": "https://github.com/acme/web",
+          "watched": false,
+          "watched_by": "Web Team"
+        }
+      ],
+      "note": null
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "acme/web is not in Beta."
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "send path, or host and repo"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "send path, or host and repo"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "<tmp>/nope is not in Beta."
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "send path, or host and repo"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "acme/zzz is not in Beta."
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/web",
+            "<tmp>/dev-d"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [
+        {
+          "path": "<tmp>/web",
+          "found": true,
+          "host": null,
+          "repo": null,
+          "origin": "<tmp>/remotes/acme/web.git"
+        },
+        {
+          "path": "<tmp>/dev-d",
+          "found": true,
+          "host": "github",
+          "repo": "acme/web",
+          "url": "https://github.com/acme/web",
+          "watched": false,
+          "watched_by": "Web Team"
+        }
+      ],
+      "note": null
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-d"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [
+        {
+          "path": "<tmp>/dev-d",
+          "found": true,
+          "host": "github",
+          "repo": "acme/web",
+          "url": "https://github.com/acme/web",
+          "watched": false,
+          "watched_by": "Web Team"
+        }
+      ],
+      "note": null
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-d"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "repositories": [],
+      "note": null
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "events must be a list"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "events must be a list"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "recorded": 0
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "recorded": 3
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "window_days": 14,
+      "since": "<ts>",
+      "total_events": 5,
+      "items_by_kind": {},
+      "sessions": {
+        "asking_prompts": 0,
+        "turns": 0,
+        "by_tool": {}
+      },
+      "memory": {
+        "accepted": 0,
+        "accepted_edited": 0,
+        "discarded": 0
+      },
+      "ui_actions": {
+        "ui.action:open": 2,
+        "ui.page_view": 1
+      },
+      "errors": {
+        "/api/bitbucket/test": 2
+      },
+      "signals": [
+        "Recurring error (2x) at /api/bitbucket/test."
+      ]
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "url must be an http(s) address"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "url must be an http(s) address"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "url must be an http(s) address"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "url must be an http(s) address"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "url must be an http(s) address"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "url must be an http(s) address"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "url must be an http(s) address"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "language": "es",
+      "agents": {
+        "max_parallel": 3,
+        "max_budget_usd": 3.0,
+        "model": "",
+        "session_tool": "claude"
+      },
+      "github": {
+        "poll_minutes": 5,
+        "issues_per_day": 20,
+        "issues_per_author_per_day": 3
+      },
+      "bitbucket": {
+        "email": ""
+      },
+      "slack": {
+        "enabled": false,
+        "poll_minutes": 10,
+        "model": "haiku"
+      },
+      "projects": [
+        {
+          "id": "alpha",
+          "name": "Alpha",
+          "repos": [
+            "acme/api"
+          ],
+          "local_repos": [
+            "<tmp>/dev-a"
+          ],
+          "slack_servers": [],
+          "color": "teal",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "web-team",
+          "name": "Web Team",
+          "repos": [],
+          "slack_servers": [],
+          "color": "pink",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "repos": [
+            "acme/web"
+          ],
+          "slack_servers": [],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          },
+          "local_repos": [
+            "<tmp>/dev-d"
+          ]
+        },
+        {
+          "id": "gamma",
+          "name": "Gamma",
+          "repos": [],
+          "slack_servers": [],
+          "local_repos": [
+            "<tmp>/dev-c"
+          ],
+          "color": "amber",
+          "github": {
+            "pull_requests": true,
+            "issues": true,
+            "ignore_authors": []
+          },
+          "slack": {
+            "direct_messages": true,
+            "mentions": false,
+            "threads": false,
+            "channels": [],
+            "ignore_channels": []
+          }
+        }
+      ],
+      "terminal": {
+        "theme": "bahia"
+      },
+      "mcp": {
+        "http": false
+      },
+      "artifacts": {
+        "dir": "",
+        "remote": ""
+      },
+      "code": {
+        "dir": ""
+      }
+    }
+  },
+  {
+    "tables": {
+      "holds": [
+        [
+          "hold:issue:acme/shop",
+          "1"
+        ],
+        [
+          "hold:issue:acme/web",
+          "1"
+        ],
+        [
+          "hold:pr:acme/shop",
+          "1"
+        ],
+        [
+          "hold:pr:acme/web",
+          "1"
+        ]
+      ],
+      "usage": [
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/bitbucket/test\", \"status\": 502}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/bitbucket/test\", \"status\": 502}"
+        ],
+        [
+          "ui.action",
+          "task",
+          "alpha",
+          null,
+          null,
+          null,
+          null,
+          "{\"action\": \"open\", \"n\": 2, \"flag\": true, \"long\": \"a b c\"}"
+        ],
+        [
+          "ui.page_view",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{}"
+        ],
+        [
+          "ui.action",
+          null,
+          null,
+          null,
+          4,
+          null,
+          null,
+          "{\"action\": \"open\"}"
+        ]
+      ]
+    },
+    "files": {
+      "config": {
+        "mode": "600",
+        "content": "{\n  \"language\": \"es\",\n  \"agents\": {\n    \"max_parallel\": 3,\n    \"max_budget_usd\": 3.0,\n    \"model\": \"\",\n    \"session_tool\": \"claude\"\n  },\n  \"github\": {\n    \"poll_minutes\": 5,\n    \"issues_per_day\": 20,\n    \"issues_per_author_per_day\": 3\n  },\n  \"bitbucket\": {\n    \"email\": \"\"\n  },\n  \"slack\": {\n    \"enabled\": false,\n    \"poll_minutes\": 10,\n    \"model\": \"haiku\"\n  },\n  \"projects\": [\n    {\n      \"id\": \"alpha\",\n      \"name\": \"Alpha\",\n      \"repos\": [\n        \"acme/api\"\n      ],\n      \"local_repos\": [\n        \"<tmp>/dev-a\"\n      ],\n      \"slack_servers\": [],\n      \"color\": \"teal\",\n      \"github\": {\n        \"pull_requests\": true,\n        \"issues\": true,\n        \"ignore_authors\": []\n      },\n      \"slack\": {\n        \"direct_messages\": true,\n        \"mentions\": false,\n        \"threads\": false,\n        \"channels\": [],\n        \"ignore_channels\": []\n      }\n    },\n    {\n      \"id\": \"web-team\",\n      \"name\": \"Web Team\",\n      \"repos\": [],\n      \"slack_servers\": [],\n      \"color\": \"pink\",\n      \"github\": {\n        \"pull_requests\": true,\n        \"issues\": true,\n        \"ignore_authors\": []\n      },\n      \"slack\": {\n        \"direct_messages\": true,\n        \"mentions\": false,\n        \"threads\": false,\n        \"channels\": [],\n        \"ignore_channels\": []\n      }\n    },\n    {\n      \"id\": \"beta\",\n      \"name\": \"Beta\",\n      \"repos\": [\n        \"acme/web\"\n      ],\n      \"slack_servers\": [],\n      \"color\": \"amber\",\n      \"github\": {\n        \"pull_requests\": true,\n        \"issues\": true,\n        \"ignore_authors\": []\n      },\n      \"slack\": {\n        \"direct_messages\": true,\n        \"mentions\": false,\n        \"threads\": false,\n        \"channels\": [],\n        \"ignore_channels\": []\n      },\n      \"local_repos\": [\n        \"<tmp>/dev-d\"\n      ]\n    },\n    {\n      \"id\": \"gamma\",\n      \"name\": \"Gamma\",\n      \"repos\": [],\n      \"slack_servers\": [],\n      \"local_repos\": [\n        \"<tmp>/dev-c\"\n      ],\n      \"color\": \"amber\",\n      \"github\": {\n        \"pull_requests\": true,\n        \"issues\": true,\n        \"ignore_authors\": []\n      },\n      \"slack\": {\n        \"direct_messages\": true,\n        \"mentions\": false,\n        \"threads\": false,\n        \"channels\": [],\n        \"ignore_channels\": []\n      }\n    }\n  ],\n  \"terminal\": {\n    \"theme\": \"bahia\"\n  },\n  \"mcp\": {\n    \"http\": false\n  },\n  \"artifacts\": {\n    \"dir\": \"\",\n    \"remote\": \"\"\n  },\n  \"code\": {\n    \"dir\": \"\"\n  }\n}\n"
+      },
+      "web": {
+        "mode": "644",
+        "content": "ref: refs/heads/main\n"
+      },
+      "tokens": {
+        "mode": "600",
+        "content": null
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

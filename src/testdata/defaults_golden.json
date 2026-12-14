@@ -1,0 +1,58 @@
+{
+  "language": "en",
+  "agents": {
+    "max_parallel": 2,
+    "max_budget_usd": 3.0,
+    "model": "",
+    "session_tool": "claude"
+  },
+  "github": {
+    "poll_minutes": 5,
+    "issues_per_day": 20,
+    "issues_per_author_per_day": 3
+  },
+  "bitbucket": {
+    "email": ""
+  },
+  "slack": {
+    "enabled": false,
+    "poll_minutes": 10,
+    "model": "haiku"
+  },
+  "projects": [
+    {
+      "id": "default",
+      "name": "Default",
+      "repos": [],
+      "slack_servers": [
+        "claude_ai_Slack"
+      ],
+      "color": "teal",
+      "github": {
+        "pull_requests": true,
+        "issues": true,
+        "ignore_authors": []
+      },
+      "slack": {
+        "direct_messages": true,
+        "mentions": false,
+        "threads": false,
+        "channels": [],
+        "ignore_channels": []
+      }
+    }
+  ],
+  "terminal": {
+    "theme": "bahia"
+  },
+  "mcp": {
+    "http": false
+  },
+  "artifacts": {
+    "dir": "",
+    "remote": ""
+  },
+  "code": {
+    "dir": ""
+  }
+}

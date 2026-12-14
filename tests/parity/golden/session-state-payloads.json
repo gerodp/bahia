@@ -1,0 +1,72 @@
+[
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "ready",
+          "{}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "active:item-1",
+          "<ns>"
+        ],
+        [
+          "seen:item-1",
+          "<ts>"
+        ],
+        [
+          "session:item-1",
+          "waiting"
+        ]
+      ],
+      "task_events": [],
+      "usage_events": null
+    },
+    "files": {}
+  }
+]

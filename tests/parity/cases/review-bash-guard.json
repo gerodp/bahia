@@ -1,0 +1,149 @@
+{
+  "name": "review-bash-guard",
+  "steps": [
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git status --short"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "gh pr view 7 --json title,body"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "pytest tests/"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git diff --output=/tmp/x"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git -C /elsewhere log"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git diff -oout"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git diff -- --output=x"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git log | sh"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "gh issue view 1 -R other/private"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git diff 'unclosed"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/etc/passwd"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "   "
+        }
+      }
+    }
+  ]
+}

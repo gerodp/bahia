@@ -1,0 +1,74 @@
+{
+  "name": "review-bash-guard-failures",
+  "deviation": 1,
+  "steps": [
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": "not json"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": "[1]"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": ""
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": null
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": "git push"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {}
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard"
+      ],
+      "stdin": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": 5
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install || rustup show
+      - name: Everything scripts/verify.sh checks
+        run: scripts/verify.sh
+      - name: The output of every step that ran
+        if: failure()
+        run: |
+          for f in target/verify/*.txt; do
+            echo "::group::$f"
+            cat "$f"
+            echo "::endgroup::"
+          done
+
+  desktop:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install || rustup show
+      - name: Format, lint and test desktop crate
+        run: |
+          cargo fmt --manifest-path desktop/Cargo.toml --check
+          cargo clippy --manifest-path desktop/Cargo.toml --locked --all-targets -- -D warnings
+          cargo test --manifest-path desktop/Cargo.toml --locked

@@ -1,0 +1,230 @@
+[
+  {
+    "refused": 403,
+    "body": "origin not allowed\n"
+  },
+  {
+    "refused": 403,
+    "body": "origin not allowed\n"
+  },
+  {
+    "refused": 403,
+    "body": "unexpected Host header\n"
+  },
+  {
+    "refused": 403,
+    "body": "missing or wrong token\n"
+  },
+  {
+    "refused": 403,
+    "body": "missing or wrong token\n"
+  },
+  {
+    "refused": 404,
+    "body": "not found\n"
+  },
+  {
+    "refused": 404,
+    "body": "not found\n"
+  },
+  {
+    "refused": 404,
+    "body": "no such session\n"
+  },
+  {
+    "refused": 404,
+    "body": "no such item\n"
+  },
+  {
+    "refused": 409,
+    "body": "this task has not started yet\n"
+  },
+  {
+    "refused": 409,
+    "body": "this item has no session to open yet\n"
+  },
+  {
+    "refused": 410,
+    "body": "this task's folder is gone\n"
+  },
+  {
+    "texts": [
+      {
+        "type": "replayed"
+      }
+    ],
+    "output": "hello from s-1\r\n",
+    "close": [
+      1000,
+      "session ended"
+    ]
+  },
+  {
+    "texts": [
+      {
+        "type": "replayed"
+      }
+    ],
+    "output": "abc",
+    "close": null
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "key": "item-5",
+        "title": "Fix the login",
+        "kind": "task",
+        "item_id": 5,
+        "state": "waiting",
+        "asking": false,
+        "active_at": null,
+        "project": "alpha",
+        "project_name": "Alpha",
+        "n": 1,
+        "tool": "claude",
+        "purpose": "start",
+        "label": "Claude"
+      }
+    ]
+  },
+  {
+    "exit": 0,
+    "stdout": "#5 Fix the login · waiting for you: Claude needs your permission to use Edit\n\nYou: Fix the login bug\nClaude: Looking at it.\n  First the tests.\n→ Bash: cargo test\n→ Edit: src/login.rs  (waiting for permission)\n\nTo answer: bahia task reply 5 --permission yes (or no)\n",
+    "stderr": ""
+  },
+  {
+    "texts": [
+      {
+        "type": "size",
+        "rows": 30,
+        "cols": 100
+      },
+      {
+        "type": "replayed"
+      }
+    ],
+    "output": "abcdone\r\n",
+    "close": [
+      1000,
+      "session ended"
+    ]
+  },
+  {
+    "texts": [
+      {
+        "type": "replayed"
+      }
+    ],
+    "output": "",
+    "close": [
+      1000,
+      "session ended"
+    ]
+  },
+  {
+    "texts": [
+      {
+        "type": "replayed"
+      }
+    ],
+    "output": "ñ",
+    "close": null
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "key": "item-7",
+        "title": "Still running",
+        "kind": "task",
+        "item_id": 7,
+        "state": "waiting",
+        "asking": false,
+        "active_at": null,
+        "project": "alpha",
+        "project_name": "Alpha",
+        "n": 1,
+        "tool": "claude",
+        "purpose": "start",
+        "label": "Claude"
+      }
+    ]
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "ready",
+          "{\"waiting_for\": \"its session ended\"}"
+        ],
+        [
+          2,
+          "backlog",
+          "{}"
+        ],
+        [
+          3,
+          "ready",
+          "{}"
+        ],
+        [
+          4,
+          "held",
+          "{\"repo\": \"acme/api\", \"number\": 7, \"held\": \"linked\"}"
+        ],
+        [
+          5,
+          "ready",
+          "{\"waiting_for\": \"its session ended\"}"
+        ],
+        [
+          6,
+          "ready",
+          "{\"waiting_for\": \"its session ended\"}"
+        ],
+        [
+          7,
+          "ready",
+          "{}"
+        ]
+      ],
+      "state": [
+        [
+          "session:item-7",
+          "waiting"
+        ],
+        [
+          "sessions.open",
+          "[]"
+        ]
+      ]
+    },
+    "files": {
+      "size": {
+        "mode": "644",
+        "content": "{\"rows\": true, \"cols\": 100}"
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

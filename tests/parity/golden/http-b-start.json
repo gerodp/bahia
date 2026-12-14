@@ -1,0 +1,461 @@
+[
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 2 is ready; only a task in the backlog can be started"
+    }
+  },
+  {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "cannot start from the current branch of <tmp>/dev-c: git exited with 128: fatal: not a git repository (or any of the parent directories): .git"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:start1",
+      "version": "1",
+      "title": "Start me",
+      "url": "",
+      "author": "dev-a",
+      "status": "new",
+      "meta": {
+        "repo": null,
+        "description": "Begin",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 5,
+      "kind": "task",
+      "source_key": "task:start5",
+      "version": "1",
+      "title": "Local start",
+      "url": "",
+      "author": "dev-a",
+      "status": "new",
+      "meta": {
+        "repo": null,
+        "description": "",
+        "project": "alpha",
+        "local_repo": "<tmp>/dev-a",
+        "base": "main"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 1 is new; only a task in the backlog can be started"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 2,
+      "kind": "pr",
+      "source_key": "acme/api#7",
+      "version": "h7",
+      "title": "Fix the parser",
+      "url": "https://github.com/acme/api/pull/7",
+      "author": "dev-b",
+      "status": "new",
+      "meta": {
+        "repo": "acme/api",
+        "number": 7,
+        "head_sha": "h7"
+      },
+      "result": null,
+      "draft": {
+        "body": "Fine.",
+        "event": "APPROVE",
+        "comments": []
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 2 is new; it cannot become new"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "title": "Start me",
+      "state": "queued",
+      "waiting_for": null,
+      "entries": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 has not started yet"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #1 has not started yet"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [
+        {
+          "id": 1,
+          "kind": "task",
+          "source_key": "task:start1",
+          "title": "Start me",
+          "url": "",
+          "author": "dev-a",
+          "status": "new",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 2,
+          "kind": "pr",
+          "source_key": "acme/api#7",
+          "title": "Fix the parser",
+          "url": "https://github.com/acme/api/pull/7",
+          "author": "dev-b",
+          "status": "new",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 4,
+          "kind": "task",
+          "source_key": "task:start4",
+          "title": "Not a repository",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 5,
+          "kind": "task",
+          "source_key": "task:start5",
+          "title": "Local start",
+          "url": "",
+          "author": "dev-a",
+          "status": "new",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        }
+      ],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "new",
+          "{\"repo\": null, \"description\": \"Begin\", \"project\": \"alpha\"}",
+          null,
+          null,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          2,
+          "pr",
+          "new",
+          "{\"repo\": \"acme/api\", \"number\": 7, \"head_sha\": \"h7\"}",
+          "{\"body\": \"Fine.\", \"event\": \"APPROVE\", \"comments\": []}",
+          null,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          4,
+          "task",
+          "backlog",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\", \"local_repo\": \"<tmp>/dev-c\", \"base\": null}",
+          null,
+          null,
+          null,
+          null,
+          "<ts>"
+        ],
+        [
+          5,
+          "task",
+          "new",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\", \"local_repo\": \"<tmp>/dev-a\", \"base\": \"main\"}",
+          null,
+          null,
+          null,
+          null,
+          "<ts>"
+        ]
+      ],
+      "task_events": [],
+      "usage": [
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/start\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/4/start\", \"status\": 502}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"to\": \"started\"}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          5,
+          null,
+          null,
+          "{\"to\": \"started\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/start\", \"status\": 409}"
+        ],
+        [
+          "item.transition",
+          "pr",
+          "alpha",
+          null,
+          2,
+          null,
+          null,
+          "{\"to\": \"rerun\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/rerun\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/sessions\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/reply\", \"status\": 409}"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  {
+    "serve_exit": 0
+  }
+]

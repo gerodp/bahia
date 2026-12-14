@@ -1,0 +1,297 @@
+[
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "analyzing",
+          "{\"activity\": \"Editing store.py\"}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "active:item-1",
+          "<ns>"
+        ],
+        [
+          "seen:item-1",
+          "<ts>"
+        ],
+        [
+          "session:item-1",
+          "working"
+        ]
+      ],
+      "task_events": [],
+      "usage_events": null
+    },
+    "files": {}
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "ready",
+          "{\"waiting_for\": \"Which base branch?\"}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "active:item-1",
+          "<ns>"
+        ],
+        [
+          "asking:item-1",
+          "1"
+        ],
+        [
+          "seen:item-1",
+          "<ts>"
+        ],
+        [
+          "session:item-1",
+          "waiting"
+        ]
+      ],
+      "task_events": [
+        [
+          1,
+          1,
+          "asking",
+          "Which base branch?",
+          "{\"tool\": \"AskUserQuestion\"}",
+          "<ts>"
+        ],
+        [
+          2,
+          1,
+          "asking",
+          "Waiting for your answer",
+          "{\"tool\": \"idle_prompt\"}",
+          "<ts>"
+        ]
+      ],
+      "usage_events": [
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"PreToolUse\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"Notification\"}"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "ready",
+          "{\"waiting_for\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "active:item-1",
+          "<ns>"
+        ],
+        [
+          "seen:item-1",
+          "<ts>"
+        ],
+        [
+          "session:item-1",
+          "waiting"
+        ]
+      ],
+      "task_events": [
+        [
+          1,
+          1,
+          "asking",
+          "Which base branch?",
+          "{\"tool\": \"AskUserQuestion\"}",
+          "<ts>"
+        ],
+        [
+          2,
+          1,
+          "asking",
+          "Waiting for your answer",
+          "{\"tool\": \"idle_prompt\"}",
+          "<ts>"
+        ],
+        [
+          3,
+          1,
+          "turn",
+          "Ready for review?",
+          "{}",
+          "<ts>"
+        ],
+        [
+          4,
+          1,
+          "asking",
+          "Its plan, for you to approve",
+          "{\"tool\": \"ExitPlanMode\"}",
+          "<ts>"
+        ],
+        [
+          5,
+          1,
+          "asking",
+          "Claude needs your permission to use Bash",
+          "{\"tool\": \"permission_prompt\"}",
+          "<ts>"
+        ],
+        [
+          6,
+          1,
+          "turn",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "{}",
+          "<ts>"
+        ]
+      ],
+      "usage_events": [
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"PreToolUse\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"Notification\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"PreToolUse\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"Notification\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ]
+      ]
+    },
+    "files": {}
+  }
+]

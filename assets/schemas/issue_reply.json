@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "reply",
+    "injection_suspected",
+    "injection_note",
+    "memory"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "reply": {
+      "type": "string"
+    },
+    "injection_suspected": {
+      "type": "boolean"
+    },
+    "injection_note": {
+      "type": "string"
+    },
+    "memory": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope",
+          "note"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "repo",
+              "general"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      }
+    }
+  }
+}

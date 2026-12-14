@@ -1,0 +1,97 @@
+[
+  {
+    "exit": 0,
+    "stdout": "{}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{}\n",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [],
+      "state": [
+        [
+          "active:coordination",
+          "<ns>"
+        ],
+        [
+          "conversation:coordination",
+          "<uuid>"
+        ],
+        [
+          "seen:coordination",
+          "<ts>"
+        ],
+        [
+          "seen:review-1",
+          "<ts>"
+        ],
+        [
+          "session:coordination",
+          "working"
+        ],
+        [
+          "session:review-1",
+          "waiting"
+        ]
+      ],
+      "task_events": [],
+      "usage_events": [
+        [
+          "<ts>",
+          "session.state_change",
+          "desk",
+          null,
+          "antigravity",
+          null,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "desk",
+          null,
+          "claude",
+          null,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ]
+      ]
+    },
+    "files": {
+      "data": {
+        "mode": "700",
+        "content": null
+      },
+      "bahia.db": {
+        "mode": "600",
+        "content": null
+      },
+      "usage.db": {
+        "mode": "600",
+        "content": null
+      }
+    }
+  }
+]

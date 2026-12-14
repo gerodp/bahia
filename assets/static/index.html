@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bahia-token" content="{{TOKEN}}">
+  <meta name="bahia-ws-port" content="{{WS_PORT}}">
+  <title>bahia</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/vendor/xterm/xterm.css">
+</head>
+<body class="desk-page">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" id="toggle-list" class="icon-button" aria-controls="todo review parked done" aria-expanded="true"><span class="label">Hide list</span></button>
+      <h1><img src="/static/icon.svg" alt="" class="logo"><span class="brand-name">bahia</span></h1>
+      <div class="project-switch-wrap">
+        <div id="projects" class="project-switch" role="group" aria-label="Projects"></div>
+        <button type="button" id="manage-projects" class="projects-manage-btn" aria-haspopup="menu" aria-expanded="false" title="Close or reopen projects">⋯</button>
+      </div>
+    </div>
+    <nav>
+      <button type="button" id="coordination">Coordination</button>
+      <button type="button" id="new-task" class="primary">New task</button>
+      <button type="button" id="new-project">New project</button>
+      <a class="button" id="memory-link" href="/memory">Memory</a>
+      <a class="button" id="artifacts-link" href="/artifacts">Artifacts</a>
+      <a class="button" id="settings-link" href="/settings">Settings</a>
+      <button type="button" id="fullscreen" class="icon-button" title="Full screen" aria-label="Full screen"></button>
+    </nav>
+  </header>
+  <div id="notice" role="status" hidden></div>
+  <main id="desk">
+    <div class="column" id="list">
+      <div class="list-bar">
+        <div class="mode-switch" id="list-mode" role="tablist" aria-label="List view">
+          <button type="button" role="tab" data-mode="board" aria-selected="true" class="active">Board</button>
+          <button type="button" role="tab" data-mode="feed" aria-selected="false">Feed <span class="badge-dot" id="feed-badge" hidden></span></button>
+        </div>
+        <button type="button" id="kanban-parked" class="kanban-parked" title="Show parked column" aria-pressed="false">Parked <span class="count"></span></button>
+        <button type="button" id="board-expand" class="icon-button board-expand" title="Expand board (Kanban)" aria-label="Expand board (Kanban)" aria-pressed="false"></button>
+      </div>
+      <div class="list-search" id="board-search-wrap">
+        <input type="search" id="board-search" placeholder="Filter by #issue, type, title or author…" aria-label="Filter items by issue number, type, title or author" autocomplete="off" spellcheck="false">
+        <button type="button" id="board-search-clear" class="list-search-clear" aria-label="Clear filter" title="Clear filter" hidden>×</button>
+      </div>
+      <div id="board-groups">
+        <section class="group" id="progress"><h2><button type="button" class="group-toggle" aria-expanded="true">IN PROGRESS <span class="count"></span></button></h2><div class="cards"></div></section>
+        <section class="group" id="review"><h2><button type="button" class="group-toggle" aria-expanded="true">WAITING FOR YOU <span class="count"></span></button></h2><div class="cards"></div></section>
+        <section class="group" id="parked"><h2><button type="button" class="group-toggle" aria-expanded="true">PARKED <span class="count"></span></button></h2><div class="cards"></div></section>
+        <section class="group" id="done"><h2><button type="button" class="group-toggle" aria-expanded="true">DONE <span class="count"></span></button><button type="button" class="group-clear" id="clear-done" title="Takes everything listed here off the list; nothing is deleted" hidden>Clear</button></h2><div class="cards"></div></section>
+        <section class="group" id="todo"><h2><button type="button" class="group-toggle" aria-expanded="true">TODO <span class="count"></span></button></h2><div class="cards"></div></section>
+        <p id="board-search-empty" class="empty" hidden>No matching items.</p>
+      </div>
+      <div id="feed-view" hidden>
+        <div class="feed-filters" id="feed-filters" role="group" aria-label="Feed filter">
+          <button type="button" data-filter="all" aria-pressed="true" class="active">All</button>
+          <button type="button" data-filter="asking" aria-pressed="false">Needs you</button>
+          <button type="button" data-filter="milestones" aria-pressed="false">Milestones</button>
+        </div>
+        <div id="feed-list" class="feed-list"></div>
+      </div>
+    </div>
+    <aside id="panel" aria-label="Selected item">
+      <div class="empty empty-guide">
+        <p>Nothing on the desk yet. To start:</p>
+        <ul>
+          <li><strong>New task</strong>: describe some work, and a Claude Code session starts on it in its own worktree.</li>
+          <li><strong>Settings</strong>: add repositories to a project, and their pull requests and issues come here with a review or a reply drafted for you.</li>
+          <li><strong>New project</strong>: one per codebase or team, each with its own repositories, memory and coordination.</li>
+        </ul>
+        <p>Nothing is posted until you click.</p>
+      </div>
+    </aside>
+    <aside id="coord" aria-label="Coordination" hidden></aside>
+    <section id="mosaic" aria-label="Sessions side by side" hidden></section>
+  </main>
+  <footer id="taskbar" aria-label="Open sessions"></footer>
+  <script src="/static/vendor/xterm/xterm.js"></script>
+  <script src="/static/vendor/xterm/addon-fit.js"></script>
+  <script src="/static/markdown.js"></script>
+  <script src="/static/projects.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

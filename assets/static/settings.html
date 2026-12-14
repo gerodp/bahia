@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bahia-token" content="{{TOKEN}}">
+  <title>bahia · settings</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1><a href="/">bahia</a> · settings</h1>
+    <nav>
+      <a class="button" href="/">Back to the desk</a>
+      <a class="button" href="/memory">Memory</a>
+      <a class="button" href="/artifacts">Artifacts</a>
+    </nav>
+  </header>
+  <div class="settings-layout">
+    <nav class="settings-nav" aria-label="Settings sections">
+      <div class="nav-group">Projects</div>
+      <div id="project-nav"></div>
+      <a href="/#new-project" title="Opens the form on the desk">+ New project</a>
+      <div class="nav-group">Desk</div>
+      <a href="#agents">Agents</a>
+      <a href="#github">GitHub</a>
+      <a href="#bitbucket">Bitbucket</a>
+      <a href="#slack">Slack</a>
+      <a href="#artifacts">Artifacts</a>
+      <a href="#code">Code folder</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#mcp">Other apps</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <main class="settings-main">
+      <form id="settings" novalidate>
+        <section id="projects" class="settings-section" aria-labelledby="projects-title">
+          <h2 id="projects-title">Project</h2>
+          <p class="hint">Its own repositories, Slack, memory and coordination session; the desk's top bar switches between projects. Save keeps this project's changes only. Removing it deletes nothing: its memory and coordination session stay on disk, and its items show under the first project.</p>
+          <div id="project-list"></div>
+        </section>
+        <section id="agents" class="settings-section" aria-labelledby="agents-title">
+          <h2 id="agents-title">Agents</h2>
+          <label>Model
+            <select name="agents.model">
+              <option value="">Claude Code default</option>
+              <option value="fable">Fable (latest)</option>
+              <option value="opus">Opus (latest)</option>
+              <option value="sonnet">Sonnet (latest)</option>
+              <option value="haiku">Haiku (latest)</option>
+            </select>
+            <small>Used by the desk's own agents: every analysis, "Update draft from session", a review's terminal and the memory session. Tasks and coordination are sessions of yours and use your Claude Code model.</small>
+          </label>
+          <label>Tasks and coordination work in
+            <select name="agents.session_tool">
+              <option value="claude">Claude Code</option>
+              <option value="antigravity">Antigravity CLI (agy), experimental</option>
+            </select>
+            <small>A new task's session, unless you choose another in New task, and the coordination's. In Antigravity the coordination cannot read Slack, Review and Watch PR are not offered, and the card cannot tell when the session asks for a permission (it says working). Reviews and the memory session always run in Claude Code.</small>
+          </label>
+          <label>Analyses in parallel
+            <input type="number" name="agents.max_parallel" min="1" max="16" step="1" required>
+          </label>
+          <label>Spend limit per run (USD)
+            <input type="number" name="agents.max_budget_usd" min="0.1" max="100" step="0.1" required>
+          </label>
+          <label>Language of the summaries for you
+            <input type="text" name="language" pattern="[a-z]{2}(-[A-Z]{2})?" required>
+            <small>A code like es or en-GB. Drafts follow the language of the conversation.</small>
+          </label>
+        </section>
+        <section id="github" class="settings-section" aria-labelledby="github-title">
+          <h2 id="github-title">GitHub</h2>
+          <p class="hint">Each project says which repositories to watch, whether their pull requests and issues come, and whose to ignore: on its page, under Projects.</p>
+          <label>Check GitHub and Bitbucket every (minutes)
+            <input type="number" name="github.poll_minutes" min="1" max="1440" step="1" required>
+          </label>
+          <label>Issue analyses a day
+            <input type="number" name="github.issues_per_day" min="1" max="1000" step="1" required>
+            <small>In the last 24 hours, counting every project. Past it, an issue waits on the board unanalyzed until you analyze it anyway.</small>
+          </label>
+          <label>Issue analyses a day for one author
+            <input type="number" name="github.issues_per_author_per_day" min="1" max="1000" step="1" required>
+            <small>Of the issues where that person spoke last.</small>
+          </label>
+        </section>
+        <section id="bitbucket" class="settings-section" aria-labelledby="bitbucket-title">
+          <h2 id="bitbucket-title">Bitbucket <span class="tag tag-experimental">Experimental</span></h2>
+          <p class="hint">The Bitbucket Cloud account the desk uses, unless a project sets its own on its page.</p>
+          <label>Atlassian account email <small>what Bitbucket's API signs you in with</small>
+            <input type="email" name="bitbucket.email" maxlength="200" autocomplete="off" placeholder="you@company.com">
+          </label>
+          <label>API token <small>Stored locally in <code>bitbucket-tokens.json</code> (0600, never in <code>config.json</code> or sent back to the browser). Leave empty to keep the saved token or fall back to git's credential helper for bitbucket.org.</small>
+            <div class="row" id="bb-global-token-row">
+              <span id="bb-global-token-badge" class="badge"></span>
+              <button type="button" id="bb-global-token-clear" class="link" hidden>Clear saved token</button>
+            </div>
+            <input type="password" id="bb-global-token" maxlength="500" autocomplete="new-password" placeholder="Paste API token to save or replace">
+          </label>
+          <div class="row">
+            <button type="button" id="bb-global-test">Test connection</button>
+            <span id="bb-global-test-status" role="status"></span>
+          </div>
+        </section>
+        <section id="slack" class="settings-section" aria-labelledby="slack-title">
+          <h2 id="slack-title">Slack <span class="tag tag-experimental">Experimental</span></h2>
+          <p class="hint">Uses the Slack connection Claude Code already has (the claude.ai Slack connector or the Slack plugin). Two narrow agents talk to Slack: one only reads, the other only saves the draft or sends the reply you approved.</p>
+          <p class="hint">Each project says which Slack servers to read and what to watch in them (direct messages, mentions, threads, channels): on its page, under Projects. A server's conversations belong to its project.</p>
+          <label class="check"><input type="checkbox" name="slack.enabled"> Watch Slack</label>
+          <label>Check every (minutes)
+            <input type="number" name="slack.poll_minutes" min="1" max="1440" step="1" required>
+          </label>
+          <label>Model for reading and sending
+            <select name="slack.model">
+              <option value="">Claude Code default</option>
+              <option value="sonnet">Sonnet (latest)</option>
+              <option value="opus">Opus (latest)</option>
+              <option value="fable">Fable (latest)</option>
+              <option value="haiku">Haiku (latest)</option>
+            </select>
+            <small>Each check runs one agent; a smaller model keeps it cheap. Replies are drafted with the Agents model.</small>
+          </label>
+        </section>
+        <section id="artifacts" class="settings-section" aria-labelledby="artifacts-title">
+          <h2 id="artifacts-title">Artifacts</h2>
+          <p class="hint">Personal artifacts saved from tasks and reviews live outside git repositories, organized by project and subfolders. They survive closing and clearing tasks.</p>
+          <label>Folder for saved artifacts
+            <span class="input-row">
+              <input type="text" name="artifacts.dir" id="artifacts-dir" placeholder="~/.local/share/bahia/artifacts (default)">
+              <button type="button" id="choose-artifacts-dir" hidden title="Choose a folder in your system's dialog">Choose…</button>
+            </span>
+            <small>Leave empty for the default inside bahia's data folder, or choose any local folder (such as a synced notes folder) that is not inside a git repository. Changing this does not move existing files.</small>
+          </label>
+          <label>Git remote for backup
+            <input type="text" name="artifacts.remote" id="artifacts-remote" placeholder="git@github.com:you/artifacts.git" spellcheck="false" autocomplete="off">
+            <small>Every change in the folder is committed and pushed here, within seconds. Push only: nothing is pulled. Leave empty to turn backup off. To keep something out, list it in the folder's <code>.gitignore</code>.</small>
+          </label>
+        </section>
+        <section id="code" class="settings-section" aria-labelledby="code-title">
+          <h2 id="code-title">Code folder</h2>
+          <label>Folder
+            <span class="input-row">
+              <input type="text" name="code.dir" id="code-dir" placeholder="/Users/you/code" spellcheck="false" autocomplete="off">
+              <button type="button" id="choose-code-dir" hidden title="Choose a folder in your system's dialog">Choose…</button>
+            </span>
+            <small>Where Clone from URL puts a repository: this folder, then its name. Empty: you write the folder each time.</small>
+          </label>
+        </section>
+        <section id="terminal" class="settings-section" aria-labelledby="terminal-title">
+          <h2 id="terminal-title">Terminal</h2>
+          <label>Colors
+            <select name="terminal.theme">
+              <option value="bahia">Match the page (light or dark)</option>
+              <option value="homebrew">Homebrew (green on black)</option>
+            </select>
+            <small>Applies to the next terminal you open.</small>
+          </label>
+        </section>
+        <section id="mcp" class="settings-section" aria-labelledby="mcp-title" hidden>
+          <h2 id="mcp-title">Other apps</h2>
+          <p class="hint">An app with an MCP client (a chat, an assistant) can create tasks on your desk. Such a task is not started: you read it first. An app that starts programs runs <code>bahia mcp</code> and needs nothing here.</p>
+          <label class="check"><input type="checkbox" name="mcp.http"> Serve MCP at <code id="mcp-address"></code></label>
+          <p class="hint">For an app that takes an address instead. It asks for no token: any program on this machine can then list your projects and create tasks. Pages of other sites cannot.</p>
+        </section>
+        <div class="actions save-bar">
+          <button type="submit" class="primary">Save</button>
+          <span id="settings-status" role="status"></span>
+        </div>
+      </form>
+      <section id="skills" class="settings-section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <p class="hint">The instructions each agent follows. Your changes apply to the next run; the default is always one click away.</p>
+        <label>Instructions for
+          <select id="skill-for"><option value="">Every project</option></select>
+          <small>A project without a text of its own for a skill follows the one for every project.</small>
+        </label>
+        <div id="skill-list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/projects.js"></script>
+  <script src="/static/settings.js"></script>
+</body>
+</html>

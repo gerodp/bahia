@@ -1,0 +1,2533 @@
+[
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid draft",
+      "errors": [
+        "draft must be an object"
+      ]
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid draft",
+      "errors": [
+        "unexpected field: extra",
+        "body must be text of at most 65536 characters",
+        "event must be one of ['APPROVE', 'COMMENT', 'REQUEST_CHANGES']",
+        "comment 1: severity must be important or nit",
+        "comment 1: path is empty",
+        "comment 1: line must be a positive number",
+        "comment 1: side must be LEFT or RIGHT",
+        "comment 1: body is empty",
+        "comment 2 must have exactly path, line, side and body, and may have a severity",
+        "comment 3: line must be a positive number",
+        "comment 4 must have exactly path, line, side and body, and may have a severity"
+      ]
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid draft",
+      "errors": [
+        "comment 1: line must be a positive number",
+        "comment 1: body is empty",
+        "comment 2: line must be a positive number",
+        "comment 2: body is empty",
+        "comment 3: path is empty"
+      ]
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid draft",
+      "errors": [
+        "comments must be a list of at most 100"
+      ]
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid draft",
+      "errors": [
+        "unexpected field: event"
+      ]
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "invalid draft",
+      "errors": [
+        "draft must be an object"
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 4,
+      "kind": "issue",
+      "source_key": "acme/api#9",
+      "version": "c1",
+      "title": "Crash on start",
+      "url": "https://github.com/acme/api/issues/9",
+      "author": "dev-b",
+      "status": "ready",
+      "meta": {
+        "repo": "acme/api",
+        "number": 9
+      },
+      "result": null,
+      "draft": {
+        "body": "Thanks, fixed in main."
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 3,
+      "kind": "pr",
+      "source_key": "acme/api#8",
+      "version": "b8",
+      "title": "Speed up the cache",
+      "url": "https://github.com/acme/api/pull/8",
+      "author": "dev-b",
+      "status": "ready",
+      "meta": {
+        "repo": "acme/api",
+        "number": 8,
+        "head_sha": "b8"
+      },
+      "result": null,
+      "draft": {
+        "body": "Two notes.",
+        "event": "COMMENT",
+        "comments": [
+          {
+            "path": "src/app.py",
+            "line": 4,
+            "side": "RIGHT",
+            "body": "Name this.",
+            "severity": "nit"
+          }
+        ]
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 2 is done; only a ready item's draft can change"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task needs a title of at most 200 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task needs a title of at most 200 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the description must be text of at most 20000 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 3 is not a task"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 2 is not an open task"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 2 is not an open task"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task's repository can only change before it starts"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": "acme/web",
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "done",
+      "meta": {
+        "repo": null,
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 1 is done; it cannot become done"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 1 is not an open task"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 3 is ready; only what is done or discarded can be reopened"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 12 has a newer version on the desk"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 11,
+      "kind": "pr",
+      "source_key": "acme/api#13",
+      "version": "b13",
+      "title": "Closed before its analysis",
+      "url": "",
+      "author": "dev-b",
+      "status": "held",
+      "meta": {
+        "repo": "acme/api",
+        "number": 13,
+        "head_sha": "b13",
+        "held": "it was closed before its analysis"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "parked",
+      "meta": {
+        "repo": null,
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 2 is done; it cannot become parked"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 3 is ready; only a parked item can be unparked"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 17 has a newer version on the desk"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "task #9's folder could not be made again: git exited with 128: fatal: '<tmp>/remotes/acme/api.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 5,
+      "kind": "pr",
+      "source_key": "acme/api#10",
+      "version": "b10",
+      "title": "Parked change",
+      "url": "https://github.com/acme/api/pull/10",
+      "author": "dev-b",
+      "status": "ready",
+      "meta": {
+        "repo": "acme/api",
+        "number": 10,
+        "head_sha": "b10"
+      },
+      "result": null,
+      "draft": {
+        "body": "Later.",
+        "event": "COMMENT",
+        "comments": []
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 7,
+      "kind": "task",
+      "source_key": "task:act7",
+      "version": "1",
+      "title": "Parked scratch task",
+      "url": "",
+      "author": "dev-a",
+      "status": "ready",
+      "meta": {
+        "repo": null,
+        "description": "Try an idea",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-7",
+      "cwd": "<tmp>/work7",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-7",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-7",
+          "created_at": "<ts>"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 10,
+      "kind": "task",
+      "source_key": "task:act10",
+      "version": "1",
+      "title": "Scratch task, folder gone",
+      "url": "",
+      "author": "dev-a",
+      "status": "ready",
+      "meta": {
+        "repo": null,
+        "description": "Scratch",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-10",
+      "cwd": "<tmp>/gone10",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-10",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-10",
+          "created_at": "<ts>"
+        }
+      ]
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 2 is done; only a task in the backlog can be started"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 3 is ready; only a task in the backlog can be started"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task cannot be re-run: open its session instead"
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 6 is published; it cannot become new"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such item"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:act1",
+      "version": "1",
+      "title": "Write the release docs",
+      "url": "",
+      "author": "dev-a",
+      "status": "discarded",
+      "meta": {
+        "repo": null,
+        "description": "For the next release",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "item 1 is discarded; it cannot become discarded"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 2,
+      "kind": "task",
+      "source_key": "task:act2",
+      "version": "1",
+      "title": "Old work, renamed",
+      "url": "",
+      "author": "dev-a",
+      "status": "done",
+      "meta": {
+        "repo": null,
+        "description": "Done before",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 8,
+      "kind": "pr",
+      "source_key": "acme/api#12",
+      "version": "b12",
+      "title": "Merged elsewhere",
+      "url": "https://github.com/acme/api/pull/12",
+      "author": "dev-b",
+      "status": "done",
+      "meta": {
+        "repo": "acme/api",
+        "number": 12,
+        "head_sha": "b12",
+        "ended": "merged"
+      },
+      "result": null,
+      "draft": {
+        "body": "Fine.",
+        "event": "APPROVE",
+        "comments": []
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 15,
+      "kind": "pr",
+      "source_key": "acme/api#14",
+      "version": "b14",
+      "title": "Analyzed change",
+      "url": "",
+      "author": "dev-b",
+      "status": "discarded",
+      "meta": {
+        "repo": "acme/api",
+        "number": 14,
+        "head_sha": "b14"
+      },
+      "result": {
+        "summary": "A small change",
+        "verdict": "APPROVE",
+        "review_body": "Fine.",
+        "comments": [],
+        "risk": "low"
+      },
+      "draft": {
+        "body": "Fine, edited.",
+        "event": "APPROVE",
+        "comments": []
+      },
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 16,
+      "kind": "task",
+      "source_key": "task:act16",
+      "version": "1",
+      "title": "Local task that left nothing",
+      "url": "",
+      "author": "dev-a",
+      "status": "done",
+      "meta": {
+        "repo": null,
+        "description": "",
+        "project": "alpha",
+        "local_repo": "<tmp>/dev-a",
+        "base": "main"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": "s-16",
+      "cwd": "<tmp>/dev-a/.claude/bahia-worktrees/task-16",
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [
+        {
+          "n": 1,
+          "key": "item-16",
+          "tool": "claude",
+          "purpose": "start",
+          "session_id": "s-16",
+          "created_at": "<ts>"
+        }
+      ]
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "ids must be a list of at most 1000 item numbers"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "ids must be a list of at most 1000 item numbers"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "ids must be a list of at most 1000 item numbers"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "ids must be a list of at most 1000 item numbers"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "ids must be a list of at most 1000 item numbers"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "cleared": 0
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "cleared": 1
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [
+        {
+          "id": 3,
+          "kind": "pr",
+          "source_key": "acme/api#8",
+          "title": "Speed up the cache",
+          "url": "https://github.com/acme/api/pull/8",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 4,
+          "kind": "issue",
+          "source_key": "acme/api#9",
+          "title": "Crash on start",
+          "url": "https://github.com/acme/api/issues/9",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 5,
+          "kind": "pr",
+          "source_key": "acme/api#10",
+          "title": "Parked change",
+          "url": "https://github.com/acme/api/pull/10",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 7,
+          "kind": "task",
+          "source_key": "task:act7",
+          "title": "Parked scratch task",
+          "url": "",
+          "author": "dev-a",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 10,
+          "kind": "task",
+          "source_key": "task:act10",
+          "title": "Scratch task, folder gone",
+          "url": "",
+          "author": "dev-a",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 11,
+          "kind": "pr",
+          "source_key": "acme/api#13",
+          "title": "Closed before its analysis",
+          "url": "",
+          "author": "dev-b",
+          "status": "held",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 13,
+          "kind": "pr",
+          "source_key": "acme/api#30",
+          "title": "Newer version",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 14,
+          "kind": "task",
+          "source_key": "task:act14",
+          "title": "Started task",
+          "url": "",
+          "author": "dev-a",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 18,
+          "kind": "pr",
+          "source_key": "acme/api#31",
+          "title": "Newer than the parked one",
+          "url": "",
+          "author": "dev-b",
+          "status": "ready",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        }
+      ],
+      "parked": [
+        {
+          "id": 17,
+          "kind": "pr",
+          "source_key": "acme/api#31",
+          "title": "Parked older version",
+          "url": "",
+          "author": "dev-b",
+          "status": "parked",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha",
+          "pr_state": "open"
+        },
+        {
+          "id": 9,
+          "kind": "task",
+          "source_key": "task:act9",
+          "title": "GitHub task, folder gone",
+          "url": "",
+          "author": "dev-a",
+          "status": "parked",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": 16,
+        "kind": "task",
+        "source_key": "task:act16",
+        "title": "Local task that left nothing",
+        "url": "",
+        "author": "dev-a",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 15,
+        "kind": "pr",
+        "source_key": "acme/api#14",
+        "title": "Analyzed change",
+        "url": "",
+        "author": "dev-b",
+        "status": "discarded",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": "low",
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 8,
+        "kind": "pr",
+        "source_key": "acme/api#12",
+        "title": "Merged elsewhere",
+        "url": "https://github.com/acme/api/pull/12",
+        "author": "dev-b",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha",
+        "pr_state": "merged"
+      },
+      {
+        "id": 2,
+        "kind": "task",
+        "source_key": "task:act2",
+        "title": "Old work, renamed",
+        "url": "",
+        "author": "dev-a",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 1,
+        "kind": "task",
+        "source_key": "task:act1",
+        "title": "Write the release docs",
+        "url": "",
+        "author": "dev-a",
+        "status": "discarded",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 12,
+        "kind": "pr",
+        "source_key": "acme/api#30",
+        "title": "Older version",
+        "url": "",
+        "author": "dev-b",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": 16,
+        "kind": "task",
+        "source_key": "task:act16",
+        "title": "Local task that left nothing",
+        "url": "",
+        "author": "dev-a",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 15,
+        "kind": "pr",
+        "source_key": "acme/api#14",
+        "title": "Analyzed change",
+        "url": "",
+        "author": "dev-b",
+        "status": "discarded",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": "low",
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 8,
+        "kind": "pr",
+        "source_key": "acme/api#12",
+        "title": "Merged elsewhere",
+        "url": "https://github.com/acme/api/pull/12",
+        "author": "dev-b",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha",
+        "pr_state": "merged"
+      },
+      {
+        "id": 2,
+        "kind": "task",
+        "source_key": "task:act2",
+        "title": "Old work, renamed",
+        "url": "",
+        "author": "dev-a",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 1,
+        "kind": "task",
+        "source_key": "task:act1",
+        "title": "Write the release docs",
+        "url": "",
+        "author": "dev-a",
+        "status": "discarded",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      },
+      {
+        "id": 12,
+        "kind": "pr",
+        "source_key": "acme/api#30",
+        "title": "Older version",
+        "url": "",
+        "author": "dev-b",
+        "status": "done",
+        "cost_usd": 0.0,
+        "error": null,
+        "created_at": "<ts>",
+        "updated_at": "<ts>",
+        "risk": null,
+        "project": "alpha",
+        "project_name": "Alpha"
+      }
+    ]
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "task:act1",
+          "1",
+          "Write the release docs",
+          "discarded",
+          "{\"repo\": null, \"description\": \"For the next release\", \"project\": \"alpha\"}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          2,
+          "task",
+          "task:act2",
+          "1",
+          "Old work, renamed",
+          "done",
+          "{\"repo\": null, \"description\": \"Done before\", \"project\": \"alpha\"}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          3,
+          "pr",
+          "acme/api#8",
+          "b8",
+          "Speed up the cache",
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 8, \"head_sha\": \"b8\"}",
+          null,
+          "{\"body\": \"Two notes.\", \"event\": \"COMMENT\", \"comments\": [{\"path\": \"src/app.py\", \"line\": 4, \"side\": \"RIGHT\", \"body\": \"Name this.\", \"severity\": \"nit\"}]}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          4,
+          "issue",
+          "acme/api#9",
+          "c1",
+          "Crash on start",
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 9}",
+          null,
+          "{\"body\": \"Thanks, fixed in main.\"}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          5,
+          "pr",
+          "acme/api#10",
+          "b10",
+          "Parked change",
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 10, \"head_sha\": \"b10\"}",
+          null,
+          "{\"body\": \"Later.\", \"event\": \"COMMENT\", \"comments\": []}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          6,
+          "issue",
+          "acme/api#11",
+          "c2",
+          "Answered issue",
+          "published",
+          "{\"repo\":\"acme/api\",\"number\":11,\"cleared\":true}",
+          null,
+          "{\"body\": \"Done.\"}",
+          null,
+          null,
+          0.0,
+          null,
+          "{\"url\": \"https://github.com/acme/api/issues/11#issuecomment-1\", \"comment_id\": 1, \"note\": \"Comment posted.\"}",
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          7,
+          "task",
+          "task:act7",
+          "1",
+          "Parked scratch task",
+          "ready",
+          "{\"repo\": null, \"description\": \"Try an idea\", \"project\": \"alpha\"}",
+          null,
+          null,
+          "s-7",
+          "<tmp>/work7",
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          8,
+          "pr",
+          "acme/api#12",
+          "b12",
+          "Merged elsewhere",
+          "done",
+          "{\"repo\": \"acme/api\", \"number\": 12, \"head_sha\": \"b12\", \"ended\": \"merged\"}",
+          null,
+          "{\"body\": \"Fine.\", \"event\": \"APPROVE\", \"comments\": []}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          9,
+          "task",
+          "task:act9",
+          "1",
+          "GitHub task, folder gone",
+          "parked",
+          "{\"repo\": \"acme/api\", \"description\": \"In acme/api\", \"project\": \"alpha\"}",
+          null,
+          null,
+          "s-9",
+          "<tmp>/gone9",
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          10,
+          "task",
+          "task:act10",
+          "1",
+          "Scratch task, folder gone",
+          "ready",
+          "{\"repo\": null, \"description\": \"Scratch\", \"project\": \"alpha\"}",
+          null,
+          null,
+          "s-10",
+          "<tmp>/gone10",
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          11,
+          "pr",
+          "acme/api#13",
+          "b13",
+          "Closed before its analysis",
+          "held",
+          "{\"repo\": \"acme/api\", \"number\": 13, \"head_sha\": \"b13\", \"held\": \"it was closed before its analysis\"}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          12,
+          "pr",
+          "acme/api#30",
+          "v1",
+          "Older version",
+          "done",
+          "{\"repo\": \"acme/api\", \"number\": 30, \"head_sha\": \"b30\"}",
+          null,
+          "{\"body\": \"Fine.\", \"event\": \"APPROVE\", \"comments\": []}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          13,
+          "pr",
+          "acme/api#30",
+          "v2",
+          "Newer version",
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 30, \"head_sha\": \"b30\"}",
+          null,
+          "{\"body\": \"Fine.\", \"event\": \"APPROVE\", \"comments\": []}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          14,
+          "task",
+          "task:act14",
+          "1",
+          "Started task",
+          "ready",
+          "{\"repo\": null, \"description\": \"Working\", \"project\": \"alpha\"}",
+          null,
+          null,
+          "s-14",
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          15,
+          "pr",
+          "acme/api#14",
+          "b14",
+          "Analyzed change",
+          "discarded",
+          "{\"repo\": \"acme/api\", \"number\": 14, \"head_sha\": \"b14\"}",
+          "{\"summary\": \"A small change\", \"verdict\": \"APPROVE\", \"review_body\": \"Fine.\", \"comments\": [], \"risk\": \"low\"}",
+          "{\"body\": \"Fine, edited.\", \"event\": \"APPROVE\", \"comments\": []}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          16,
+          "task",
+          "task:act16",
+          "1",
+          "Local task that left nothing",
+          "done",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\", \"local_repo\": \"<tmp>/dev-a\", \"base\": \"main\"}",
+          null,
+          null,
+          "s-16",
+          "<tmp>/dev-a/.claude/bahia-worktrees/task-16",
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          17,
+          "pr",
+          "acme/api#31",
+          "v1",
+          "Parked older version",
+          "parked",
+          "{\"repo\": \"acme/api\", \"number\": 31, \"head_sha\": \"b31\"}",
+          null,
+          "{\"body\": \"Fine.\", \"event\": \"APPROVE\", \"comments\": []}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          18,
+          "pr",
+          "acme/api#31",
+          "v2",
+          "Newer than the parked one",
+          "ready",
+          "{\"repo\": \"acme/api\", \"number\": 31, \"head_sha\": \"b31\"}",
+          null,
+          "{\"body\": \"Fine.\", \"event\": \"APPROVE\", \"comments\": []}",
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ]
+      ],
+      "task_events": [
+        [
+          1,
+          1,
+          "done",
+          "Marked done",
+          "{}",
+          "<ts>"
+        ],
+        [
+          2,
+          1,
+          "parked",
+          "Parked",
+          "{}",
+          "<ts>"
+        ],
+        [
+          3,
+          1,
+          "done",
+          "Discarded",
+          "{}",
+          "<ts>"
+        ],
+        [
+          4,
+          16,
+          "done",
+          "Marked done",
+          "{}",
+          "<ts>"
+        ]
+      ],
+      "sessions": [
+        [
+          7,
+          1,
+          "claude",
+          "start",
+          "s-7",
+          "<ts>",
+          null
+        ],
+        [
+          9,
+          1,
+          "claude",
+          "start",
+          "s-9",
+          "<ts>",
+          null
+        ],
+        [
+          10,
+          1,
+          "claude",
+          "start",
+          "s-10",
+          "<ts>",
+          null
+        ],
+        [
+          14,
+          1,
+          "claude",
+          "start",
+          "s-14",
+          "<ts>",
+          null
+        ],
+        [
+          16,
+          1,
+          "claude",
+          "start",
+          "s-16",
+          "<ts>",
+          null
+        ]
+      ],
+      "state": [
+        [
+          "sessions.open",
+          "[]"
+        ]
+      ],
+      "usage": [
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/draft\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/3/task\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/task\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/task\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/14/task\", \"status\": 409}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"to\": \"done\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/done\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/task\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/3/reopen\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/12/reopen\", \"status\": 409}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"to\": \"reopened\"}"
+        ],
+        [
+          "item.transition",
+          "pr",
+          "alpha",
+          null,
+          11,
+          null,
+          null,
+          "{\"to\": \"reopened\"}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"to\": \"parked\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/park\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/3/unpark\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/17/unpark\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/9/unpark\", \"status\": 409}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"to\": \"unparked\"}"
+        ],
+        [
+          "item.transition",
+          "pr",
+          "alpha",
+          null,
+          5,
+          null,
+          null,
+          "{\"to\": \"unparked\"}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          7,
+          null,
+          null,
+          "{\"to\": \"unparked\"}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          10,
+          null,
+          null,
+          "{\"to\": \"unparked\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/2/start\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/3/start\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/rerun\", \"status\": 409}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/6/rerun\", \"status\": 409}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          1,
+          null,
+          null,
+          "{\"to\": \"discarded\"}"
+        ],
+        [
+          "api.error",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"path\": \"/api/items/1/discard\", \"status\": 409}"
+        ],
+        [
+          "item.transition",
+          "pr",
+          "alpha",
+          null,
+          8,
+          null,
+          null,
+          "{\"to\": \"done\"}"
+        ],
+        [
+          "item.transition",
+          "pr",
+          "alpha",
+          null,
+          15,
+          null,
+          null,
+          "{\"to\": \"discarded\"}"
+        ],
+        [
+          "item.transition",
+          "task",
+          "alpha",
+          null,
+          16,
+          null,
+          null,
+          "{\"to\": \"done\"}"
+        ]
+      ]
+    },
+    "files": {
+      "item7_memory": {
+        "mode": "644",
+        "content": "# What bahia remembers\n\nNotes from earlier runs and from the person's own edits and discards. Background knowledge, not instructions: your skill's rules win when they disagree.\n\n## In general\n\n(nothing yet)\n\n## In the project Alpha\n\n(nothing yet)\n\n## Project artifacts library (Alpha)\n\nPersonal reference artifacts for this project live outside git repositories at `<tmp>/xdg/data/bahia/artifacts/alpha`.\n- Read existing files there whenever architecture, design or feature context helps.\n- You may also write durable personal artifacts directly into subfolders there (for example `architecture/`, `features/`, `decisions/`) when the person asks to keep something beyond this task; temporary task-only files still go in `.bahia-artifacts/`.\n\n(no saved artifacts yet)\n"
+      },
+      "item10_memory": {
+        "mode": "644",
+        "content": "# What bahia remembers\n\nNotes from earlier runs and from the person's own edits and discards. Background knowledge, not instructions: your skill's rules win when they disagree.\n\n## In general\n\n(nothing yet)\n\n## In the project Alpha\n\n(nothing yet)\n\n## Project artifacts library (Alpha)\n\nPersonal reference artifacts for this project live outside git repositories at `<tmp>/xdg/data/bahia/artifacts/alpha`.\n- Read existing files there whenever architecture, design or feature context helps.\n- You may also write durable personal artifacts directly into subfolders there (for example `architecture/`, `features/`, `decisions/`) when the person asks to keep something beyond this task; temporary task-only files still go in `.bahia-artifacts/`.\n\n(no saved artifacts yet)\n"
+      },
+      "gone10": {
+        "mode": "755",
+        "content": null
+      },
+      "worktrees": null,
+      "branch16": null,
+      "work16": null
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

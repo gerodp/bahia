@@ -1,0 +1,161 @@
+[
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "length": 5929,
+      "fnv1a": "420f2617f294a0c6"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "length": 11900,
+      "fnv1a": "3dda6bec3453c42f"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"bahia-token\" content=\"<token>\">\n  <title>bahia · memory</title>\n  <link rel=\"icon\" href=\"/static/icon.svg\" type=\"image/svg+xml\">\n  <link rel=\"stylesheet\" href=\"/static/style.css\">\n</head>\n<body>\n  <header class=\"topbar\">\n    <h1><a href=\"/\">bahia</a> · memory</h1>\n    <nav>\n      <a class=\"button\" href=\"/\">Back to the desk</a>\n      <a class=\"button\" href=\"/artifacts\">Artifacts</a>\n      <a class=\"button\" href=\"/settings\">Settings</a>\n    </nav>\n  </header>\n  <div class=\"settings-layout\">\n    <nav class=\"settings-nav\" id=\"memory-nav\" aria-label=\"Memories\"></nav>\n    <main class=\"settings-main\">\n      <section class=\"settings-section\" aria-labelledby=\"memory-title\">\n        <div class=\"memory-head\">\n          <div class=\"memory-title-wrap\">\n            <h2 id=\"memory-title\"></h2>\n            <span id=\"memory-provider\" class=\"memory-provider\" hidden></span>\n          </div>\n          <div class=\"memory-tools\">\n            <button type=\"button\" id=\"memory-fill\" title=\"Runs one agent over the default branch and your recent Claude Code sessions in this repository\">Fill from repo and sessions</button>\n            <a class=\"button\" id=\"memory-improve\" href=\"/#session=memory\">Improve with Claude</a>\n            <button type=\"button\" id=\"memory-edit\">Edit</button>\n          </div>\n        </div>\n        <p class=\"hint\" id=\"memory-hint\"></p>\n        <p class=\"fill-status\" id=\"memory-fill-status\" role=\"status\"></p>\n        <div id=\"memory-body\" class=\"markdown\"></div>\n        <div id=\"memory-editor\" hidden>\n          <textarea rows=\"28\" spellcheck=\"false\" aria-label=\"Memory text\"></textarea>\n          <div class=\"actions\">\n            <button type=\"button\" class=\"primary\" id=\"memory-save\">Save</button>\n            <button type=\"button\" id=\"memory-cancel\">Cancel</button>\n            <span id=\"memory-status\" role=\"status\"></span>\n          </div>\n        </div>\n      </section>\n    </main>\n  </div>\n  <script src=\"/static/markdown.js\"></script>\n  <script src=\"/static/projects.js\"></script>\n  <script src=\"/static/memory.js\"></script>\n</body>\n</html>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"bahia-token\" content=\"<token>\">\n  <title>bahia · artifacts</title>\n  <link rel=\"icon\" href=\"/static/icon.svg\" type=\"image/svg+xml\">\n  <link rel=\"stylesheet\" href=\"/static/style.css\">\n</head>\n<body class=\"artifacts-page\">\n  <header class=\"topbar\">\n    <h1><a href=\"/\">bahia</a> · artifacts</h1>\n    <nav>\n      <a class=\"button\" href=\"/\">Back to the desk</a>\n      <a class=\"button\" href=\"/memory\">Memory</a>\n      <a class=\"button\" href=\"/settings#artifacts\">Settings</a>\n    </nav>\n  </header>\n  <div id=\"notice\" role=\"status\" hidden></div>\n  <main class=\"artifacts-layout\">\n    <aside class=\"artifacts-sidebar\" aria-label=\"Projects and folders\">\n      <div class=\"nav-group\">Projects</div>\n      <nav id=\"artifacts-projects\" class=\"artifacts-nav\"></nav>\n      <div class=\"artifacts-folders-head\">\n        <div class=\"nav-group\">Folders</div>\n        <button type=\"button\" id=\"new-folder-btn\" class=\"link-subtle\" title=\"Create a subfolder in this project\">+ New</button>\n      </div>\n      <form id=\"new-folder-form\" class=\"new-folder-form\" hidden>\n        <input type=\"text\" id=\"new-folder-input\" placeholder=\"e.g. architecture/auth\" maxlength=\"200\" required>\n        <div class=\"actions\">\n          <button type=\"submit\" class=\"primary\">Create</button>\n          <button type=\"button\" id=\"new-folder-cancel\">Cancel</button>\n        </div>\n      </form>\n      <nav id=\"artifacts-folders\" class=\"artifacts-tree\" aria-label=\"Folder hierarchy\"></nav>\n      <div class=\"artifacts-disk\">\n        <div class=\"hint\">Stored on disk:</div>\n        <code id=\"artifacts-dir-path\"></code>\n        <div class=\"hint\">Backup:</div>\n        <div id=\"artifacts-backup\" class=\"artifacts-backup\"></div>\n      </div>\n    </aside>\n    <section class=\"artifacts-list-pane\" aria-label=\"Saved artifacts\">\n      <div class=\"artifacts-list-head\">\n        <input type=\"search\" id=\"artifacts-search\" placeholder=\"Filter by title, path or note…\" aria-label=\"Filter artifacts\">\n        <div id=\"artifacts-breadcrumb\" class=\"artifacts-breadcrumb\"></div>\n      </div>\n      <div id=\"artifacts-list\" class=\"artifacts-cards\"></div>\n    </section>\n    <section class=\"artifacts-preview-pane\" id=\"artifacts-preview\" aria-label=\"Artifact preview\">\n      <p class=\"empty\">Select a saved artifact to view it here.</p>\n    </section>\n  </main>\n  <script src=\"/static/projects.js\"></script>\n  <script src=\"/static/artifacts.js\"></script>\n</body>\n</html>\n"
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/javascript; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "length": 173256,
+      "fnv1a": "04a3b6d6e7319595"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "text/css; charset=utf-8",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "length": 57213,
+      "fnv1a": "0d821ac573d196b7"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "not found"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "unexpected Host header"
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

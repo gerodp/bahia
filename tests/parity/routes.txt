@@ -1,0 +1,136 @@
+# The coverage bar of the parity harness (design #27): every route of web.py and terminal.py and every subcommand of
+# cli.py:937-1017, written by hand from those files. `routes_covered` in tests/parity.rs checks that each line matches a
+# step of some case, and that each status after it (the error statuses its Python handler returns) appears in the
+# goldens of those steps.
+#
+#   <METHOD> <path pattern> [status ...]   <n> a number, <id> a project id, <key> a session key, <name> a skill,
+#                                          <hash> a commit, <path> the rest of the path
+#   WS <path pattern> [status or close code ...]
+#   cli <words>                            a cli step whose argv starts with these words (`serve`: a serve_start step)
+#
+# Left out on purpose:
+#   - GET /api/usage/summary 404 and GET /api/bitbucket/tokens without storage: `serve` always has usage tracking and
+#     the token store; only the unit tests build a desk without them.
+#   - POST /api/folder 404 is covered on Linux only: macOS always has `osascript`.
+#   - POST /api/open is covered by `http-a-open`, which runs on macOS only. The bar reads the goldens, so a Linux run
+#     counts it as covered without running it.
+#   - A status after a route lists the errors its handler returns; success is not listed. A route is covered once some
+#     step reaches it, which for POST /api/bitbucket/test cannot be a 200 without a real Bitbucket.
+#   - 413 "artifact is too large to render" (over 5 MB): covered by the web unit tests, not by a golden of that size.
+#   - POST /api/items/<n>/delete 409: a pull request, issue or Slack item is refused with 502 (`desk.py:1230-1231`)
+#     before the store's 409 (`store.py:371-372`) can be reached, and an item never changes its kind.
+
+# Pages, static files, artifacts
+GET /
+GET /settings
+GET /memory
+GET /artifacts
+GET /static/<path> 404
+GET /items/<n>/artifacts/<path> 404
+GET /artifacts/<id>/<path> 404
+GET /nowhere 403 404
+
+# GET API
+GET /api/board 404
+GET /api/history 404
+GET /api/feed 400 404
+GET /api/usage/summary 400
+GET /api/settings
+GET /api/bitbucket/tokens
+GET /api/folder
+GET /api/projects/<id>/repositories 404
+GET /api/branches 404
+GET /api/task-skills 400 404
+GET /api/skills 404
+GET /api/sessions
+GET /api/memory
+GET /api/memory/proposed
+GET /api/artifacts/by-session 400
+GET /api/artifacts 404
+GET /api/items/<n>/changes 404 409
+GET /api/items/<n>/delete 404 409
+GET /api/items/<n>/changes/<hash> 404 409
+GET /api/items/<n>/session 400 404 409
+GET /api/items/<n> 404
+GET /mcp 405
+
+# POST API: the checks every POST goes through first
+POST /nowhere 400 403 404 413
+POST /api/settings 400
+POST /api/bitbucket/tokens 400 404
+POST /api/bitbucket/test 400 404 502
+POST /api/memory 400 404
+POST /api/tasks 400
+POST /api/history/clear 400
+POST /api/projects 400
+POST /api/projects/<id>/close 404
+POST /api/projects/<id>/reopen 404
+POST /api/projects/<id>/repositories 400 404
+POST /api/projects/<id>/repositories/remove 400 404
+POST /api/usage 400
+POST /api/open 400 502
+POST /api/folder
+POST /api/memory/proposed 400 404
+POST /api/artifacts/folder 400 404
+POST /api/artifacts/write 400 404
+POST /api/artifacts/update 400 404
+POST /api/artifacts/delete 400 404
+POST /api/items/<n>/artifacts/save 400 404
+POST /api/memory/fill 400
+POST /api/skills/<name> 400 404
+POST /api/skills/<name>/reset 404
+POST /api/items/<n>/sessions 400 404 409
+POST /api/items/<n>/sessions/<n>/remove 404 409
+POST /api/items/<n>/draft 400 404
+POST /api/items/<n>/discard 404 409
+POST /api/items/<n>/rerun 404 409
+POST /api/items/<n>/publish 400 404 409 502
+POST /api/items/<n>/finalize 404 409
+POST /api/items/<n>/done 404 409
+POST /api/items/<n>/reopen 404 409
+POST /api/items/<n>/park 404 409
+POST /api/items/<n>/unpark 404 409
+POST /api/items/<n>/start 404 409
+POST /api/items/<n>/task 400 404 409
+POST /api/items/<n>/reply 400 404 409
+POST /api/items/<n>/issue 400 404 502
+POST /api/items/<n>/delete 404 502
+POST /mcp 400 403 404
+
+# The terminal
+WS /term/<key> 403 404 409 1000
+
+# The command
+cli --version
+cli serve
+cli list
+cli list --json
+cli show
+cli task add
+cli task edit
+cli task list
+cli task tail
+cli task reply
+cli pr list
+cli discard
+cli rerun
+cli done
+cli park
+cli unpark
+cli usage
+cli usage --json
+cli feed
+cli feed --json
+cli memory
+cli artifacts
+cli artifacts --json
+cli artifacts write
+cli open
+cli install-app
+cli restart
+cli mcp
+cli session-state
+cli task-state
+cli artifact-guard
+cli review-bash-guard
+cli slack-send-guard

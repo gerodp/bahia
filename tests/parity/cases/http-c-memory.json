@@ -1,0 +1,633 @@
+{
+  "name": "http-c-memory",
+  "steps": [
+    {
+      "kind": "file",
+      "path": "<tmp>/config.json",
+      "content": {
+        "projects": [
+          {
+            "id": "alpha",
+            "name": "Alpha",
+            "repos": [
+              "acme/api"
+            ],
+            "local_repos": [
+              "/parity-absent/dev-a"
+            ],
+            "slack_servers": [],
+            "color": "teal",
+            "github": {
+              "pull_requests": false,
+              "issues": false,
+              "ignore_authors": []
+            }
+          },
+          {
+            "id": "beta",
+            "name": "Beta",
+            "repos": [
+              "acme/web"
+            ],
+            "slack_servers": [],
+            "color": "pink",
+            "github": {
+              "pull_requests": false,
+              "issues": false,
+              "ignore_authors": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "file",
+      "path": "<tmp>/xdg/data/bahia/memory/proposed.json",
+      "content": [
+        {
+          "id": "a1b2c3d4e5f6",
+          "scope": "repo",
+          "key": "acme/api",
+          "name": "Alpha",
+          "origin": "2026-12-01 · [PR #7](https://github.com/acme/api/pull/7)",
+          "text": "Prefer small commits."
+        },
+        {
+          "id": "0123456789ab",
+          "scope": "general",
+          "key": null,
+          "name": "",
+          "origin": "2026-12-01 · Issue #3",
+          "text": "Keep replies short."
+        },
+        {
+          "id": "fedcba987654",
+          "scope": "project",
+          "key": "alpha",
+          "name": "Alpha",
+          "origin": "2026-12-02 · Task",
+          "text": "Run the tests first."
+        },
+        {
+          "id": "bbbbbbbbbbbb",
+          "scope": "project",
+          "key": "beta",
+          "name": "Beta",
+          "origin": "2026-12-02 · Slack",
+          "text": "Ask dev-b about deploys."
+        },
+        {
+          "id": "cccccccccccc",
+          "scope": "general",
+          "key": null,
+          "name": "",
+          "origin": "2026-12-03 · Issue #4",
+          "text": "Never guess."
+        },
+        {
+          "id": "dddddddddddd",
+          "scope": "general",
+          "key": null,
+          "name": "",
+          "origin": "2026-12-04 · Issue #5",
+          "text": "Odd spaces."
+        },
+        {
+          "id": "eeeeeeeeeeee",
+          "scope": "repo",
+          "key": "acme/web",
+          "name": "Beta",
+          "origin": "2026-12-04 · PR #8",
+          "text": "Long one."
+        }
+      ]
+    },
+    {
+      "kind": "serve_start"
+    },
+    {
+      "kind": "http",
+      "path": "/api/memory/proposed"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "general"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "general",
+        "text": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "nope",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": null,
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "repo",
+        "repo": "acme/..",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "repo",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": "Bad Id",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": 7,
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "claude_repo",
+        "local_repo": "/elsewhere",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "claude_repo",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "repo",
+        "repo": "it's/x",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": true,
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": [
+          1,
+          "a",
+          null
+        ],
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": {
+          "k": "v"
+        },
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": 1.5,
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": 1e+100,
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": 2.0,
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": "a\u200bbé\n",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "Ü",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "repo",
+        "repo": "acme/api\n",
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "general",
+        "text": "x"
+      },
+      "token": false
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "general",
+        "text": "# General\n\nBe brief.\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "project",
+        "project": "alpha",
+        "text": "# Alpha\n\nSmall steps, café.\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "repo",
+        "repo": "acme/web",
+        "text": "# acme/web\n\nOld notes.\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "repo",
+        "repo": "acme/web",
+        "text": "  \n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory",
+      "body": {
+        "scope": "claude_repo",
+        "local_repo": "/parity-absent/dev-a",
+        "text": "Use uv.\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "maybe",
+        "id": "a1b2c3d4e5f6"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "a1b2c3d4e5f6",
+        "text": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "000000000000"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "discard",
+        "id": "000000000000"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "a1b2c3d4e5f6",
+        "text": " \n "
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "a1b2c3d4e5f6"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "0123456789ab",
+        "text": "Keep   replies\nshort and kind."
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "discard",
+        "id": "fedcba987654"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "bbbbbbbbbbbb"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "dddddddddddd",
+        "text": " \u001f a\u001fb\u0085c\u00a0d\u2003e\u000b\u001c "
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "accept",
+        "id": "eeeeeeeeeeee",
+        "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\ud83d\ude00\ud83d\ude00\ud83d\ude00\né"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "discard_all"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/proposed",
+      "body": {
+        "action": "discard_all"
+      }
+    },
+    {
+      "kind": "http",
+      "path": "/api/memory/proposed"
+    },
+    {
+      "kind": "http",
+      "path": "/api/memory"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/fill",
+      "body": {
+        "repo": "acme"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/fill",
+      "body": {
+        "repo": "acme/.."
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/fill",
+      "body": {
+        "repo": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/fill",
+      "body": {}
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "memory"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "memory",
+        "acme/api"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "memory"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>",
+        "BAHIA_PROJECT": "beta"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "memory",
+        "acme/web"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "<token>",
+        "BAHIA_PROJECT": "alpha"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "memory"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "memory"
+      ],
+      "env": {
+        "BAHIA_URL": "http://127.0.0.1:<port>",
+        "BAHIA_TOKEN": "wrong"
+      }
+    },
+    {
+      "kind": "dump",
+      "files": {
+        "general": "<tmp>/xdg/data/bahia/memory/general.md",
+        "project_alpha": "<tmp>/xdg/data/bahia/memory/projects/alpha.md",
+        "project_beta": "<tmp>/xdg/data/bahia/memory/projects/beta.md",
+        "projects_dir": "<tmp>/xdg/data/bahia/memory/projects",
+        "repo_api": "<tmp>/xdg/data/bahia/memory/repos/acme__api.md",
+        "repo_web": "<tmp>/xdg/data/bahia/memory/repos/acme__web.md",
+        "repos_dir": "<tmp>/xdg/data/bahia/memory/repos",
+        "proposed": "<tmp>/xdg/data/bahia/memory/proposed.json",
+        "claude_memory": "<tmp>/home/.claude/projects/-parity-absent-dev-a/memory/MEMORY.md",
+        "claude_memory_dir": "<tmp>/home/.claude/projects/-parity-absent-dev-a/memory"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/memory/fill",
+      "body": {
+        "repo": "acme/web"
+      }
+    },
+    {
+      "kind": "serve_stop"
+    }
+  ]
+}

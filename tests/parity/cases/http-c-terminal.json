@@ -1,0 +1,53 @@
+{
+  "name": "http-c-terminal",
+  "steps": [
+    {"kind": "sql", "sql": [
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (1, 'task', 'task:aaaaaaaaaaa1', '1', 'Print a greeting', '', 'dev-a', 'ready', '{}', 's-1', '<tmp>/dev-a', '2026-12-01T09:00:00+00:00', '2026-12-01T09:00:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (2, 'task', 'task:aaaaaaaaaaa2', '1', 'Not started', '', 'dev-a', 'backlog', '{}', NULL, NULL, '2026-12-01T09:01:00+00:00', '2026-12-01T09:01:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (3, 'task', 'task:aaaaaaaaaaa3', '1', 'Folder gone', '', 'dev-a', 'ready', '{}', 's-3', '<tmp>/gone', '2026-12-01T09:02:00+00:00', '2026-12-01T09:02:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (4, 'pr', 'acme/api#7', 'abc123', 'Held pull request', 'https://github.com/acme/api/pull/7', 'dev-b', 'held', '{\"repo\": \"acme/api\", \"number\": 7, \"held\": \"linked\"}', NULL, NULL, '2026-12-01T09:03:00+00:00', '2026-12-01T09:03:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (5, 'task', 'task:aaaaaaaaaaa5', '1', 'Fix the login', '', 'dev-a', 'ready', '{\"waiting_for\": \"Claude needs your permission to use Edit\"}', 's-5', '<tmp>/dev-a', '2026-12-01T09:04:00+00:00', '2026-12-01T09:04:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (6, 'task', 'task:aaaaaaaaaaa6', '1', 'Stopped from the page', '', 'dev-a', 'ready', '{}', 's-6', '<tmp>/dev-a', '2026-12-01T09:05:00+00:00', '2026-12-01T09:05:00+00:00')",
+      "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, cwd, created_at, updated_at) VALUES (7, 'task', 'task:aaaaaaaaaaa7', '1', 'Still running', '', 'dev-a', 'ready', '{}', 's-7', '<tmp>/dev-a', '2026-12-01T09:06:00+00:00', '2026-12-01T09:06:00+00:00')"
+    ]},
+    {"kind": "file", "path": "<tmp>/home/.claude/projects/elsewhere/s-5.jsonl", "content": "{\"type\": \"user\", \"cwd\": \"/parity-absent\", \"message\": {\"role\": \"user\", \"content\": \"Fix the login bug\"}}\n{\"type\": \"assistant\", \"message\": {\"content\": [{\"type\": \"text\", \"text\": \"Looking at it.\\nFirst the tests.\"}, {\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"Bash\", \"input\": {\"command\": \"cargo test\"}}]}}\n{\"type\": \"user\", \"message\": {\"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"t1\", \"content\": \"ok\"}]}}\n{\"type\": \"assistant\", \"message\": {\"content\": [{\"type\": \"tool_use\", \"id\": \"t2\", \"name\": \"Edit\", \"input\": {\"file_path\": \"src/login.rs\"}}]}}\n"},
+    {"kind": "fake", "program": "claude", "rules": [
+      {"match": "--resume s-1 *", "stdout": "hello from s-1\n"},
+      {"match": "--resume s-5 *", "sleep": 3, "stdout": "done\n"},
+      {"match": "--resume s-6 *", "sleep": 10, "stdout": "never\n"},
+      {"match": "--resume s-7 *", "sleep": 30, "stdout": "never\n"}
+    ]},
+    {"kind": "serve_start"},
+
+    {"kind": "ws", "path": "/term/item-1?token=<token>", "headers": {"Origin": "http://evil.example"}},
+    {"kind": "ws", "path": "/term/item-1?token=<token>", "headers": {"Origin": null}},
+    {"kind": "ws", "path": "/term/item-1?token=<token>", "headers": {"Origin": "http://localhost:<port>", "Host": "evil.example:<ws_port>"}},
+    {"kind": "ws", "path": "/term/item-1?token=wrong"},
+    {"kind": "ws", "path": "/term/item-1"},
+    {"kind": "ws", "path": "/term/UPPER?token=<token>"},
+    {"kind": "ws", "path": "/nowhere?token=<token>"},
+    {"kind": "ws", "key": "nosuch"},
+    {"kind": "ws", "key": "item-99"},
+    {"kind": "ws", "key": "item-2"},
+    {"kind": "ws", "key": "item-4"},
+    {"kind": "ws", "key": "item-3"},
+    {"kind": "ws", "key": "item-1"},
+
+    {"kind": "ws", "key": "item-5", "send": [{"text": {"type": "resize", "rows": 30, "cols": 100}}, {"text": "not json"}, {"text": {"type": "input", "data": "abc"}}], "until": "abc"},
+    {"kind": "http", "path": "/api/sessions"},
+    {"kind": "cli", "argv": ["task", "tail", "5"], "env": {"BAHIA_URL": "http://127.0.0.1:<port>", "BAHIA_TOKEN": "<token>"}},
+    {"kind": "ws", "key": "item-5", "seconds": 8},
+
+    {"kind": "ws", "key": "item-6", "send": [{"text": {"type": "stop"}}]},
+    {"kind": "ws", "key": "item-7", "send": [{"text": {"type": "resize", "rows": 0, "cols": 100}}, {"text": {"type": "resize", "rows": 2.0, "cols": 100}}, {"text": {"type": "resize", "rows": true, "cols": 100}}, {"text": ["stop"]}, {"text": {"type": "input", "data": 5}}, {"text": {"type": "input", "data": "\u00f1"}}], "seconds": 0.5},
+
+    {"kind": "http", "path": "/api/sessions"},
+    {"kind": "dump", "tables": {
+      "items": "SELECT id, status, meta FROM items ORDER BY id",
+      "state": "SELECT key, value FROM state ORDER BY key"
+    }, "files": {
+      "size": "<tmp>/xdg/data/bahia/terminal-size.json"
+    }},
+    {"kind": "serve_stop"}
+  ]
+}

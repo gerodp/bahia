@@ -1,0 +1,23 @@
+#!/bin/sh
+# A fake program of the parity harness, run under the name of the program it stands for (each is a link to this file).
+# It appends its arguments as one line to $PARITY_LOG/<program>.log, then answers by the first rule of
+# $PARITY_FAKES/<program>.rules whose glob matches them: <exit code> TAB <stdout file or -> TAB <seconds> TAB <glob>.
+# No rule matches: `unexpected call` on stderr, exit 1.
+name=$(basename "$0")
+printf '%s\n' "$*" >> "$PARITY_LOG/$name.log"
+rules="$PARITY_FAKES/$name.rules"
+if [ -f "$rules" ]; then
+  tab=$(printf '\t')
+  while IFS="$tab" read -r code out seconds glob; do
+    # shellcheck disable=SC2254 # the glob is a pattern on purpose
+    case "$*" in
+      $glob)
+        [ "$seconds" = 0 ] || sleep "$seconds"
+        [ "$out" = - ] || cat "$out"
+        exit "$code"
+        ;;
+    esac
+  done < "$rules"
+fi
+echo "unexpected call: $name $*" >&2
+exit 1

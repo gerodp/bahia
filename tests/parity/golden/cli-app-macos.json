@@ -1,0 +1,68 @@
+[
+  {
+    "exit": 0,
+    "stdout": "Opened http://127.0.0.1:<port> in an app window. The full-screen button is at the top right.\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "Installed <tmp>/home/Applications/bahia.app. Open it from Launchpad or Spotlight, or drag it to the Dock: it starts the desk if it is not running and opens its window.\n",
+    "stderr": ""
+  },
+  {
+    "tables": {},
+    "files": {
+      "app": {
+        "mode": "755",
+        "content": null
+      },
+      "contents": {
+        "mode": "755",
+        "content": null
+      },
+      "plist": {
+        "mode": "644",
+        "content": null
+      },
+      "script": {
+        "mode": "755",
+        "content": null
+      },
+      "resources": {
+        "mode": "755",
+        "content": null
+      },
+      "icon": {
+        "mode": "644",
+        "content": null
+      }
+    }
+  },
+  {
+    "exit": 0,
+    "stdout": "Installed <tmp>/home/Applications/bahia.app. Open it from Launchpad or Spotlight, or drag it to the Dock: it starts the desk if it is not running and opens its window.\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: <tmp>/home/Applications/bahia.app is there and install-app did not make it; not replacing it\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: <tmp>/home/Applications/bahia.app is there and install-app did not make it; not replacing it\n"
+  },
+  {
+    "serve_exit": 0
+  },
+  {
+    "tables": {},
+    "files": {
+      "open_log": {
+        "mode": "644",
+        "content": "<tmp>/home/Applications/Chrome Apps.localized/bahia.app\n"
+      }
+    }
+  }
+]

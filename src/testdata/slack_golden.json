@@ -1,0 +1,1568 @@
+{
+ "clean_text": [
+  [
+   "plain text",
+   "plain text"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "<@U0CH|dev-a> and <@U0AB> see <#C0CH|pilot> or <#C0XY>, <!here>: <https://ex.test/a|the doc> <https://ex.test/b> <mailto:a@b.c|mail me> &lt;tag&gt; &amp;",
+   "@dev-a and @U0AB see #pilot or #C0XY, @here: [the doc](https://ex.test/a) https://ex.test/b mail me <tag> &"
+  ],
+  [
+   "<!channel|@channel> <!everyone> <!subteam^S0X|team-a> <!here|x>",
+   "@channel @everyone team-a @here"
+  ],
+  [
+   "<http://ex.test/x?a=1&amp;b=2|link &amp; more>",
+   "[link & more](http://ex.test/x?a=1&b=2)"
+  ],
+  [
+   "<@W0ZZ|guest>",
+   "@guest"
+  ],
+  [
+   "<#C1>",
+   "#C1"
+  ],
+  [
+   "<@u0lower|x>",
+   "<@u0lower|x>"
+  ],
+  [
+   "&#65;&#x42;&#X43;&#68&#x45 tail",
+   "ABCDE tail"
+  ],
+  [
+   "&#0; &#13; &#128; &#129; &#150; &#159; &#160;",
+   "� \r €  – Ÿ  "
+  ],
+  [
+   "&#xD800; &#x10FFFF; &#x110000; &#99999999999999999999; &#1; &#11; &#127; &#xFDD0; &#xFFFE; &#x1FFFF; &#x10FFFE;",
+   "�  � �       "
+  ],
+  [
+   "&amp &lt &gt &quot &apos &apos; &amp;amp; &ltfoo; &gtx &quotient &ampersand",
+   "& < > \" &apos ' &amp; <foo; >x \"ient &ersand"
+  ],
+  [
+   "& alone, &; and &# and &#x; and &#xZ; ",
+   "& alone, &; and &# and &#x; and &#xZ; "
+  ],
+  [
+   "&lt;&gt;&amp;&quot;",
+   "<>&\""
+  ],
+  [
+   "&#x1F600; &#128512;",
+   "😀 😀"
+  ],
+  [
+   "multi\nline <@U1|x>\r\nand sep",
+   "multi\nline @x\r\nand sep"
+  ],
+  [
+   "<https://ex.test/a|first> <https://ex.test/b|second>",
+   "[first](https://ex.test/a) [second](https://ex.test/b)"
+  ],
+  [
+   "<not markup> <@> <#> <!> <https://|x>",
+   "<not markup> <@> <#> <!> https://|x"
+  ]
+ ],
+ "observations": [
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "claude_ai_Slack",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "claude_ai_Slack"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "C9",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "1699999999.000001",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "plugin_slack",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:C9:1699999999.000001",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "C9",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "1699999999.000001",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "plugin_slack"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": true,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "C2",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": 1,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [],
+    [
+     "slack:D1:main",
+     "slack:C2:main"
+    ]
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "C7",
+      "channel_name": "#GitHub-Notifications",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "C8",
+      "channel_name": "infra",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [
+    "#github-notifications",
+    "Infra"
+   ],
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "C7",
+      "channel_name": "#ignored",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": true,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [
+    "ignored"
+   ],
+   [
+    [],
+    [
+     "slack:C7:main"
+    ]
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "",
+      "last_ts": "1"
+     },
+     {
+      "channel_id": "BAD_ID",
+      "last_ts": "1.0"
+     },
+     {
+      "channel_id": "C1",
+      "last_ts": "not-a-ts"
+     },
+     {
+      "channel_id": "C1",
+      "thread_ts": "bad",
+      "last_ts": "1.0"
+     },
+     {
+      "channel_id": "C1",
+      "thread_ts": 5,
+      "last_ts": "1.0"
+     },
+     {
+      "channel_id": "C1",
+      "last_ts": 1.0
+     },
+     {
+      "channel_id": 1,
+      "last_ts": "1"
+     },
+     "text",
+     null,
+     3,
+     [],
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "javascript:alert(1)",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": null,
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "C3",
+      "channel_name": "DM with Dev B",
+      "thread_ts": 0,
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "C4",
+      "channel_name": "DM with Dev B",
+      "thread_ts": false,
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     },
+     {
+      "kind": "slack",
+      "source_key": "slack:C3:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "C3",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     },
+     {
+      "kind": "slack",
+      "source_key": "slack:C4:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "C4",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Dev 0",
+        "ts": "1700000000.0",
+        "text": "message 0",
+        "from_me": true
+       },
+       {
+        "author": "Dev 1",
+        "ts": "1700000001.0",
+        "text": "message 1",
+        "from_me": false
+       },
+       {
+        "author": "Dev 2",
+        "ts": "1700000002.0",
+        "text": "message 2",
+        "from_me": false
+       },
+       {
+        "author": "Dev 3",
+        "ts": "1700000003.0",
+        "text": "message 3",
+        "from_me": true
+       },
+       {
+        "author": "Dev 4",
+        "ts": "1700000004.0",
+        "text": "message 4",
+        "from_me": false
+       },
+       {
+        "author": "Dev 5",
+        "ts": "1700000005.0",
+        "text": "message 5",
+        "from_me": false
+       },
+       {
+        "author": "Dev 6",
+        "ts": "1700000006.0",
+        "text": "message 6",
+        "from_me": true
+       },
+       {
+        "author": "Dev 7",
+        "ts": "1700000007.0",
+        "text": "message 7",
+        "from_me": false
+       },
+       {
+        "author": "Dev 8",
+        "ts": "1700000008.0",
+        "text": "message 8",
+        "from_me": false
+       },
+       {
+        "author": "Dev 9",
+        "ts": "1700000009.0",
+        "text": "message 9",
+        "from_me": true
+       },
+       {
+        "author": "Dev 10",
+        "ts": "1700000010.0",
+        "text": "message 10",
+        "from_me": false
+       },
+       {
+        "author": "Dev 11",
+        "ts": "1700000011.0",
+        "text": "message 11",
+        "from_me": false
+       },
+       {
+        "author": "Dev 12",
+        "ts": "1700000012.0",
+        "text": "message 12",
+        "from_me": true
+       },
+       {
+        "author": "Dev 13",
+        "ts": "1700000013.0",
+        "text": "message 13",
+        "from_me": false
+       },
+       {
+        "author": "Dev 14",
+        "ts": "1700000014.0",
+        "text": "message 14",
+        "from_me": false
+       },
+       {
+        "author": "Dev 15",
+        "ts": "1700000015.0",
+        "text": "message 15",
+        "from_me": true
+       },
+       {
+        "author": "Dev 16",
+        "ts": "1700000016.0",
+        "text": "message 16",
+        "from_me": false
+       },
+       {
+        "author": "Dev 17",
+        "ts": "1700000017.0",
+        "text": "message 17",
+        "from_me": false
+       },
+       {
+        "author": "Dev 18",
+        "ts": "1700000018.0",
+        "text": "message 18",
+        "from_me": true
+       },
+       {
+        "author": "Dev 19",
+        "ts": "1700000019.0",
+        "text": "message 19",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: message 19",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev 19",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Dev 5",
+         "ts": "1700000005.0",
+         "text": "message 5",
+         "from_me": false
+        },
+        {
+         "author": "Dev 6",
+         "ts": "1700000006.0",
+         "text": "message 6",
+         "from_me": true
+        },
+        {
+         "author": "Dev 7",
+         "ts": "1700000007.0",
+         "text": "message 7",
+         "from_me": false
+        },
+        {
+         "author": "Dev 8",
+         "ts": "1700000008.0",
+         "text": "message 8",
+         "from_me": false
+        },
+        {
+         "author": "Dev 9",
+         "ts": "1700000009.0",
+         "text": "message 9",
+         "from_me": true
+        },
+        {
+         "author": "Dev 10",
+         "ts": "1700000010.0",
+         "text": "message 10",
+         "from_me": false
+        },
+        {
+         "author": "Dev 11",
+         "ts": "1700000011.0",
+         "text": "message 11",
+         "from_me": false
+        },
+        {
+         "author": "Dev 12",
+         "ts": "1700000012.0",
+         "text": "message 12",
+         "from_me": true
+        },
+        {
+         "author": "Dev 13",
+         "ts": "1700000013.0",
+         "text": "message 13",
+         "from_me": false
+        },
+        {
+         "author": "Dev 14",
+         "ts": "1700000014.0",
+         "text": "message 14",
+         "from_me": false
+        },
+        {
+         "author": "Dev 15",
+         "ts": "1700000015.0",
+         "text": "message 15",
+         "from_me": true
+        },
+        {
+         "author": "Dev 16",
+         "ts": "1700000016.0",
+         "text": "message 16",
+         "from_me": false
+        },
+        {
+         "author": "Dev 17",
+         "ts": "1700000017.0",
+         "text": "message 17",
+         "from_me": false
+        },
+        {
+         "author": "Dev 18",
+         "ts": "1700000018.0",
+         "text": "message 18",
+         "from_me": true
+        },
+        {
+         "author": "Dev 19",
+         "ts": "1700000019.0",
+         "text": "message 19",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": null,
+        "ts": 5,
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<@U1|y>",
+        "from_me": "yes"
+       },
+       {
+        "author": "",
+        "text": "  \n\n   first real line that is long zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\nsecond"
+       },
+       "not a message",
+       {
+        "text": null
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: None",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "someone",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "None",
+         "ts": "5",
+         "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "from_me": true
+        },
+        {
+         "author": "",
+         "ts": "",
+         "text": "  \n\n   first real line that is long zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\nsecond",
+         "from_me": false
+        },
+        {
+         "author": "",
+         "ts": "",
+         "text": "None",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": []
+     },
+     {
+      "channel_id": "C5",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "A",
+        "text": "",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "someone",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [],
+       "slack_server": "s"
+      }
+     },
+     {
+      "kind": "slack",
+      "source_key": "slack:C5:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "A",
+      "meta": {
+       "channel_id": "C5",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "A",
+         "ts": "",
+         "text": "",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": null,
+      "thread_ts": "",
+      "permalink": null,
+      "kind": null,
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "C6",
+      "channel_name": "",
+      "thread_ts": "",
+      "permalink": "http://x",
+      "kind": 7,
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "D1: Can you review the plan?",
+      "url": "",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "D1",
+       "thread_ts": "",
+       "kind": null,
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     },
+     {
+      "kind": "slack",
+      "source_key": "slack:C6:main",
+      "version": "1700000002.000200",
+      "title": "C6: Can you review the plan?",
+      "url": "",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "C6",
+       "channel_name": "C6",
+       "thread_ts": "",
+       "kind": 7,
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": "text"
+     },
+     {
+      "channel_id": "C2",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": {
+       "a": 1
+      }
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:D1:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "someone",
+      "meta": {
+       "channel_id": "D1",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [],
+       "slack_server": "s"
+      }
+     },
+     {
+      "kind": "slack",
+      "source_key": "slack:C2:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "someone",
+      "meta": {
+       "channel_id": "C2",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": {
+     "a": 1
+    }
+   },
+   "s",
+   [],
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": "abc"
+   },
+   "s",
+   [],
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   {},
+   "s",
+   [],
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   [],
+   "s",
+   [],
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "G0ABC",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "17.5",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "17",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:G0ABC:17.5",
+      "version": "17",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "G0ABC",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "17.5",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "Cabc",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:main",
+      "version": "1700000002.000200",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ],
+  [
+   {
+    "conversations": [
+     {
+      "channel_id": "D1",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "1700000002.000200\n",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     },
+     {
+      "channel_id": "C2",
+      "channel_name": "DM with Dev B",
+      "thread_ts": "",
+      "permalink": "https://acme.slack.com/archives/D1/p1",
+      "kind": "dm",
+      "last_ts": "١٢٣.٤",
+      "last_from_me": false,
+      "messages": [
+       {
+        "author": "Me",
+        "ts": "1700000001.000100",
+        "text": "Shall we ship?",
+        "from_me": true
+       },
+       {
+        "author": "Dev B",
+        "ts": "1700000002.000200",
+        "text": "Can you review the plan?\nIt is in the doc.",
+        "from_me": false
+       }
+      ]
+     }
+    ]
+   },
+   "s",
+   [],
+   [
+    [
+     {
+      "kind": "slack",
+      "source_key": "slack:C2:main",
+      "version": "١٢٣.٤",
+      "title": "DM with Dev B: Can you review the plan?",
+      "url": "https://acme.slack.com/archives/D1/p1",
+      "author": "Dev B",
+      "meta": {
+       "channel_id": "C2",
+       "channel_name": "DM with Dev B",
+       "thread_ts": "",
+       "kind": "dm",
+       "messages": [
+        {
+         "author": "Me",
+         "ts": "1700000001.000100",
+         "text": "Shall we ship?",
+         "from_me": true
+        },
+        {
+         "author": "Dev B",
+         "ts": "1700000002.000200",
+         "text": "Can you review the plan?\nIt is in the doc.",
+         "from_me": false
+        }
+       ],
+       "slack_server": "s"
+      }
+     }
+    ],
+    []
+   ]
+  ]
+ ],
+ "sources_of": [
+  [
+   {
+    "direct_messages": true,
+    "mentions": false,
+    "threads": false,
+    "channels": []
+   },
+   [
+    "- Direct messages and group messages sent to them."
+   ]
+  ],
+  [
+   {
+    "direct_messages": false,
+    "mentions": 1,
+    "threads": "yes",
+    "channels": [
+     "infra",
+     "#deploys",
+     "##x"
+    ]
+   },
+   [
+    "- Messages in any channel that mention them.",
+    "- Threads they have written in.",
+    "- Every conversation in these channels, whoever it is addressed to: #infra, #deploys, #x. Search each one with `in:#<channel>`; every thread, and every message without replies, is one conversation of kind `channel`."
+   ]
+  ],
+  [
+   {
+    "direct_messages": false,
+    "mentions": false,
+    "threads": false,
+    "channels": []
+   },
+   []
+  ]
+ ]
+}

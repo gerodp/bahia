@@ -1,0 +1,116 @@
+{
+  "name": "usage-errors",
+  "steps": [
+    {
+      "kind": "cli",
+      "argv": [],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "pr"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "show",
+        "x"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "show",
+        "1e3"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task",
+        "reply",
+        "3"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task",
+        "reply",
+        "3",
+        "--message",
+        "a",
+        "--permission",
+        "yes"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task",
+        "add",
+        "--description",
+        "d"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "session-state",
+        "item-1",
+        "running"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "list",
+        "--js=1"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifacts",
+        "write",
+        "--path",
+        "a.md",
+        "--json"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "review-bash-guard",
+        "extra"
+      ],
+      "stderr": false
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "artifact-guard",
+        "<tmp>/dev-a"
+      ],
+      "stderr": false
+    }
+  ]
+}

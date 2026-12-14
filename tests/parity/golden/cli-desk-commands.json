@@ -1,0 +1,260 @@
+[
+  {
+    "exit": 0,
+    "stdout": "| # | Project | Task                             | State   |\n|---|---------|----------------------------------|---------|\n| 1 | Alpha   | Write the docs                   | backlog |\n| 4 | Alpha   | Ship v2                          | closed  |\n| 5 | Alpha   | Old idea                         | closed  |\n| 6 | Beta    | Later                            | backlog |\n| 2 | Beta    | Fix the login form that fails o… | closed  |\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "updated #1 Write the API docs\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "updated #1 Write the API docs\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: a task needs a title of at most 200 characters\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: repo must be owner/name\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: a task's repository can only change before it starts\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: item 3 is not a task\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no such item\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "updated #2 Fix the login form that fails on every second try\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no running desk here: this command works in sessions started by `bahia serve`\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: missing or wrong token\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "#2 Fix the login form that fails on every second try · session closed: Claude is waiting for your input\n\nYou: Fix the login form\nClaude: I will look.\n→ Read: src/login.ts\n→ AskUserQuestion: Which base branch? 1. main · 2. develop  (running)\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "#2 Fix the login form that fails on every second try · session closed: Claude is waiting for your input\n\n→ Read: src/login.ts\n→ AskUserQuestion: Which base branch? 1. main · 2. develop  (running)\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "#1 Write the API docs · not started: in the backlog\n\n(nothing in its session yet)\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: only a task's session can be read here\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no such item\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: limit must be a number from 1 to 200\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "| PR     | Title                          | Author       | State     |\n|--------|--------------------------------|--------------|-----------|\n| api#7  | Add retry to the HTTP client … | dev-b        | approved  |\n| api#12 | WIP: café                      | a-rather-lo… | draft     |\n| api#13 | Plain                          | dev-a        | open      |\n| api#14 | Changes asked                  | dev-b        | changes   |\n| api#15 | Needs review                   | dev-b        | to review |\nacme/web: could not list its pull requests: gh exited with 1: HTTP 404: Not Found (https:…\nacme/tools: could not list its pull requests: gh exited with 1: unexpected call: gh pr li…\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "#4 done\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "#5 discarded\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "#6 parked\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "#7 parked\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"todo\": [\n    {\n      \"id\": 1,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Write the API docs\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ],\n  \"review\": [\n    {\n      \"id\": 2,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Fix the login form that fails on every second try\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\",\n      \"waiting_for\": \"Claude is waiting for your input\"\n    },\n    {\n      \"id\": 3,\n      \"kind\": \"pr\",\n      \"source_key\": \"acme/api#7\",\n      \"title\": \"Add retry\",\n      \"url\": \"https://github.com/acme/api/pull/7\",\n      \"author\": \"dev-b\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\",\n      \"pr_state\": \"open\"\n    }\n  ],\n  \"parked\": [\n    {\n      \"id\": 7,\n      \"kind\": \"issue\",\n      \"source_key\": \"acme/web#3\",\n      \"title\": \"Crash on start\",\n      \"url\": \"https://github.com/acme/web/issues/3\",\n      \"author\": \"dev-b\",\n      \"status\": \"parked\",\n      \"cost_usd\": 0.0,\n      \"error\": \"gh exited with 1: boom\",\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 6,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Later\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"parked\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\"\n    }\n  ],\n  \"done\": [\n    {\n      \"id\": 5,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Old idea\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"discarded\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 4,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Ship v2\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 8,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Finished long ago\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "TODO · IN PROGRESS (1)\n  #1 Alpha · [Task] task:<key>  backlog    Write the API docs\n\nWAITING FOR YOU (2)\n  #2 Beta · [Task] task:<key>  ready      Fix the login form that fails on every second try\n  #3 Alpha · [PR] acme/api#7  ready      Add retry\n\nPARKED (2)\n  #7 Alpha · [Issue] acme/web#3  parked     Crash on start\n  #6 Beta · [Task] task:<key>  parked     Later\n\nDONE (3)\n  #5 Alpha · [Task] task:<key>  discarded  Old idea\n  #4 Alpha · [Task] task:<key>  done       Ship v2\n  #8 Alpha · [Task] task:<key>  done       Finished long ago\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "#6 backlog\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: item 6 is backlog; only a parked item can be unparked\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: item 4 is done; it cannot become done\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: item 5 is discarded; it cannot become parked\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no such item\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: a task cannot be re-run: open its session instead\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: a task cannot be re-run: open its session instead\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no such item\n"
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no running desk here: this command works in sessions started by `bahia serve`\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "| # | Project | Task                             | State   |\n|---|---------|----------------------------------|---------|\n| 1 | Alpha   | Write the API docs               | backlog |\n| 6 | Beta    | Later                            | backlog |\n| 2 | Beta    | Fix the login form that fails o… | closed  |\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"todo\": [\n    {\n      \"id\": 1,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Write the API docs\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 6,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Later\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\"\n    }\n  ],\n  \"review\": [\n    {\n      \"id\": 2,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Fix the login form that fails on every second try\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\",\n      \"waiting_for\": \"Claude is waiting for your input\"\n    },\n    {\n      \"id\": 3,\n      \"kind\": \"pr\",\n      \"source_key\": \"acme/api#7\",\n      \"title\": \"Add retry\",\n      \"url\": \"https://github.com/acme/api/pull/7\",\n      \"author\": \"dev-b\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\",\n      \"pr_state\": \"open\"\n    }\n  ],\n  \"parked\": [\n    {\n      \"id\": 7,\n      \"kind\": \"issue\",\n      \"source_key\": \"acme/web#3\",\n      \"title\": \"Crash on start\",\n      \"url\": \"https://github.com/acme/web/issues/3\",\n      \"author\": \"dev-b\",\n      \"status\": \"parked\",\n      \"cost_usd\": 0.0,\n      \"error\": \"gh exited with 1: boom\",\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ],\n  \"done\": [\n    {\n      \"id\": 5,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Old idea\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"discarded\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 4,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Ship v2\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 8,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Finished long ago\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"todo\": [\n    {\n      \"id\": 6,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Later\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\"\n    }\n  ],\n  \"review\": [\n    {\n      \"id\": 2,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Fix the login form that fails on every second try\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\",\n      \"waiting_for\": \"Claude is waiting for your input\"\n    }\n  ],\n  \"parked\": [],\n  \"done\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"todo\": [\n    {\n      \"id\": 1,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Write the API docs\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 6,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Later\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\"\n    }\n  ],\n  \"review\": [\n    {\n      \"id\": 2,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Fix the login form that fails on every second try\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\",\n      \"waiting_for\": \"Claude is waiting for your input\"\n    },\n    {\n      \"id\": 3,\n      \"kind\": \"pr\",\n      \"source_key\": \"acme/api#7\",\n      \"title\": \"Add retry\",\n      \"url\": \"https://github.com/acme/api/pull/7\",\n      \"author\": \"dev-b\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\",\n      \"pr_state\": \"open\"\n    }\n  ],\n  \"parked\": [\n    {\n      \"id\": 7,\n      \"kind\": \"issue\",\n      \"source_key\": \"acme/web#3\",\n      \"title\": \"Crash on start\",\n      \"url\": \"https://github.com/acme/web/issues/3\",\n      \"author\": \"dev-b\",\n      \"status\": \"parked\",\n      \"cost_usd\": 0.0,\n      \"error\": \"gh exited with 1: boom\",\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ],\n  \"done\": [\n    {\n      \"id\": 5,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Old idea\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"discarded\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 4,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Ship v2\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 8,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Finished long ago\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "<ts>  [parked  ] #6 Beta · Later: Parked\n<ts>  [done    ] #5 Alpha · Old idea: Discarded\n<ts>  [done    ] #4 Alpha · Ship v2: Marked done\n<ts>  [pr      ] #4 Alpha · Ship v2: PR #9 opened: Ship v2, café\n<ts>  [commit  ] #2 Beta · Fix the login form that fails on every second try: abc1234 Fix the login form\n<ts>  [start   ] #2 Beta · Fix the login form that fails on every second try: Session started\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "[\n  {\n    \"id\": 6,\n    \"item_id\": 6,\n    \"kind\": \"parked\",\n    \"summary\": \"Parked\",\n    \"detail\": {},\n    \"created_at\": \"<ts>\",\n    \"item_title\": \"Later\",\n    \"item_status\": \"backlog\",\n    \"project\": \"beta\",\n    \"project_name\": \"Beta\"\n  },\n  {\n    \"id\": 5,\n    \"item_id\": 5,\n    \"kind\": \"done\",\n    \"summary\": \"Discarded\",\n    \"detail\": {},\n    \"created_at\": \"<ts>\",\n    \"item_title\": \"Old idea\",\n    \"item_status\": \"discarded\",\n    \"project\": \"alpha\",\n    \"project_name\": \"Alpha\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "<ts>  [parked  ] #6 Beta · Later: Parked\n<ts>  [commit  ] #2 Beta · Fix the login form that fails on every second try: abc1234 Fix the login form\n<ts>  [start   ] #2 Beta · Fix the login form that fails on every second try: Session started\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: limit must be a number from 1 to 200\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "# Bahia usage · Last 14 days (since <ts>)\nTotal events recorded: 13\n\n## Items by kind\n| Kind | Created | Analyzed | Sent/Done | Discarded | Edited | Cost |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| issue | 0 | 0 | 0 | 0 | 0 | $0.00 |\n| task | 0 | 0 | 1 | 1 | 0 | $0.00 |\n\n## Sessions\n- Asking pauses: 0 · Turns completed: 0\n## Memory\n- Accepted: 0 (edited: 0) · Discarded: 0\n\n## Errors\n- /api/items/2/task: 1\n- /api/items/3/task: 1\n- /api/items/3/session: 1\n- /api/items/6/unpark: 1\n- /api/items/4/done: 1\n- /api/items/5/park: 1\n- /api/items/2/rerun: 1\n- /api/items/1/rerun: 1\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"window_days\": 14,\n  \"since\": \"<ts>\",\n  \"total_events\": 13,\n  \"items_by_kind\": {\n    \"task\": {\n      \"created\": 0,\n      \"analyzed\": 0,\n      \"analysis_errors\": 0,\n      \"published\": 0,\n      \"drafted\": 0,\n      \"done\": 1,\n      \"discarded\": 1,\n      \"reopened\": 0,\n      \"rerun\": 0,\n      \"edited_before_publish\": 0,\n      \"cost_usd\": 0.0,\n      \"avg_analysis_ms\": 0\n    },\n    \"issue\": {\n      \"created\": 0,\n      \"analyzed\": 0,\n      \"analysis_errors\": 0,\n      \"published\": 0,\n      \"drafted\": 0,\n      \"done\": 0,\n      \"discarded\": 0,\n      \"reopened\": 0,\n      \"rerun\": 0,\n      \"edited_before_publish\": 0,\n      \"cost_usd\": 0.0,\n      \"avg_analysis_ms\": 0\n    }\n  },\n  \"sessions\": {\n    \"asking_prompts\": 0,\n    \"turns\": 0,\n    \"by_tool\": {}\n  },\n  \"memory\": {\n    \"accepted\": 0,\n    \"accepted_edited\": 0,\n    \"discarded\": 0\n  },\n  \"ui_actions\": {},\n  \"errors\": {\n    \"/api/items/2/task\": 1,\n    \"/api/items/3/task\": 1,\n    \"/api/items/3/session\": 1,\n    \"/api/items/6/unpark\": 1,\n    \"/api/items/4/done\": 1,\n    \"/api/items/5/park\": 1,\n    \"/api/items/2/rerun\": 1,\n    \"/api/items/1/rerun\": 1\n  },\n  \"signals\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: days must be a number from 1 to 365\n"
+  },
+  {
+    "serve_exit": 0
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"todo\": [\n    {\n      \"id\": 1,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Write the API docs\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 6,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Later\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\"\n    }\n  ],\n  \"review\": [\n    {\n      \"id\": 2,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Fix the login form that fails on every second try\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"beta\",\n      \"project_name\": \"Beta\",\n      \"waiting_for\": \"Claude is waiting for your input\"\n    },\n    {\n      \"id\": 3,\n      \"kind\": \"pr\",\n      \"source_key\": \"acme/api#7\",\n      \"title\": \"Add retry\",\n      \"url\": \"https://github.com/acme/api/pull/7\",\n      \"author\": \"dev-b\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\",\n      \"pr_state\": \"open\"\n    }\n  ],\n  \"parked\": [\n    {\n      \"id\": 7,\n      \"kind\": \"issue\",\n      \"source_key\": \"acme/web#3\",\n      \"title\": \"Crash on start\",\n      \"url\": \"https://github.com/acme/web/issues/3\",\n      \"author\": \"dev-b\",\n      \"status\": \"parked\",\n      \"cost_usd\": 0.0,\n      \"error\": \"gh exited with 1: boom\",\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ],\n  \"done\": [\n    {\n      \"id\": 5,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Old idea\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"discarded\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 4,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Ship v2\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 8,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Finished long ago\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"todo\": [\n    {\n      \"id\": 1,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Write the API docs\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"backlog\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ],\n  \"review\": [\n    {\n      \"id\": 3,\n      \"kind\": \"pr\",\n      \"source_key\": \"acme/api#7\",\n      \"title\": \"Add retry\",\n      \"url\": \"https://github.com/acme/api/pull/7\",\n      \"author\": \"dev-b\",\n      \"status\": \"ready\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\",\n      \"pr_state\": \"open\"\n    }\n  ],\n  \"parked\": [\n    {\n      \"id\": 7,\n      \"kind\": \"issue\",\n      \"source_key\": \"acme/web#3\",\n      \"title\": \"Crash on start\",\n      \"url\": \"https://github.com/acme/web/issues/3\",\n      \"author\": \"dev-b\",\n      \"status\": \"parked\",\n      \"cost_usd\": 0.0,\n      \"error\": \"gh exited with 1: boom\",\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ],\n  \"done\": [\n    {\n      \"id\": 5,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Old idea\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"discarded\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 4,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Ship v2\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    },\n    {\n      \"id\": 8,\n      \"kind\": \"task\",\n      \"source_key\": \"task:<key>\",\n      \"title\": \"Finished long ago\",\n      \"url\": \"\",\n      \"author\": \"dev-a\",\n      \"status\": \"done\",\n      \"cost_usd\": 0.0,\n      \"error\": null,\n      \"created_at\": \"<ts>\",\n      \"updated_at\": \"<ts>\",\n      \"risk\": null,\n      \"project\": \"alpha\",\n      \"project_name\": \"Alpha\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "TODO · IN PROGRESS (2)\n  #1 Alpha · [Task] task:<key>  backlog    Write the API docs\n  #6 Beta · [Task] task:<key>  backlog    Later\n\nWAITING FOR YOU (2)\n  #2 Beta · [Task] task:<key>  ready      Fix the login form that fails on every second try\n  #3 Alpha · [PR] acme/api#7  ready      Add retry\n\nPARKED (1)\n  #7 Alpha · [Issue] acme/web#3  parked     Crash on start\n\nDONE (3)\n  #5 Alpha · [Task] task:<key>  discarded  Old idea\n  #4 Alpha · [Task] task:<key>  done       Ship v2\n  #8 Alpha · [Task] task:<key>  done       Finished long ago\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "<ts>  [parked  ] #6 Beta · Later: Parked\n<ts>  [done    ] #5 Alpha · Old idea: Discarded\n<ts>  [done    ] #4 Alpha · Ship v2: Marked done\n<ts>  [pr      ] #4 Alpha · Ship v2: PR #9 opened: Ship v2, café\n<ts>  [commit  ] #2 Beta · Fix the login form that fails on every second try: abc1234 Fix the login form\n<ts>  [start   ] #2 Beta · Fix the login form that fails on every second try: Session started\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "[\n  {\n    \"id\": 6,\n    \"item_id\": 6,\n    \"kind\": \"parked\",\n    \"summary\": \"Parked\",\n    \"detail\": {},\n    \"created_at\": \"<ts>\",\n    \"item_title\": \"Later\",\n    \"item_status\": \"backlog\",\n    \"project\": \"beta\",\n    \"project_name\": \"Beta\"\n  },\n  {\n    \"id\": 2,\n    \"item_id\": 2,\n    \"kind\": \"commit\",\n    \"summary\": \"abc1234 Fix the login form\",\n    \"detail\": {\n      \"sha\": \"abc1234\"\n    },\n    \"created_at\": \"<ts>\",\n    \"item_title\": \"Fix the login form that fails on every second try\",\n    \"item_status\": \"ready\",\n    \"project\": \"beta\",\n    \"project_name\": \"Beta\"\n  },\n  {\n    \"id\": 1,\n    \"item_id\": 2,\n    \"kind\": \"start\",\n    \"summary\": \"Session started\",\n    \"detail\": {},\n    \"created_at\": \"<ts>\",\n    \"item_title\": \"Fix the login form that fails on every second try\",\n    \"item_status\": \"ready\",\n    \"project\": \"beta\",\n    \"project_name\": \"Beta\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "# Bahia usage · Last 30 days (since <ts>)\nTotal events recorded: 13\n\n## Items by kind\n| Kind | Created | Analyzed | Sent/Done | Discarded | Edited | Cost |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| issue | 0 | 0 | 0 | 0 | 0 | $0.00 |\n| task | 0 | 0 | 1 | 1 | 0 | $0.00 |\n\n## Sessions\n- Asking pauses: 0 · Turns completed: 0\n## Memory\n- Accepted: 0 (edited: 0) · Discarded: 0\n\n## Errors\n- /api/items/2/task: 1\n- /api/items/3/task: 1\n- /api/items/3/session: 1\n- /api/items/6/unpark: 1\n- /api/items/4/done: 1\n- /api/items/5/park: 1\n- /api/items/2/rerun: 1\n- /api/items/1/rerun: 1\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\n  \"window_days\": 14,\n  \"since\": \"<ts>\",\n  \"total_events\": 13,\n  \"items_by_kind\": {\n    \"task\": {\n      \"created\": 0,\n      \"analyzed\": 0,\n      \"analysis_errors\": 0,\n      \"published\": 0,\n      \"drafted\": 0,\n      \"done\": 1,\n      \"discarded\": 1,\n      \"reopened\": 0,\n      \"rerun\": 0,\n      \"edited_before_publish\": 0,\n      \"cost_usd\": 0.0,\n      \"avg_analysis_ms\": 0\n    },\n    \"issue\": {\n      \"created\": 0,\n      \"analyzed\": 0,\n      \"analysis_errors\": 0,\n      \"published\": 0,\n      \"drafted\": 0,\n      \"done\": 0,\n      \"discarded\": 0,\n      \"reopened\": 0,\n      \"rerun\": 0,\n      \"edited_before_publish\": 0,\n      \"cost_usd\": 0.0,\n      \"avg_analysis_ms\": 0\n    }\n  },\n  \"sessions\": {\n    \"asking_prompts\": 0,\n    \"turns\": 0,\n    \"by_tool\": {}\n  },\n  \"memory\": {\n    \"accepted\": 0,\n    \"accepted_edited\": 0,\n    \"discarded\": 0\n  },\n  \"ui_actions\": {},\n  \"errors\": {\n    \"/api/items/2/task\": 1,\n    \"/api/items/3/task\": 1,\n    \"/api/items/3/session\": 1,\n    \"/api/items/6/unpark\": 1,\n    \"/api/items/4/done\": 1,\n    \"/api/items/5/park\": 1,\n    \"/api/items/2/rerun\": 1,\n    \"/api/items/1/rerun\": 1\n  },\n  \"signals\": []\n}\n",
+    "stderr": ""
+  }
+]

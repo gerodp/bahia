@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bahia-token" content="{{TOKEN}}">
+  <title>bahia · artifacts</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="artifacts-page">
+  <header class="topbar">
+    <h1><a href="/">bahia</a> · artifacts</h1>
+    <nav>
+      <a class="button" href="/">Back to the desk</a>
+      <a class="button" href="/memory">Memory</a>
+      <a class="button" href="/settings#artifacts">Settings</a>
+    </nav>
+  </header>
+  <div id="notice" role="status" hidden></div>
+  <main class="artifacts-layout">
+    <aside class="artifacts-sidebar" aria-label="Projects and folders">
+      <div class="nav-group">Projects</div>
+      <nav id="artifacts-projects" class="artifacts-nav"></nav>
+      <div class="artifacts-folders-head">
+        <div class="nav-group">Folders</div>
+        <button type="button" id="new-folder-btn" class="link-subtle" title="Create a subfolder in this project">+ New</button>
+      </div>
+      <form id="new-folder-form" class="new-folder-form" hidden>
+        <input type="text" id="new-folder-input" placeholder="e.g. architecture/auth" maxlength="200" required>
+        <div class="actions">
+          <button type="submit" class="primary">Create</button>
+          <button type="button" id="new-folder-cancel">Cancel</button>
+        </div>
+      </form>
+      <nav id="artifacts-folders" class="artifacts-tree" aria-label="Folder hierarchy"></nav>
+      <div class="artifacts-disk">
+        <div class="hint">Stored on disk:</div>
+        <code id="artifacts-dir-path"></code>
+        <div class="hint">Backup:</div>
+        <div id="artifacts-backup" class="artifacts-backup"></div>
+      </div>
+    </aside>
+    <section class="artifacts-list-pane" aria-label="Saved artifacts">
+      <div class="artifacts-list-head">
+        <input type="search" id="artifacts-search" placeholder="Filter by title, path or note…" aria-label="Filter artifacts">
+        <div id="artifacts-breadcrumb" class="artifacts-breadcrumb"></div>
+      </div>
+      <div id="artifacts-list" class="artifacts-cards"></div>
+    </section>
+    <section class="artifacts-preview-pane" id="artifacts-preview" aria-label="Artifact preview">
+      <p class="empty">Select a saved artifact to view it here.</p>
+    </section>
+  </main>
+  <script src="/static/projects.js"></script>
+  <script src="/static/artifacts.js"></script>
+</body>
+</html>

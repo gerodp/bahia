@@ -1,0 +1,106 @@
+{
+  "name": "slack-send-guard",
+  "steps": [
+    {
+      "kind": "file",
+      "path": "<tmp>/permits/expected.json",
+      "content": {
+        "tool": "mcp__claude_ai_Slack__slack_send_message",
+        "arguments": {
+          "channel_id": "C9",
+          "thread_ts": "1700.1",
+          "message": "Hello"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/missing.json"
+      ],
+      "stdin": {
+        "tool_name": "mcp__claude_ai_Slack__slack_send_message",
+        "tool_input": {
+          "channel_id": "C9",
+          "thread_ts": "1700.1",
+          "message": "Hello"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/expected.json"
+      ],
+      "stdin": {
+        "tool_name": "mcp__claude_ai_Slack__slack_send_message",
+        "tool_input": {
+          "channel_id": "C_GENERAL",
+          "thread_ts": "1700.1",
+          "message": "Hello"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/expected.json"
+      ],
+      "stdin": {
+        "tool_name": "mcp__other__send",
+        "tool_input": {
+          "channel_id": "C9",
+          "thread_ts": "1700.1",
+          "message": "Hello"
+        }
+      }
+    },
+    {
+      "kind": "dump",
+      "tables": {},
+      "files": {
+        "used": "<tmp>/permits/expected.json.used"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/expected.json"
+      ],
+      "stdin": {
+        "tool_name": "mcp__claude_ai_Slack__slack_send_message",
+        "tool_input": {
+          "channel_id": "C9",
+          "thread_ts": "1700.1",
+          "message": "Hello"
+        }
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "slack-send-guard",
+        "<tmp>/permits/expected.json"
+      ],
+      "stdin": {
+        "tool_name": "mcp__claude_ai_Slack__slack_send_message",
+        "tool_input": {
+          "channel_id": "C9",
+          "thread_ts": "1700.1",
+          "message": "Hello"
+        }
+      }
+    },
+    {
+      "kind": "dump",
+      "tables": {},
+      "files": {
+        "used": "<tmp>/permits/expected.json.used"
+      }
+    }
+  ]
+}

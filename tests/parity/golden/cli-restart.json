@@ -1,0 +1,17 @@
+[
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no desk to restart here (one started before this command existed has to be stopped by hand once)\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "Restarting the desk. Its sessions come back with it; its log is <tmp>/xdg/data/bahia/bahia.log\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no desk to restart here (one started before this command existed has to be stopped by hand once)\n"
+  }
+]

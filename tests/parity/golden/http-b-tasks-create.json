@@ -1,0 +1,922 @@
+[
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task needs a title of at most 200 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "body must be a JSON object"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task needs a title of at most 200 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task needs a title of at most 200 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a task needs a title of at most 200 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "the description must be text of at most 20000 characters"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name, or none"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name, or none"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name, or none"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such project"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "local_repo must be one of the project's local repositories, without repo"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "local_repo must be one of the project's local repositories, without repo"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "base must be a branch of the local repository"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "base must be a branch of the local repository"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "tool must be one of claude, antigravity"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "skill must be a valid skill name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "skill must be a valid skill name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "untrusted must be true or false"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "backlog must be true or false"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "cannot start from nope of <tmp>/dev-a: git exited with 1: "
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 1,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "Draft the notes",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 2,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "Local work",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "In dev-a",
+        "project": "alpha",
+        "local_repo": "<tmp>/dev-a",
+        "base": "feature"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 3,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "Local later",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "",
+        "project": "alpha",
+        "local_repo": "<tmp>/dev-a",
+        "base": null
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 4,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "From another app",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "Untrusted text",
+        "project": "beta",
+        "idle": true,
+        "untrusted": true,
+        "tool": "antigravity",
+        "skill": "review-code"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 5,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "Repo task",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": "acme/web",
+        "description": "",
+        "project": "alpha"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 6,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "Repo in a folder",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "",
+        "project": "alpha",
+        "skill": "review-code",
+        "local_repo": "<tmp>/dev-a",
+        "base": null
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [
+        {
+          "id": 1,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "Draft the notes",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 2,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "Local work",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 3,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "Local later",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 4,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "From another app",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "beta",
+          "project_name": "Beta"
+        },
+        {
+          "id": 5,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "Repo task",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        },
+        {
+          "id": 6,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "Repo in a folder",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "alpha",
+          "project_name": "Alpha"
+        }
+      ],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "todo": [
+        {
+          "id": 4,
+          "kind": "task",
+          "source_key": "task:<key>",
+          "title": "From another app",
+          "url": "",
+          "author": "dev-a",
+          "status": "backlog",
+          "cost_usd": 0.0,
+          "error": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "risk": null,
+          "project": "beta",
+          "project_name": "Beta"
+        }
+      ],
+      "review": [],
+      "parked": []
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "id": 4,
+      "kind": "task",
+      "source_key": "task:<key>",
+      "version": "1",
+      "title": "From another app",
+      "url": "",
+      "author": "dev-a",
+      "status": "backlog",
+      "meta": {
+        "repo": null,
+        "description": "Untrusted text",
+        "project": "beta",
+        "idle": true,
+        "untrusted": true,
+        "tool": "antigravity",
+        "skill": "review-code"
+      },
+      "result": null,
+      "draft": null,
+      "session_id": null,
+      "cwd": null,
+      "cost_usd": 0.0,
+      "error": null,
+      "publish_info": null,
+      "created_at": "<ts>",
+      "updated_at": "<ts>",
+      "sessions": [],
+      "terminal_open": false,
+      "artifacts": [],
+      "artifact_times": {},
+      "saved_artifacts": {},
+      "project": "beta"
+    }
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "task:<key>",
+          "1",
+          "Draft the notes",
+          "",
+          "dev-a",
+          "backlog",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\"}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          2,
+          "task",
+          "task:<key>",
+          "1",
+          "Local work",
+          "",
+          "dev-a",
+          "backlog",
+          "{\"repo\": null, \"description\": \"In dev-a\", \"project\": \"alpha\", \"local_repo\": \"<tmp>/dev-a\", \"base\": \"feature\"}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          3,
+          "task",
+          "task:<key>",
+          "1",
+          "Local later",
+          "",
+          "dev-a",
+          "backlog",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\", \"local_repo\": \"<tmp>/dev-a\", \"base\": null}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          4,
+          "task",
+          "task:<key>",
+          "1",
+          "From another app",
+          "",
+          "dev-a",
+          "backlog",
+          "{\"repo\": null, \"description\": \"Untrusted text\", \"project\": \"beta\", \"idle\": true, \"untrusted\": true, \"tool\": \"antigravity\", \"skill\": \"review-code\"}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          5,
+          "task",
+          "task:<key>",
+          "1",
+          "Repo task",
+          "",
+          "dev-a",
+          "backlog",
+          "{\"repo\": \"acme/web\", \"description\": \"\", \"project\": \"alpha\"}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ],
+        [
+          6,
+          "task",
+          "task:<key>",
+          "1",
+          "Repo in a folder",
+          "",
+          "dev-a",
+          "backlog",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"alpha\", \"skill\": \"review-code\", \"local_repo\": \"<tmp>/dev-a\", \"base\": null}",
+          null,
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          null,
+          "<ts>",
+          "<ts>"
+        ]
+      ],
+      "sessions": [],
+      "state": [
+        [
+          "sessions.open",
+          "[]"
+        ],
+        [
+          "task.skill_counts",
+          "{\"review-code\": 2}"
+        ]
+      ],
+      "usage": [
+        [
+          "item.created",
+          "task",
+          "alpha",
+          "claude",
+          1,
+          null,
+          null,
+          "{}"
+        ],
+        [
+          "item.created",
+          "task",
+          "alpha",
+          "claude",
+          2,
+          null,
+          null,
+          "{}"
+        ],
+        [
+          "item.created",
+          "task",
+          "alpha",
+          "claude",
+          3,
+          null,
+          null,
+          "{}"
+        ],
+        [
+          "item.created",
+          "task",
+          "beta",
+          "antigravity",
+          4,
+          null,
+          null,
+          "{\"skill\": \"review-code\"}"
+        ],
+        [
+          "item.created",
+          "task",
+          "alpha",
+          "claude",
+          5,
+          null,
+          null,
+          "{}"
+        ],
+        [
+          "item.created",
+          "task",
+          "alpha",
+          "claude",
+          6,
+          null,
+          null,
+          "{\"skill\": \"review-code\"}"
+        ]
+      ]
+    },
+    "files": {
+      "config": {
+        "mode": "644",
+        "content": "{\"projects\":[{\"id\":\"alpha\",\"name\":\"Alpha\",\"repos\":[\"acme/api\"],\"local_repos\":[\"<tmp>/dev-a\"],\"slack_servers\":[],\"color\":\"teal\"},{\"id\":\"beta\",\"name\":\"Beta\",\"repos\":[\"acme/web\"],\"local_repos\":[\"<tmp>/dev-b\"],\"slack_servers\":[],\"color\":\"pink\"}]}"
+      }
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]

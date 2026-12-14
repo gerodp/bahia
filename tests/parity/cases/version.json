@@ -1,0 +1,12 @@
+{
+  "name": "version",
+  "deviation": 4,
+  "steps": [
+    {
+      "kind": "cli",
+      "argv": [
+        "--version"
+      ]
+    }
+  ]
+}

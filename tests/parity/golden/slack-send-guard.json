@@ -1,0 +1,42 @@
+[
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"missing or unreadable Slack send permit\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Slack send arguments do not match the approved draft verbatim\"}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"unexpected tool call during Slack send\"}}\n",
+    "stderr": ""
+  },
+  {
+    "tables": {},
+    "files": {
+      "used": null
+    }
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Slack send tool may only be called once\"}}\n",
+    "stderr": ""
+  },
+  {
+    "tables": {},
+    "files": {
+      "used": {
+        "mode": "600",
+        "content": ""
+      }
+    }
+  }
+]

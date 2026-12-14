@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "permalink",
+    "message_ts",
+    "error"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "permalink": {
+      "type": "string"
+    },
+    "message_ts": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    }
+  }
+}

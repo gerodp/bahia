@@ -1,0 +1,62 @@
+[
+  {
+    "exit": 0,
+    "stdout": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"no running desk: start it with `bahia serve` (or restart one started before `bahia mcp` existed)\"}], \"isError\": true}}\n{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"list_projects\", \"title\": \"List projects\", \"description\": \"The desk's open projects, as a JSON list of {id, name}. Use an id as create_task's project.\", \"inputSchema\": {\"type\": \"object\", \"additionalProperties\": false}}, {\"name\": \"create_task\", \"title\": \"Create a task\", \"description\": \"Create a task in one of the desk's projects, in the project's default repository. The task is not started: its coding session waits for the person, who reads the description on the desk and decides what to do with it. With session false it gets no session at all: it waits in the backlog until the person starts it. Write the description for that person, in Markdown, and quote text that comes from someone else (an email, a message) as a quote.\", \"inputSchema\": {\"type\": \"object\", \"properties\": {\"title\": {\"type\": \"string\", \"description\": \"What to do, in at most 200 characters.\"}, \"description\": {\"type\": \"string\", \"description\": \"Markdown, at most 20000 characters. May be empty.\"}, \"project\": {\"type\": \"string\", \"description\": \"The project's id, from list_projects.\"}, \"session\": {\"type\": \"boolean\", \"description\": \"true (the default): the task gets its checkout and an agent session, which waits for the person. false: neither yet; the task waits in the backlog (TODO) for the person to start it.\"}}, \"required\": [\"title\", \"description\", \"project\"], \"additionalProperties\": false}}]}}\n{\"jsonrpc\": \"2.0\", \"id\": \"three\", \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"alpha\\\", \\\"name\\\": \\\"Alpha\\\"}, {\\\"id\\\": \\\"gamma\\\", \\\"name\\\": \\\"Gamma, caf\\\\u00e9\\\"}]\"}]}}\n{\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"alpha\\\", \\\"name\\\": \\\"Alpha\\\"}, {\\\"id\\\": \\\"gamma\\\", \\\"name\\\": \\\"Gamma, caf\\\\u00e9\\\"}]\"}]}}\n{\"jsonrpc\": \"2.0\", \"id\": 5, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Created task #1 in Alpha, in its backlog, with no session: the person starts it.\"}]}}\n{\"jsonrpc\": \"2.0\", \"id\": 6, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"title must be text\"}], \"isError\": true}}\n{\"jsonrpc\": \"2.0\", \"id\": 7, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"session must be true or false\"}], \"isError\": true}}\n{\"jsonrpc\": \"2.0\", \"id\": 8, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"no such project: beta\"}], \"isError\": true}}\n{\"jsonrpc\": \"2.0\", \"id\": 9, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"a task needs a title of at most 200 characters\"}], \"isError\": true}}\n{\"jsonrpc\": \"2.0\", \"id\": 10, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Created task #2 in Gamma, caf\\u00e9, in its backlog, with no session: the person starts it.\"}]}}\n{\"jsonrpc\": \"2.0\", \"id\": 11, \"error\": {\"code\": -32602, \"message\": \"Unknown tool: nope\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 12, \"error\": {\"code\": -32602, \"message\": \"Unknown tool: None\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 13, \"error\": {\"code\": -32602, \"message\": \"arguments must be an object\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 14, \"result\": {}}\n{\"jsonrpc\": \"2.0\", \"id\": 15, \"error\": {\"code\": -32601, \"message\": \"Method not found: foo/bar\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 16, \"error\": {\"code\": -32602, \"message\": \"params must be an object\"}}\n{\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32700, \"message\": \"not JSON\"}}\n{\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32600, \"message\": \"not a request\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 17, \"error\": {\"code\": -32600, \"message\": \"not a request\"}}\n{\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32600, \"message\": \"not a request\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 18, \"error\": {\"code\": -32022, \"message\": \"Unsupported protocol version\", \"data\": {\"supported\": [\"2026-07-28\"], \"requested\": \"1999-01-01\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": null, \"result\": {}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"alpha\\\", \\\"name\\\": \\\"Alpha\\\"}, {\\\"id\\\": \\\"gamma\\\", \\\"name\\\": \\\"Gamma, caf\\\\u00e9\\\"}]\"}]}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"missing or wrong token\"}], \"isError\": true}}\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "# Bahia usage · Last 14 days (since <ts>)\nTotal events recorded: 2\n\n## Items by kind\n| Kind | Created | Analyzed | Sent/Done | Discarded | Edited | Cost |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| task | 2 | 0 | 0 | 0 | 0 | $0.00 |\n\n## Sessions\n- Asking pauses: 0 · Turns completed: 0 · Tools: {'claude': 2}\n## Memory\n- Accepted: 0 (edited: 0) · Discarded: 0\n",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "Answer the mail",
+          "dev-a",
+          "backlog",
+          "{\"repo\": \"acme/api\", \"description\": \"> Can you look at the login?\", \"project\": \"alpha\", \"idle\": true, \"untrusted\": true}",
+          null,
+          null
+        ],
+        [
+          2,
+          "task",
+          "No repository",
+          "dev-a",
+          "backlog",
+          "{\"repo\": null, \"description\": \"\", \"project\": \"gamma\", \"idle\": true, \"untrusted\": true}",
+          null,
+          null
+        ]
+      ]
+    },
+    "files": {}
+  },
+  {
+    "serve_exit": 0
+  },
+  {
+    "exit": 0,
+    "stdout": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"no running desk: start it with `bahia serve` (or restart one started before `bahia mcp` existed)\"}], \"isError\": true}}\n",
+    "stderr": ""
+  }
+]

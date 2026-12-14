@@ -1,0 +1,335 @@
+[
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "ready",
+          "{\"waiting_for\": \"Which branch?\"}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "seen:item-1.2",
+          "<ts>"
+        ],
+        [
+          "session:item-1.2",
+          "waiting"
+        ]
+      ],
+      "task_events": [
+        [
+          1,
+          1,
+          "turn",
+          "Antigravity · continue: Which branch?",
+          "{}",
+          "<ts>"
+        ]
+      ],
+      "usage_events": [
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "ready",
+          "{\"waiting_for\": \"Claude needs your permission to use Bash\"}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "active:item-1",
+          "<ns>"
+        ],
+        [
+          "asking:item-1.3",
+          "1"
+        ],
+        [
+          "seen:item-1",
+          "<ts>"
+        ],
+        [
+          "seen:item-1.2",
+          "<ts>"
+        ],
+        [
+          "seen:item-1.3",
+          "<ts>"
+        ],
+        [
+          "session:item-1",
+          "waiting"
+        ],
+        [
+          "session:item-1.2",
+          "waiting"
+        ],
+        [
+          "session:item-1.3",
+          "waiting"
+        ]
+      ],
+      "task_events": [
+        [
+          1,
+          1,
+          "turn",
+          "Antigravity · continue: Which branch?",
+          "{}",
+          "<ts>"
+        ],
+        [
+          2,
+          1,
+          "asking",
+          "Claude · review: Claude needs your permission to use Bash",
+          "{\"tool\": \"permission_prompt\"}",
+          "<ts>"
+        ],
+        [
+          3,
+          1,
+          "turn",
+          "Done.",
+          "{}",
+          "<ts>"
+        ]
+      ],
+      "usage_events": [
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"Notification\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tables": {
+      "items": [
+        [
+          1,
+          "task",
+          "analyzing",
+          "{\"activity\": \"Searching fn main\"}",
+          "<ts>"
+        ]
+      ],
+      "state": [
+        [
+          "active:item-1",
+          "<ns>"
+        ],
+        [
+          "active:item-1.2",
+          "<ns>"
+        ],
+        [
+          "active:item-1.3",
+          "<ns>"
+        ],
+        [
+          "active:item-1.4",
+          "<ns>"
+        ],
+        [
+          "active:item-1.9",
+          "<ns>"
+        ],
+        [
+          "seen:item-1",
+          "<ts>"
+        ],
+        [
+          "seen:item-1.2",
+          "<ts>"
+        ],
+        [
+          "seen:item-1.3",
+          "<ts>"
+        ],
+        [
+          "seen:item-1.4",
+          "<ts>"
+        ],
+        [
+          "seen:item-1.9",
+          "<ts>"
+        ],
+        [
+          "session:item-1",
+          "waiting"
+        ],
+        [
+          "session:item-1.2",
+          "working"
+        ],
+        [
+          "session:item-1.3",
+          "working"
+        ],
+        [
+          "session:item-1.4",
+          "working"
+        ],
+        [
+          "session:item-1.9",
+          "working"
+        ]
+      ],
+      "task_events": [
+        [
+          1,
+          1,
+          "turn",
+          "Antigravity · continue: Which branch?",
+          "{}",
+          "<ts>"
+        ],
+        [
+          2,
+          1,
+          "asking",
+          "Claude · review: Claude needs your permission to use Bash",
+          "{\"tool\": \"permission_prompt\"}",
+          "<ts>"
+        ],
+        [
+          3,
+          1,
+          "turn",
+          "Done.",
+          "{}",
+          "<ts>"
+        ]
+      ],
+      "usage_events": [
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": true, \"hook\": \"Notification\"}"
+        ],
+        [
+          "<ts>",
+          "session.state_change",
+          "task",
+          null,
+          "claude",
+          1,
+          null,
+          null,
+          "{\"state\": \"waiting\", \"asking\": false, \"hook\": \"Stop\"}"
+        ]
+      ]
+    },
+    "files": {}
+  }
+]

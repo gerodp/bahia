@@ -1,0 +1,55 @@
+{
+  "name": "task-state",
+  "steps": [
+    {
+      "kind": "sql",
+      "sql": [
+        "INSERT INTO items (id, kind, source_key, version, title, url, author, status, meta, session_id, created_at, updated_at) VALUES (1, 'task', 'task:parity', '1', 'Parity task', '', 'dev-a', 'analyzing', '{}', 's-1', '2026-12-01T09:00:00+00:00', '2026-12-01T09:00:00+00:00')"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task-state",
+        "1",
+        "waiting"
+      ]
+    },
+    {
+      "kind": "dump",
+      "tables": {
+        "items": "SELECT id, kind, status, meta, updated_at FROM items ORDER BY id"
+      }
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task-state",
+        "1",
+        "working"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task-state",
+        "99",
+        "working"
+      ]
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "task-state",
+        "+1",
+        "waiting"
+      ]
+    },
+    {
+      "kind": "dump",
+      "tables": {
+        "items": "SELECT id, kind, status, meta, updated_at FROM items ORDER BY id"
+      }
+    }
+  ]
+}

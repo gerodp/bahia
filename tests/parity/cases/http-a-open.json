@@ -1,0 +1,25 @@
+{
+  "name": "http-a-open",
+  "platforms": ["macos"],
+  "steps": [
+    {"kind": "fake", "program": "osascript", "rules": [{"match": "-e*", "stdout": "<tmp>/dev-b/\n"}, {"match": "*"}]},
+    {"kind": "fake", "program": "open", "rules": [{"match": "*"}]},
+    {"kind": "serve_start"},
+    {"kind": "http", "path": "/api/folder"},
+    {"kind": "http", "method": "POST", "path": "/api/open", "body": {"url": "https://example.com/docs?q=1#top"}},
+    {"kind": "http", "method": "POST", "path": "/api/open", "body": {"url": "http://127.0.0.1:9/x"}},
+    {"kind": "http", "method": "POST", "path": "/api/folder", "body": {}},
+    {"kind": "http", "method": "POST", "path": "/api/folder", "body": {"ignored": true}},
+    {"kind": "fake", "program": "osascript", "rules": [{"match": "-e*", "stdout": "/\n"}, {"match": "*", "exit": 1}]},
+    {"kind": "fake", "program": "open", "rules": [{"match": "*", "exit": 1}]},
+    {"kind": "http", "method": "POST", "path": "/api/open", "body": {"url": "https://example.com/docs"}},
+    {"kind": "http", "method": "POST", "path": "/api/folder", "body": {}},
+    {"kind": "fake", "program": "osascript", "rules": [{"match": "-e*", "exit": 1}]},
+    {"kind": "http", "method": "POST", "path": "/api/folder", "body": {}},
+    {"kind": "fake", "program": "osascript", "rules": [{"match": "-e*", "stdout": "   \n"}]},
+    {"kind": "http", "method": "POST", "path": "/api/folder", "body": {}},
+    {"kind": "http", "method": "POST", "path": "/api/folder", "body": {}, "token": false},
+    {"kind": "http", "path": "/api/usage/summary"},
+    {"kind": "serve_stop"}
+  ]
+}

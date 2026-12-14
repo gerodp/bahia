@@ -1,0 +1,298 @@
+{
+  "name": "http-c-skills",
+  "steps": [
+    {
+      "kind": "serve_start"
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {}
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": " \n "
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "Hello ${nope}."
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "It costs $5."
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "One line.\nTwo: ${me}\nThree $ alone"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/work_on_task",
+      "body": {
+        "text": "${title} for ${me} in ${where}, not ${repo}"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "first\n$5 at the start"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "a\u2028b $5"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "a\r\nb\rc $5"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "x\fy\u001ez\u0085w $5"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "$Me"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "$caf\u00e9"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "${me}$"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "$5 then ${nope}"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "${nope} then $5"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "${ me }"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "$me and $title"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/issue_reply",
+      "body": {
+        "text": "${title}"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/nosuch",
+      "body": {
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "x",
+        "project": "nope"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "x",
+        "project": 5
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/nosuch",
+      "body": {
+        "text": "x",
+        "project": "nope"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/Finalize",
+      "body": {
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize/other",
+      "body": {
+        "text": "x"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "x"
+      },
+      "token": false
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "${me} wraps up; it costs $$5, caf\u00e9.\n"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize",
+      "body": {
+        "text": "${me} wraps up Alpha's.\n",
+        "project": "alpha"
+      }
+    },
+    {
+      "kind": "dump",
+      "files": {
+        "skills_dir": "<tmp>/skills",
+        "global": "<tmp>/skills/finalize.md",
+        "alpha_dir": "<tmp>/skills/alpha",
+        "alpha": "<tmp>/skills/alpha/finalize.md"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize/reset",
+      "body": {
+        "project": "nope"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/nosuch/reset",
+      "body": {}
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize/reset",
+      "body": {
+        "project": "alpha"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize/reset",
+      "body": {
+        "project": "alpha",
+        "text": "ignored"
+      }
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize/reset",
+      "body": {}
+    },
+    {
+      "kind": "http",
+      "method": "POST",
+      "path": "/api/skills/finalize/reset",
+      "body": {}
+    },
+    {
+      "kind": "dump",
+      "files": {
+        "global": "<tmp>/skills/finalize.md",
+        "alpha_dir": "<tmp>/skills/alpha",
+        "alpha": "<tmp>/skills/alpha/finalize.md"
+      }
+    },
+    {
+      "kind": "serve_stop"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "cli-mcp-server-info",
+  "deviation": 4,
+  "steps": [
+    {
+      "kind": "serve_start"
+    },
+    {
+      "kind": "cli",
+      "argv": [
+        "mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-06-18\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"t\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2023-01-01\"}}\n{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"initialize\"}\n{\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"server/discover\", \"params\": {\"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 5, \"method\": \"server/discover\"}\n{\"jsonrpc\": \"2.0\", \"id\": 6, \"method\": \"tools/call\", \"params\": {\"name\": \"list_projects\", \"arguments\": {}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"ping\", \"params\": {\"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\"}}}\n"
+    },
+    {
+      "kind": "serve_stop"
+    }
+  ]
+}

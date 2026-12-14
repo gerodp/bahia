@@ -1,0 +1,59 @@
+{
+  "name": "http-a-mcp",
+  "steps": [
+    {
+      "kind": "file",
+      "path": "<tmp>/config.json",
+      "content": {
+        "projects": [
+          {"id": "alpha", "name": "Alpha", "repos": ["acme/api"], "local_repos": ["<tmp>/dev-a"], "slack_servers": [], "color": "teal"},
+          {"id": "beta", "name": "Beta", "repos": ["acme/web"], "slack_servers": [], "color": "pink", "closed": true}
+        ],
+        "mcp": {"http": true}
+      }
+    },
+    {"kind": "serve_start"},
+    {"kind": "http", "path": "/mcp"},
+    {"kind": "http", "path": "/mcp?stream=1"},
+    {"kind": "http", "path": "/mcp", "headers": {"Host": "evil.example:80"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 1, "method": "ping"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "body": {"jsonrpc": "2.0", "id": 1, "method": "ping"}, "headers": {"X-Bahia-Token": "wrong"}},
+    {"kind": "http", "method": "POST", "path": "/mcp?x=1", "token": false, "body": {"jsonrpc": "2.0", "id": "a", "method": "tools/list"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 2, "method": "server/discover"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": "{bad"},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": ""},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": [1]},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"id": 5}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"id": 6, "method": 7}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 7, "method": "ping", "params": [1]}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 8, "method": "nope"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 9, "method": "nope", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}}}, "headers": {"MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "nope"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 10, "method": "nope", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 11, "method": "ping"}, "headers": {"MCP-Protocol-Version": "2026-07-28"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 12, "method": "ping"}, "headers": {"MCP-Protocol-Version": "1999-01-01"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 13, "method": "ping"}, "headers": {"MCP-Protocol-Version": "2025-06-18"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 14, "method": "ping", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2020-01-01"}}}, "headers": {"MCP-Protocol-Version": "2020-01-01", "Mcp-Method": "ping"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 15, "method": "tools/call", "params": {"name": "list_projects", "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}}}, "headers": {"MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "tools/call", "Mcp-Name": "create_task"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": "{bad", "headers": {"Origin": "http://evil.example"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 16, "method": "ping"}, "headers": {"Origin": "null"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 17, "method": "ping"}, "headers": {"Origin": "http://localhost:<port>"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 18, "method": "ping"}, "headers": {"Origin": "http://127.0.0.1:<port>"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 19, "method": "ping"}, "headers": {"Host": "evil.example:80"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": "{}", "headers": {"Content-Length": "1000001"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": "{}", "headers": {"Content-Length": "x"}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 20, "method": "tools/call", "params": {"name": "list_projects"}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 21, "method": "tools/call", "params": {"name": "create_task", "arguments": {"title": "From mail", "description": "> Please look at the *login* page.", "project": "alpha", "session": false}}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 22, "method": "tools/call", "params": {"name": "create_task", "arguments": {"title": "Closed one", "description": "", "project": "beta", "session": false}}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 23, "method": "tools/call", "params": {"name": "create_task", "arguments": {"title": 5, "description": "", "project": "alpha"}}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 24, "method": "tools/call", "params": {"name": "create_task", "arguments": {"title": "x", "description": "", "project": "alpha", "session": "no"}}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 25, "method": "tools/call", "params": {"name": "create_task", "arguments": {"title": "   ", "description": "", "project": "alpha", "session": false}}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 26, "method": "tools/call", "params": {"name": "drop_tables"}}},
+    {"kind": "http", "method": "POST", "path": "/mcp", "token": false, "body": {"jsonrpc": "2.0", "id": 27, "method": "tools/call", "params": {"name": "list_projects", "arguments": [1]}}},
+    {"kind": "http", "path": "/api/board"},
+    {
+      "kind": "dump",
+      "tables": {"items": "SELECT id, kind, title, author, status, meta FROM items ORDER BY id"}
+    },
+    {"kind": "serve_stop"}
+  ]
+}

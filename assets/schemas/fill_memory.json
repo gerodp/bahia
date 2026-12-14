@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repo_notes",
+    "general_notes",
+    "injection_suspected",
+    "injection_note"
+  ],
+  "properties": {
+    "repo_notes": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section",
+          "note"
+        ],
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "Architecture",
+              "Conventions",
+              "Decisions",
+              "People",
+              "Workflow"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      }
+    },
+    "general_notes": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "maxLength": 400
+      }
+    },
+    "injection_suspected": {
+      "type": "boolean"
+    },
+    "injection_note": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,1058 @@
+[
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": "a1b2c3d4e5f6",
+        "scope": "repo",
+        "key": "acme/api",
+        "name": "Alpha",
+        "origin": "2026-12-01 · [PR #7](https://github.com/acme/api/pull/7)",
+        "text": "Prefer small commits."
+      },
+      {
+        "id": "0123456789ab",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-01 · Issue #3",
+        "text": "Keep replies short."
+      },
+      {
+        "id": "fedcba987654",
+        "scope": "project",
+        "key": "alpha",
+        "name": "Alpha",
+        "origin": "2026-12-02 · Task",
+        "text": "Run the tests first."
+      },
+      {
+        "id": "bbbbbbbbbbbb",
+        "scope": "project",
+        "key": "beta",
+        "name": "Beta",
+        "origin": "2026-12-02 · Slack",
+        "text": "Ask dev-b about deploys."
+      },
+      {
+        "id": "cccccccccccc",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-03 · Issue #4",
+        "text": "Never guess."
+      },
+      {
+        "id": "dddddddddddd",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-04 · Issue #5",
+        "text": "Odd spaces."
+      },
+      {
+        "id": "eeeeeeeeeeee",
+        "scope": "repo",
+        "key": "acme/web",
+        "name": "Beta",
+        "origin": "2026-12-04 · PR #8",
+        "text": "Long one."
+      }
+    ]
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "text must be a string"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "text must be a string"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'nope' and None"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope None and None"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'repo' and 'acme/..'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'repo' and None"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and 'Bad Id'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and 7"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such local repository in the projects"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such local repository in the projects"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'repo' and \"it's/x\""
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and True"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and [1, 'a', None]"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and {'k': 'v'}"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and 1.5"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and 1e+100"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and 2.0"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and 'a\\u200bbé\\n'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'project' and 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no memory for scope 'Ü' and None"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "scope": "repo",
+      "provider": "bahia",
+      "repo": "acme/api\n",
+      "project": null,
+      "text": "x"
+    }
+  },
+  {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "missing or wrong token"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "scope": "general",
+      "provider": "bahia",
+      "repo": null,
+      "project": null,
+      "text": "# General\n\nBe brief.\n"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "scope": "project",
+      "provider": "bahia",
+      "repo": null,
+      "project": "alpha",
+      "text": "# Alpha\n\nSmall steps, café.\n"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "scope": "repo",
+      "provider": "bahia",
+      "repo": "acme/web",
+      "project": null,
+      "text": "# acme/web\n\nOld notes.\n"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "scope": "repo",
+      "provider": "bahia",
+      "repo": "acme/web",
+      "project": null,
+      "text": ""
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "scope": "claude_repo",
+      "provider": "claude",
+      "local_repo": "/parity-absent/dev-a",
+      "text": "Use uv.\n"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "action must be accept, discard or discard_all, with the note's id"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "action must be accept, discard or discard_all, with the note's id"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "action must be accept, discard or discard_all, with the note's id"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such proposed note"
+    }
+  },
+  {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "no such proposed note"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "a note needs some text"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": "0123456789ab",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-01 · Issue #3",
+        "text": "Keep replies short."
+      },
+      {
+        "id": "fedcba987654",
+        "scope": "project",
+        "key": "alpha",
+        "name": "Alpha",
+        "origin": "2026-12-02 · Task",
+        "text": "Run the tests first."
+      },
+      {
+        "id": "bbbbbbbbbbbb",
+        "scope": "project",
+        "key": "beta",
+        "name": "Beta",
+        "origin": "2026-12-02 · Slack",
+        "text": "Ask dev-b about deploys."
+      },
+      {
+        "id": "cccccccccccc",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-03 · Issue #4",
+        "text": "Never guess."
+      },
+      {
+        "id": "dddddddddddd",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-04 · Issue #5",
+        "text": "Odd spaces."
+      },
+      {
+        "id": "eeeeeeeeeeee",
+        "scope": "repo",
+        "key": "acme/web",
+        "name": "Beta",
+        "origin": "2026-12-04 · PR #8",
+        "text": "Long one."
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": "fedcba987654",
+        "scope": "project",
+        "key": "alpha",
+        "name": "Alpha",
+        "origin": "2026-12-02 · Task",
+        "text": "Run the tests first."
+      },
+      {
+        "id": "bbbbbbbbbbbb",
+        "scope": "project",
+        "key": "beta",
+        "name": "Beta",
+        "origin": "2026-12-02 · Slack",
+        "text": "Ask dev-b about deploys."
+      },
+      {
+        "id": "cccccccccccc",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-03 · Issue #4",
+        "text": "Never guess."
+      },
+      {
+        "id": "dddddddddddd",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-04 · Issue #5",
+        "text": "Odd spaces."
+      },
+      {
+        "id": "eeeeeeeeeeee",
+        "scope": "repo",
+        "key": "acme/web",
+        "name": "Beta",
+        "origin": "2026-12-04 · PR #8",
+        "text": "Long one."
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": "bbbbbbbbbbbb",
+        "scope": "project",
+        "key": "beta",
+        "name": "Beta",
+        "origin": "2026-12-02 · Slack",
+        "text": "Ask dev-b about deploys."
+      },
+      {
+        "id": "cccccccccccc",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-03 · Issue #4",
+        "text": "Never guess."
+      },
+      {
+        "id": "dddddddddddd",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-04 · Issue #5",
+        "text": "Odd spaces."
+      },
+      {
+        "id": "eeeeeeeeeeee",
+        "scope": "repo",
+        "key": "acme/web",
+        "name": "Beta",
+        "origin": "2026-12-04 · PR #8",
+        "text": "Long one."
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": "cccccccccccc",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-03 · Issue #4",
+        "text": "Never guess."
+      },
+      {
+        "id": "dddddddddddd",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-04 · Issue #5",
+        "text": "Odd spaces."
+      },
+      {
+        "id": "eeeeeeeeeeee",
+        "scope": "repo",
+        "key": "acme/web",
+        "name": "Beta",
+        "origin": "2026-12-04 · PR #8",
+        "text": "Long one."
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": "cccccccccccc",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-03 · Issue #4",
+        "text": "Never guess."
+      },
+      {
+        "id": "eeeeeeeeeeee",
+        "scope": "repo",
+        "key": "acme/web",
+        "name": "Beta",
+        "origin": "2026-12-04 · PR #8",
+        "text": "Long one."
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "id": "cccccccccccc",
+        "scope": "general",
+        "key": null,
+        "name": "",
+        "origin": "2026-12-03 · Issue #4",
+        "text": "Never guess."
+      }
+    ]
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": []
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": []
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": []
+  },
+  {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": [
+      {
+        "scope": "general",
+        "provider": "bahia",
+        "project": null,
+        "repo": null,
+        "text": "# General\n\nBe brief.\n- 2026-12-01 · Issue #3 · Keep replies short and kind.\n- 2026-12-04 · Issue #5 · a b c d e\n"
+      },
+      {
+        "scope": "project",
+        "provider": "bahia",
+        "project": "alpha",
+        "name": "Alpha",
+        "repo": null,
+        "text": "# Alpha\n\nSmall steps, café.\n"
+      },
+      {
+        "scope": "project",
+        "provider": "bahia",
+        "project": "beta",
+        "name": "Beta",
+        "repo": null,
+        "text": "# Beta\n\nContext for every repository and conversation in this project.\n\n- 2026-12-02 · Slack · Ask dev-b about deploys.\n"
+      },
+      {
+        "scope": "claude_repo",
+        "provider": "claude",
+        "project": "alpha",
+        "name": "dev-a",
+        "repo": null,
+        "local_repo": "/parity-absent/dev-a",
+        "file": "<tmp>/home/.claude/projects/-parity-absent-dev-a/memory/MEMORY.md",
+        "topics": [],
+        "text": "Use uv.\n"
+      },
+      {
+        "scope": "repo",
+        "provider": "bahia",
+        "project": null,
+        "repo": "acme/api\n",
+        "text": "x",
+        "fill": null
+      },
+      {
+        "scope": "repo",
+        "provider": "bahia",
+        "project": "alpha",
+        "repo": "acme/api",
+        "text": "# acme/api\n\nConventions, decisions and context for this repository.\n\n- 2026-12-01 · [PR #7](https://github.com/acme/api/pull/7) · Prefer small commits.\n",
+        "fill": null
+      },
+      {
+        "scope": "repo",
+        "provider": "bahia",
+        "project": "beta",
+        "repo": "acme/web",
+        "text": "# acme/web\n\nConventions, decisions and context for this repository.\n\n- 2026-12-04 · PR #8 · éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀😀\n",
+        "fill": null
+      }
+    ]
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name"
+    }
+  },
+  {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "error": "repo must be owner/name"
+    }
+  },
+  {
+    "exit": 0,
+    "stdout": "# General\n\nBe brief.\n- 2026-12-01 · Issue #3 · Keep replies short and kind.\n- 2026-12-04 · Issue #5 · a b c d e\n\n# Alpha\n\nSmall steps, café.\n\n# Beta\n\nContext for every repository and conversation in this project.\n\n- 2026-12-02 · Slack · Ask dev-b about deploys.\n\nUse uv.\n\nx\n\n# acme/api\n\nConventions, decisions and context for this repository.\n\n- 2026-12-01 · [PR #7](https://github.com/acme/api/pull/7) · Prefer small commits.\n\n# acme/web\n\nConventions, decisions and context for this repository.\n\n- 2026-12-04 · PR #8 · éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀😀\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "# General\n\nBe brief.\n- 2026-12-01 · Issue #3 · Keep replies short and kind.\n- 2026-12-04 · Issue #5 · a b c d e\n\n# Alpha\n\nSmall steps, café.\n\n# Beta\n\nContext for every repository and conversation in this project.\n\n- 2026-12-02 · Slack · Ask dev-b about deploys.\n\nUse uv.\n\n# acme/api\n\nConventions, decisions and context for this repository.\n\n- 2026-12-01 · [PR #7](https://github.com/acme/api/pull/7) · Prefer small commits.\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "# General\n\nBe brief.\n- 2026-12-01 · Issue #3 · Keep replies short and kind.\n- 2026-12-04 · Issue #5 · a b c d e\n\n# Beta\n\nContext for every repository and conversation in this project.\n\n- 2026-12-02 · Slack · Ask dev-b about deploys.\n\n# acme/web\n\nConventions, decisions and context for this repository.\n\n- 2026-12-04 · PR #8 · éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀😀\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 0,
+    "stdout": "# General\n\nBe brief.\n- 2026-12-01 · Issue #3 · Keep replies short and kind.\n- 2026-12-04 · Issue #5 · a b c d e\n\n# Alpha\n\nSmall steps, café.\n\nUse uv.\n\n",
+    "stderr": ""
+  },
+  {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "bahia: no running desk here: this command works in sessions started by `bahia serve`\n"
+  },
+  {
+    "exit": 0,
+    "stdout": "# General\n\nBe brief.\n- 2026-12-01 · Issue #3 · Keep replies short and kind.\n- 2026-12-04 · Issue #5 · a b c d e\n\n# Alpha\n\nSmall steps, café.\n\n# Beta\n\nContext for every repository and conversation in this project.\n\n- 2026-12-02 · Slack · Ask dev-b about deploys.\n\nUse uv.\n\nx\n\n# acme/api\n\nConventions, decisions and context for this repository.\n\n- 2026-12-01 · [PR #7](https://github.com/acme/api/pull/7) · Prefer small commits.\n\n# acme/web\n\nConventions, decisions and context for this repository.\n\n- 2026-12-04 · PR #8 · éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀😀\n\n",
+    "stderr": ""
+  },
+  {
+    "tables": {},
+    "files": {
+      "general": {
+        "mode": "600",
+        "content": "# General\n\nBe brief.\n- 2026-12-01 · Issue #3 · Keep replies short and kind.\n- 2026-12-04 · Issue #5 · a b c d e\n"
+      },
+      "project_alpha": {
+        "mode": "600",
+        "content": "# Alpha\n\nSmall steps, café.\n"
+      },
+      "project_beta": {
+        "mode": "600",
+        "content": "# Beta\n\nContext for every repository and conversation in this project.\n\n- 2026-12-02 · Slack · Ask dev-b about deploys.\n"
+      },
+      "projects_dir": {
+        "mode": "755",
+        "content": null
+      },
+      "repo_api": {
+        "mode": "600",
+        "content": "# acme/api\n\nConventions, decisions and context for this repository.\n\n- 2026-12-01 · [PR #7](https://github.com/acme/api/pull/7) · Prefer small commits.\n"
+      },
+      "repo_web": {
+        "mode": "600",
+        "content": "# acme/web\n\nConventions, decisions and context for this repository.\n\n- 2026-12-04 · PR #8 · éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀😀\n"
+      },
+      "repos_dir": {
+        "mode": "755",
+        "content": null
+      },
+      "proposed": {
+        "mode": "600",
+        "content": "[]"
+      },
+      "claude_memory": {
+        "mode": "600",
+        "content": "Use uv.\n"
+      },
+      "claude_memory_dir": {
+        "mode": "755",
+        "content": null
+      }
+    }
+  },
+  {
+    "status": 202,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-bahia-epoch": "<epoch>",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+    },
+    "body": {
+      "state": "running",
+      "started_at": "<ts>"
+    }
+  },
+  {
+    "serve_exit": 0
+  }
+]
