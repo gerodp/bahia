@@ -101,13 +101,20 @@ pub fn ensure_desk_running(cfg: &DesktopConfig, max_wait: Duration) -> Result<()
         return Ok(());
     }
 
+    let bundled = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("bahia")));
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let path_env = std::env::var("PATH").ok();
-    let binary = resolve_binary(cfg.binary.as_deref(), home.as_deref(), path_env.as_deref(), &|p| {
-        p.is_file()
-    })
+    let binary = resolve_binary(
+        cfg.binary.as_deref(),
+        bundled.as_deref(),
+        home.as_deref(),
+        path_env.as_deref(),
+        &|p| p.is_file(),
+    )
     .ok_or_else(|| {
-        "Could not find the `bahia` binary (~/.cargo/bin/bahia or on PATH). \
+        "Could not find the `bahia` binary (bundled in Bahia.app, ~/.cargo/bin/bahia, or on PATH). \
          Install it first with `cargo install --path . --locked`."
             .to_string()
     })?;

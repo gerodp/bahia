@@ -88,14 +88,21 @@ pub fn resolve_data_dir(env: &HashMap<String, String>) -> PathBuf {
     home.join(".local").join("share").join("bahia")
 }
 
-/// Find the `bahia` CLI binary: explicit override, then `~/.cargo/bin/bahia`, then `PATH`.
+/// Find the `bahia` CLI binary: explicit `BAHIA_BIN` override, then a sibling `bahia` bundled
+/// inside `Bahia.app/Contents/MacOS/bahia`, then `~/.cargo/bin/bahia`, then `PATH`.
 pub fn resolve_binary(
     configured: Option<&Path>,
+    bundled: Option<&Path>,
     home: Option<&Path>,
     path_env: Option<&str>,
     exists: &dyn Fn(&Path) -> bool,
 ) -> Option<PathBuf> {
     if let Some(path) = configured
+        && exists(path)
+    {
+        return Some(path.to_path_buf());
+    }
+    if let Some(path) = bundled
         && exists(path)
     {
         return Some(path.to_path_buf());
@@ -247,31 +254,47 @@ mod tests {
     #[test]
     fn resolves_binary_in_expected_order() {
         let custom = PathBuf::from("/opt/bahia");
+        let bundled = PathBuf::from("/Applications/Bahia.app/Contents/MacOS/bahia");
         let cargo = PathBuf::from("/Users/dev/.cargo/bin/bahia");
         let usr_local = PathBuf::from("/usr/local/bin/bahia");
 
         let found = resolve_binary(
             Some(&custom),
+            Some(&bundled),
             Some(Path::new("/Users/dev")),
             Some("/usr/local/bin"),
-            &|p| p == custom || p == cargo || p == usr_local,
+            &|p| p == custom || p == bundled || p == cargo || p == usr_local,
         );
         assert_eq!(found, Some(custom.clone()));
 
         let found = resolve_binary(
             Some(&custom),
+            Some(&bundled),
+            Some(Path::new("/Users/dev")),
+            Some("/usr/local/bin"),
+            &|p| p == bundled || p == cargo || p == usr_local,
+        );
+        assert_eq!(found, Some(bundled.clone()));
+
+        let found = resolve_binary(
+            None,
+            Some(&bundled),
             Some(Path::new("/Users/dev")),
             Some("/usr/local/bin"),
             &|p| p == cargo || p == usr_local,
         );
         assert_eq!(found, Some(cargo));
 
-        let found = resolve_binary(None, Some(Path::new("/Users/dev")), Some("/bin:/usr/local/bin"), &|p| {
-            p == usr_local
-        });
+        let found = resolve_binary(
+            None,
+            None,
+            Some(Path::new("/Users/dev")),
+            Some("/bin:/usr/local/bin"),
+            &|p| p == usr_local,
+        );
         assert_eq!(found, Some(usr_local));
 
-        let found = resolve_binary(None, Some(Path::new("/Users/dev")), Some("/bin"), &|_| false);
+        let found = resolve_binary(None, None, Some(Path::new("/Users/dev")), Some("/bin"), &|_| false);
         assert_eq!(found, None);
     }
 

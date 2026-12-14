@@ -50,6 +50,15 @@ bahia serve
 
 ## Run it
 
+### Prebuilt binaries (recommended)
+
+Download the latest release from [GitHub Releases](https://github.com/gerodp/bahia/releases/latest):
+
+- **macOS (Apple Silicon & Intel, signed and notarized):** open `Bahia-macos.dmg` and drag **Bahia.app** to `/Applications`. It bundles the universal `bahia` CLI inside, so no Rust toolchain is required. If you only want the CLI, download `Bahia-CLI-macos.dmg`.
+- **Linux (x86_64):** download and unpack `bahia-linux-x86_64.tar.gz` onto your `PATH`.
+
+### Build from source
+
 ```bash
 git clone https://github.com/gerodp/bahia.git && cd bahia
 cargo install --path . --locked  # one binary, ~/.cargo/bin/bahia

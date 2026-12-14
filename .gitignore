@@ -7,6 +7,10 @@ config.json
 # Your own notes for this checkout
 CLAUDE.local.md
 NEXT-SESSION.md
+.env.signing
+
+# Release staging output
+/release
 
 # Rust build output
 /target

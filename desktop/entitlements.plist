@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Hardened Runtime entitlements for the notarized Developer ID build:
+        deliberately none. Neither `bahia` nor `bahia-desktop` requires JIT or
+        unsigned executable memory exceptions. `scripts/verify_mac.sh` fails if
+        any Hardened Runtime exception entitlement is introduced.
+    -->
+</dict>
+</plist>

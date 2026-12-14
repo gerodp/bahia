@@ -340,7 +340,20 @@ impl Artifacts {
     /// A name in `dest_dir` no file has. At a project's root the index's name is never free, even before the index
     /// exists and in any case (a file system may ignore case): the index would be written over the file.
     fn unique_target(&self, dest_dir: &Path, filename: &str, at_root: bool) -> PathBuf {
-        let taken = |name: &str| dest_dir.join(name).exists() || (at_root && name.eq_ignore_ascii_case(INDEX_FILE));
+        // Match existing entries case-insensitively so deduplication behaves identically on
+        // case-sensitive Linux and case-insensitive macOS filesystems (and git backups stay portable).
+        let existing: std::collections::HashSet<String> = fs::read_dir(dest_dir)
+            .ok()
+            .into_iter()
+            .flatten()
+            .flatten()
+            .map(|e| e.file_name().to_string_lossy().to_ascii_lowercase())
+            .collect();
+        let taken = |name: &str| {
+            dest_dir.join(name).exists()
+                || existing.contains(&name.to_ascii_lowercase())
+                || (at_root && name.eq_ignore_ascii_case(INDEX_FILE))
+        };
         if !taken(filename) {
             return dest_dir.join(filename);
         }

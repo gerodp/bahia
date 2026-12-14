@@ -1,0 +1,115 @@
+name: Release
+
+# Builds and publishes Linux x86_64 binaries for a release tag.
+#
+# macOS (`Bahia-macos.dmg` and `Bahia-CLI-macos.dmg`) is intentionally built,
+# signed with Developer ID Application, notarized and stapled locally via
+# `scripts/build_mac_release.sh` and `scripts/verify_mac.sh` so Apple signing
+# and notarization credentials never touch a CI runner.
+#
+# Run with `dry_run: true` to build and smoke-test without touching the public
+# Releases page (artifacts are uploaded as workflow artifacts instead).
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag to build and publish (e.g. v0.2.0), or any ref when dry_run is checked."
+        required: true
+        type: string
+      dry_run:
+        description: "Build and smoke-test only — upload as workflow artifact instead of publishing to GitHub Releases."
+        required: false
+        type: boolean
+        default: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    name: Resolve commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag_name }}
+          persist-credentials: false
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build-linux:
+    name: Build Linux (x86_64)
+    needs: resolve
+    # Pinned to ubuntu-22.04 (glibc 2.35 floor) so the binary runs on Ubuntu 22.04+,
+    # Debian 12+, Fedora and RHEL 9 derivatives without GLIBC version errors.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install || rustup show
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Smoke test binary
+        run: |
+          ./target/release/bahia --version
+          ./target/release/bahia --help >/dev/null
+
+      - name: Package tarball and checksums
+        run: |
+          mkdir -p release
+          tar -czf release/bahia-linux-x86_64.tar.gz -C target/release bahia
+          (cd release && sha256sum bahia-linux-x86_64.tar.gz > SHA256SUMS-linux.txt)
+          cat release/SHA256SUMS-linux.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bahia-linux-x86_64
+          path: |
+            release/bahia-linux-x86_64.tar.gz
+            release/SHA256SUMS-linux.txt
+          retention-days: 14
+
+  publish:
+    name: Publish Linux assets to GitHub Release
+    needs: [resolve, build-linux]
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bahia-linux-x86_64
+          path: release
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag_name }}
+        run: |
+          if ! gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --repo "${{ github.repository }}" \
+              --title "bahia $TAG" \
+              --generate-notes
+          fi
+          gh release upload "$TAG" \
+            --repo "${{ github.repository }}" \
+            --clobber \
+            release/bahia-linux-x86_64.tar.gz \
+            release/SHA256SUMS-linux.txt
