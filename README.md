@@ -8,7 +8,7 @@ Create a task, and a coding agent starts working on it in its own worktree. Laun
 [![CI](https://github.com/gerodp/bahia/actions/workflows/ci.yml/badge.svg)](https://github.com/gerodp/bahia/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/gerodp/bahia)](https://github.com/gerodp/bahia/releases/latest)
 
-Runs locally on `127.0.0.1` on **macOS** (Apple Silicon & Intel, with a signed & notarized native Tauri v2 `Bahia.app`) and **Linux** (`x86_64` prebuilt binary); **Windows support is work in progress**. Designed to be agent-agnostic — **Claude Code** (full support) and **Antigravity CLI** (experimental) are the first supported agents, with more planned. No server, no account, and nothing is posted until you read it, edit it and click.
+Runs locally on `127.0.0.1` on **macOS** and **Linux**; **Windows support is work in progress**. Designed to be agent-agnostic — **Claude Code** (full support) and **Antigravity CLI** (experimental) are the first supported agents, with more planned. No server, no account, and nothing is posted until you read it, edit it and click.
 
 ![bahia board and pull request review](docs/screenshots/board-review.png)
 
@@ -184,4 +184,4 @@ MIT — see [LICENSE](LICENSE).
 ## Author
 
 Built by **Gero** ([@gerodp84](https://x.com/gerodp84)), software engineer and fractional CTO.
-Need help bringing agentic development to your team? [ctomultiplier.com](https://ctomultiplier.com) · [fractionalcto.es](https://fractionalcto.es)
+Need help bringing agentic development to your team? [ctomultiplier.com](https://ctomultiplier.com)
