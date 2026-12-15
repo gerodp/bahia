@@ -468,6 +468,7 @@ pub(crate) struct Desk {
     claude_config: PathBuf,
     claude_dir: Option<PathBuf>,
     agy_dirs: Option<Vec<PathBuf>>,
+    agy_brain_dir: PathBuf,
     transcript_exists: TranscriptExists,
     find_transcript: FindTranscript,
     env: Env,
@@ -482,6 +483,7 @@ pub(crate) struct Desk {
 impl Desk {
     pub(crate) fn new(o: Options) -> Arc<Desk> {
         let projects_dir = sessions::projects_dir(&o.env);
+        let agy_brain_dir = sessions::agy_brain_dir(&o.env);
         let claude_config = o.claude_config.unwrap_or_else(|| sessions::user_config(&o.env));
         let transcript_exists = o.transcript_exists.unwrap_or_else(|| {
             let dir = projects_dir.clone();
@@ -521,6 +523,7 @@ impl Desk {
             claude_config,
             claude_dir: o.claude_dir,
             agy_dirs: o.agy_dirs,
+            agy_brain_dir,
             transcript_exists,
             find_transcript,
             env: o.env,
@@ -1108,7 +1111,9 @@ impl Desk {
             facts["agent_draft"] = draft_from(&item.kind, &item.result)?;
             facts["sent_draft"] = item.draft.clone();
         } else if event == "done" {
-            let path = item.session_id.as_deref().and_then(|id| (self.find_transcript)(id));
+            let tool = if in_antigravity(item) { "antigravity" } else { "claude" };
+            let key = format!("item-{}", item.id);
+            let path = self.transcript_for(&key, tool, item.session_id.as_deref());
             let conversation = match path {
                 Some(path) => sessions::digest(&path, 20_000).map_err(ActionError::from)?,
                 None => None,

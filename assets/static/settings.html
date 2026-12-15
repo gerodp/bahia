@@ -55,9 +55,9 @@
           <label>Tasks and coordination work in
             <select name="agents.session_tool">
               <option value="claude">Claude Code</option>
-              <option value="antigravity">Antigravity CLI (agy), experimental</option>
+              <option value="antigravity">Antigravity CLI (agy)</option>
             </select>
-            <small>A new task's session, unless you choose another in New task, and the coordination's. In Antigravity the coordination cannot read Slack, Review and Watch PR are not offered, and the card cannot tell when the session asks for a permission (it says working). Reviews and the memory session always run in Claude Code.</small>
+            <small>A new task's session, unless you choose another in New task, and the coordination's. In Antigravity the coordination cannot read Slack, Review and Watch PR show when those skills are installed, and terminal permission prompts still show as working (dialog questions light up). Reviews and the memory session always run in Claude Code.</small>
           </label>
           <label>Analyses in parallel
             <input type="number" name="agents.max_parallel" min="1" max="16" step="1" required>

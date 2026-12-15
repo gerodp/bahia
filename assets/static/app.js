@@ -1054,29 +1054,53 @@ const canResume = (item) =>
 const statusLabel = (item) => (item.kind === "task" ? TASK_STATUS[item.status] : STATUS_LABEL[item.status]) || item.status;
 
 // What a task's session is often asked, left in its prompt (unsent) while it shows in the panel, for you to
-// finish and send: Claude Code's own review of its branch, and its watch over the branch's open pull request
-// (failing checks, conflicts, review comments; it never merges). Both run as you, in the task's checkout.
-// They are Claude Code's commands: a task in Antigravity has neither.
+// finish and send: review of its branch, and watching the branch's open pull request (failing checks, conflicts,
+// review comments; it never merges). Always available in Claude Code, and in Antigravity when matching skills exist.
 const TASK_ACTIONS = [
   {
     label: "Review",
+    skill: "code-review",
     text: "/code-review ",
-    title: "Leaves /code-review in the session's prompt: Claude Code reviews the branch's commits and uncommitted changes",
+    title: "Leaves /code-review in the session's prompt to review the branch's commits and uncommitted changes",
     shows: (item) => Boolean(item.meta?.repo || item.meta?.local_repo),
   },
   {
     label: "Watch PR",
+    skill: "steward",
     text: "/steward",
-    title: "Leaves /steward in the session's prompt: Claude Code watches the pull request's checks, conflicts and comments, and never merges",
+    title: "Leaves /steward in the session's prompt to watch the pull request's checks, conflicts and comments",
     shows: (item) => Boolean(item.meta?.pr?.open),
   },
 ];
 
-// What a task's open session is asked (Review, Watch PR): in the header, and again under the task. Only when the
-// session in front is Claude Code's.
+const agySkillsCache = new Map();
+function agySkillsFor(item) {
+  const local = item.meta?.local_repo || "";
+  const repo = item.meta?.repo || "";
+  const cacheKey = `${local}|${repo}`;
+  if (agySkillsCache.has(cacheKey)) return agySkillsCache.get(cacheKey);
+  agySkillsCache.set(cacheKey, []);
+  const qs = new URLSearchParams({ tool: "antigravity" });
+  if (local) qs.set("local_repo", local);
+  else if (repo) qs.set("repo", repo);
+  api("GET", `/api/task-skills?${qs}`)
+    .then((skills) => {
+      agySkillsCache.set(cacheKey, Array.isArray(skills) ? skills : []);
+      if (current?.id === item.id) {
+        renderTools();
+        renderBody();
+      }
+    })
+    .catch(() => {});
+  return [];
+}
+
+// What a task's open session is asked (Review, Watch PR): in the header, and again under the task.
 function sessionActions(item) {
-  if (!term || item.kind !== "task" || sessionOf(item, term.key)?.tool !== "claude") return [];
-  return TASK_ACTIONS.filter((a) => a.shows(item)).map((action) =>
+  if (!term || item.kind !== "task") return [];
+  const tool = sessionOf(item, term.key)?.tool;
+  const discovered = tool === "antigravity" ? agySkillsFor(item) : [];
+  return Projects.availableTaskActions(TASK_ACTIONS, item, tool, discovered).map((action) =>
     el("button", { type: "button", title: action.title, onclick: () => runInSession(term, action) }, action.label),
   );
 }
@@ -1545,7 +1569,8 @@ async function openSaveArtifactDialog(item, path) {
   const defaultProject = item.project || projects[0]?.id || "default";
   const baseName = path.split("/").pop() || path;
   const stem = baseName.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim() || baseName;
-  const subFolder = path.includes("/") && !path.startsWith("scratchpad/") ? path.split("/").slice(0, -1).join("/") : "";
+  const virtualPrefix = path.startsWith("scratchpad/") || path.startsWith("antigravity/");
+  const subFolder = path.includes("/") && !virtualPrefix ? path.split("/").slice(0, -1).join("/") : "";
 
   const projectSelect = el(
     "select",
@@ -1788,15 +1813,12 @@ function openSessionMenu(anchor) {
   closeCardMenu();
   const item = current;
   const defaults = Projects.newSessionDefaults(item);
-  const taken = Projects.antigravityTaken(item);
   const picked = (name) => sessionMenu.querySelector(`input[name="${name}"]:checked`)?.value;
   const sync = () => { starts.hidden = picked("session-tool") === "terminal"; };
-  const tools = NEW_SESSION_TOOLS.map(([value, label]) => {
-    const disabled = value === "antigravity" && taken;
-    return el("label", { class: `check${disabled ? " disabled" : ""}` },
-      el("input", { type: "radio", name: "session-tool", value, checked: value === defaults.tool, disabled, onchange: sync }),
-      label, disabled ? el("span", { class: "hint" }, "This task already has an Antigravity session") : null);
-  });
+  const tools = NEW_SESSION_TOOLS.map(([value, label]) =>
+    el("label", { class: "check" },
+      el("input", { type: "radio", name: "session-tool", value, checked: value === defaults.tool, onchange: sync }),
+      label));
   const purposes = NEW_SESSION_PURPOSES.filter(([value]) => value !== "review" || Projects.canReviewBranch(item)).map(
     ([value, label, title]) => el("label", { class: "check", title },
       el("input", { type: "radio", name: "session-purpose", value, checked: value === defaults.purpose }), label));
@@ -2983,8 +3005,6 @@ async function openCoordination(key, max = coordMaxed()) {
   pollCoordFiles();
   const cfg = await api("GET", "/api/settings");
   if (coord.key !== key || coord.term || !box.isConnected) return; // hidden or replaced while the settings loaded
-  // A coordination in Antigravity has no Claude Code skills.
-  if (cfg.agents.session_tool === "antigravity") dock.querySelectorAll(".coord-claude-only").forEach((b) => b.remove());
   coord.term = connectTerminal(box, key, cfg.terminal.theme, () => null, openInCoordination);
 }
 
@@ -3369,7 +3389,7 @@ function openTaskForm() {
     "select",
     { name: "tool" },
     el("option", { value: "claude" }, "Claude Code"),
-    el("option", { value: "antigravity" }, "Antigravity CLI (agy), experimental"),
+    el("option", { value: "antigravity" }, "Antigravity CLI (agy)"),
   );
   // Skills from the repository, Claude account and Antigravity (agy) account: most-used as buttons, rest in a dropdown.
   const SKILL_SOURCE_LABEL = { repo: "repo", claude: "Claude", agy: "agy" };
@@ -3826,9 +3846,12 @@ function linkArtifactPaths(xterm, itemOf, openLibrary, openItemFile) {
         rows.push(buffer.getLine(row)?.translateToString(true) || "");
       }
       const item = itemOf();
+      const allArtifacts = item?.artifacts || [];
       const places = {
         cwd: item?.cwd || null,
-        scratch: (item?.artifacts || []).filter((path) => path.startsWith("scratchpad/")),
+        scratch: allArtifacts.filter((path) => path.startsWith("scratchpad/")),
+        antigravity: allArtifacts.filter((path) => path.startsWith("antigravity/")),
+        artifacts: allArtifacts.filter((path) => !path.startsWith("scratchpad/") && !path.startsWith("antigravity/")),
         library: libraryPlaces,
       };
       const links = Projects.artifactLinksInRows(rows, xterm.cols, places)

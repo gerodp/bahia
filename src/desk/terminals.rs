@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 
+use super::tasks::antigravity_env;
 use super::{Desk, Result, cwd_of, in_antigravity, lock, mkdirs, new_uuid, session_of, write};
 use crate::agents::READ_ONLY_TOOLS;
 use crate::github::AGENT_HOOKS;
@@ -339,8 +340,12 @@ impl Desk {
                 return Err(refuse(410, "this task's folder is gone"));
             }
             if in_antigravity(&item) {
-                self.refresh_agent_hooks(&cwd, key)?;
-                return Ok(launch(self.antigravity_task(&item)?, cwd));
+                self.refresh_agent_hooks(&item, &cwd, key)?;
+                return Ok(Launch {
+                    argv: self.antigravity_task(&item)?,
+                    cwd,
+                    env: antigravity_env(key),
+                });
             }
             let mut argv = strings(&["claude", "--resume", session]);
             argv.extend(self.task_flags(&item, None, None, None)?);
@@ -474,8 +479,22 @@ impl Desk {
         let language = py_str(&cfg["language"]);
         let mut values: Vec<(&str, &str)> = vec![("language", &language)];
         values.extend(placeholders.iter().map(|(k, v)| (*k, v.as_str())));
+        let project_option = match project {
+            Some(_) => String::new(),
+            None => format!(
+                " --project {}",
+                scoped.first().map(|p| py_str(&p["id"])).unwrap_or_default()
+            ),
+        };
+        let summary = self.render(
+            "summarize_tasks",
+            for_project.as_deref(),
+            &[("language", &language), ("project_option", &project_option)],
+        )?;
+        let summarize_skill = format!("{SUMMARIZE_TASKS_HEAD}{summary}");
         if cfg["agents"]["session_tool"] == "antigravity" {
-            let argv = self.antigravity_coordination(&name, key, for_project.as_deref(), &values)?;
+            env.insert("BAHIA_SESSION_KEY".into(), key.to_string());
+            let argv = self.antigravity_coordination(&name, key, for_project.as_deref(), &values, &summarize_skill)?;
             return Ok(Launch {
                 argv,
                 cwd: self.data_dir.join(&name),
@@ -497,19 +516,7 @@ impl Desk {
             .join("summarize-tasks")
             .join("SKILL.md");
         mkdirs(skill.parent().expect("the skill's folder"))?;
-        let project_option = match project {
-            Some(_) => String::new(),
-            None => format!(
-                " --project {}",
-                scoped.first().map(|p| py_str(&p["id"])).unwrap_or_default()
-            ),
-        };
-        let summary = self.render(
-            "summarize_tasks",
-            for_project.as_deref(),
-            &[("language", &language), ("project_option", &project_option)],
-        )?;
-        write(&skill, &format!("{SUMMARIZE_TASKS_HEAD}{summary}"))?;
+        write(&skill, &summarize_skill)?;
         let mut allowed: Vec<String> = COORD_READ_COMMANDS
             .iter()
             .map(|c| format!("Bash(bahia {c}:*)"))
@@ -560,14 +567,15 @@ impl Desk {
         Ok(Launch { argv, cwd: folder, env })
     }
 
-    /// The coordination in Antigravity's CLI: its brief is its folder's AGENTS.md (agy's rules), its hooks are next to
-    /// it, and its permissions are for this session only. No Slack: that is a connector of Claude's.
+    /// The coordination in Antigravity's CLI: its brief is its folder's AGENTS.md (agy's rules), its hooks and
+    /// `summarize-tasks` skill live under `.agents/`, and its permissions are for this session only.
     fn antigravity_coordination(
         &self,
         name: &str,
         key: &str,
         for_project: Option<&str>,
         values: &[(&str, &str)],
+        summarize_skill: &str,
     ) -> Result<Vec<String>> {
         let folder = self.data_dir.join(name);
         mkdirs(&folder.join(".agents"))?;
@@ -577,8 +585,15 @@ impl Desk {
         )?;
         write(
             &folder.join(AGENT_HOOKS),
-            &py_dumps(&self.antigravity_hooks(key), Some(2), true, false),
+            &py_dumps(&self.antigravity_hooks(key, None), Some(2), true, false),
         )?;
+        let skill = folder
+            .join(".agents")
+            .join("skills")
+            .join("summarize-tasks")
+            .join("SKILL.md");
+        mkdirs(skill.parent().expect("the skill's folder"))?;
+        write(&skill, summarize_skill)?;
         let mut allow: Vec<String> = COORD_READ_COMMANDS
             .iter()
             .map(|c| format!("command(bahia {c})"))
@@ -791,26 +806,39 @@ impl Desk {
         Ok(())
     }
 
-    /// The Antigravity hooks file of a folder, when it is the one the desk writes for this key (by this build or
-    /// another: hook commands compare from their command word on).
-    pub(super) fn owns_agent_hooks(&self, folder: &Path, key: &str) -> bool {
+    /// The Antigravity hooks file of a folder, when it is one the desk wrote for this task (current or legacy format,
+    /// by this build or another: hook commands compare from their command word on).
+    pub(super) fn owns_agent_hooks(&self, item: &Item, folder: &Path, key: &str) -> bool {
         let Ok(text) = fs::read_to_string(folder.join(AGENT_HOOKS)) else {
             return false;
         };
         let Ok(found) = serde_json::from_str::<Value>(&text) else {
             return false;
         };
-        super::normalized_hooks(&found) == super::normalized_hooks(&self.antigravity_hooks(key))
+        let found = super::normalized_hooks(&found);
+        let library = self.artifacts.project_dir(&self.project_id(item)).ok();
+        let mut candidate_keys = vec![key.to_string(), format!("item-{}", item.id)];
+        for session in item.sessions.as_deref().unwrap_or(&[]) {
+            if !candidate_keys.contains(&session.key) {
+                candidate_keys.push(session.key.clone());
+            }
+        }
+        candidate_keys.iter().any(|k| {
+            let guard = library.as_deref().map(|lib| (folder, lib));
+            found == super::normalized_hooks(&self.antigravity_hooks(k, guard))
+                || found == super::normalized_hooks(&self.legacy_antigravity_hooks(k))
+        })
     }
 
-    /// A session resumes or its folder comes back: a hooks file the desk wrote for it with another hook prefix (the
-    /// Python build's, or a Rust binary at another path) is written again with this one (deviation 5).
-    pub(super) fn refresh_agent_hooks(&self, folder: &Path, key: &str) -> Result<()> {
-        let hooks = self.antigravity_hooks(key);
+    /// A session resumes or its folder comes back: a hooks file the desk wrote for it with another hook prefix or
+    /// earlier schema is written again with this build's hooks (deviation 5).
+    pub(super) fn refresh_agent_hooks(&self, item: &Item, folder: &Path, key: &str) -> Result<()> {
+        let library = self.artifacts.project_dir(&self.project_id(item))?;
+        let hooks = self.antigravity_hooks(key, Some((folder, &library)));
         let current = fs::read_to_string(folder.join(AGENT_HOOKS))
             .ok()
             .and_then(|text| serde_json::from_str::<Value>(&text).ok());
-        if current.as_ref() != Some(&hooks) && self.owns_agent_hooks(folder, key) {
+        if current.as_ref() != Some(&hooks) && self.owns_agent_hooks(item, folder, key) {
             self.github.write_agent_hooks(folder, &hooks, true)?;
         }
         Ok(())

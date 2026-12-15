@@ -196,6 +196,7 @@ pub(crate) fn serve(io: &mut Io, port: i64) -> Outcome {
         bitbucket: Some(Arc::clone(&bb) as _),
         usage: Some(Arc::clone(&usage)),
         backup: Some(Box::new(move |remote| backing_up.backup(remote))),
+        agy_brain_dir: Some(crate::sessions::agy_brain_dir(&env)),
     }));
     let (resizing, polling) = (Arc::clone(&pool), Arc::clone(&poller));
     settings.set_on_change(Arc::new(move |cfg: Value| {
@@ -263,6 +264,7 @@ pub(crate) fn serve(io: &mut Io, port: i64) -> Outcome {
         coord_token: Some(coord_token),
         // SAFETY: getuid cannot fail.
         claude_tmp: std::path::PathBuf::from(format!("/tmp/claude-{}", unsafe { libc::getuid() })),
+        agy_brain_dir: crate::sessions::agy_brain_dir(&env),
     })?;
     // For `bahia restart` and `bahia mcp`.
     let pid_file = data_dir.join("bahia.pid");

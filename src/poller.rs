@@ -194,6 +194,8 @@ pub(crate) struct Options {
     pub usage: Option<Arc<UsageStore>>,
     /// The personal artifacts library, backed up to its git remote on every tick.
     pub backup: Option<Backup>,
+    /// Antigravity CLI's folder of conversation artifacts, `~/.gemini/antigravity-cli/brain`.
+    pub agy_brain_dir: Option<PathBuf>,
 }
 
 pub(crate) struct Poller {
@@ -210,6 +212,7 @@ pub(crate) struct Poller {
     bitbucket: Option<Arc<dyn BitbucketOps>>,
     usage: Option<Arc<UsageStore>>,
     backup: Option<Backup>,
+    agy_brain_dir: Option<PathBuf>,
     /// The last backup's state and error: the log hears only when they change.
     backup_seen: Mutex<(Value, Option<Value>)>,
     /// When each source was last polled, on the monotonic clock.
@@ -253,6 +256,7 @@ impl Poller {
             bitbucket: options.bitbucket,
             usage: options.usage,
             backup: options.backup,
+            agy_brain_dir: options.agy_brain_dir,
             backup_seen: Mutex::new((json!("off"), None)),
             last: Mutex::new(HashMap::new()),
         }
@@ -352,20 +356,39 @@ impl Poller {
 
     fn record_new_artifacts(&self, item_id: i64, cwd: &str, meta: &Value) -> Result<()> {
         let cwd_path = Path::new(cwd);
-        let folder = cwd_path.join(ARTIFACTS);
-        if is_symlink(&folder) || !folder.is_dir() || !resolved(&folder).starts_with(resolved(cwd_path)) {
+        let mut current: Vec<String> = Vec::new();
+        for dir_name in [ARTIFACTS, crate::web::LEGACY_ARTIFACTS] {
+            let folder = cwd_path.join(dir_name);
+            if is_symlink(&folder) || !folder.is_dir() || !resolved(&folder).starts_with(resolved(cwd_path)) {
+                continue;
+            }
+            for path in rglob(&folder) {
+                if no_symlinks_under(&folder, &path) && path.is_file() {
+                    let rel = path
+                        .strip_prefix(&folder)
+                        .expect("below the folder")
+                        .to_string_lossy()
+                        .to_string();
+                    if !current.contains(&rel) {
+                        current.push(rel);
+                    }
+                }
+            }
+        }
+        if let Some(brain) = self.agy_brain_dir.as_deref()
+            && let Some(item) = self.store.get(item_id)?
+        {
+            let convs = crate::web::item_conversations(&self.store, &item);
+            for (rel, _) in crate::web::agy_pages(brain, &convs) {
+                let name = format!("{}{rel}", crate::web::AGY_ARTIFACTS);
+                if !current.contains(&name) {
+                    current.push(name);
+                }
+            }
+        }
+        if current.is_empty() {
             return Ok(());
         }
-        let mut current: Vec<String> = rglob(&folder)
-            .into_iter()
-            .filter(|path| no_symlinks_under(&folder, path) && path.is_file())
-            .map(|path| {
-                path.strip_prefix(&folder)
-                    .expect("below the folder")
-                    .to_string_lossy()
-                    .to_string()
-            })
-            .collect();
         current.sort();
         let seen = meta.get("seen_artifacts").filter(|seen| py_truthy(seen));
         let added: Vec<&String> = current
