@@ -1267,7 +1267,7 @@ mod tests {
         // `json.dumps(DEFAULTS, indent=2) + "\n"`, recorded from Python: the same keys, order and values.
         assert_eq!(
             fs::read_to_string(&f.path).unwrap(),
-            include_str!("testdata/defaults_golden.json")
+            include_str!("testdata/defaults_golden.json").replace("\r\n", "\n")
         );
     }
 
@@ -1295,10 +1295,16 @@ mod tests {
     fn without_variables_the_paths_are_under_home() {
         let env: Env = [("HOME".to_string(), "/home/dev-a".to_string())].into();
         assert_eq!(
-            config_path(&env),
-            PathBuf::from("/home/dev-a/.config/bahia/config.json")
+            config_path_for(&env, false),
+            PathBuf::from("/home/dev-a")
+                .join(".config")
+                .join("bahia")
+                .join("config.json")
         );
-        assert_eq!(data_dir(&env), PathBuf::from("/home/dev-a/.local/share/bahia"));
+        assert_eq!(
+            data_dir_for(&env, false),
+            PathBuf::from("/home/dev-a").join(".local").join("share").join("bahia")
+        );
     }
 
     #[cfg(unix)]

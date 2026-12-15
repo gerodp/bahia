@@ -461,12 +461,16 @@ pub(crate) fn artifact_write_decision(
     {
         return None;
     }
+    let artifacts_dir = if cfg!(windows) {
+        Path::new(workdir).join(ARTIFACTS_FOLDER).to_string_lossy().into_owned()
+    } else {
+        py_path_join(workdir, ARTIFACTS_FOLDER)
+    };
     Some(format!(
         "{} is outside this task's working directory, where the desk never shows it. Something for the person to \
-         look at goes in {}/, where it opens as a tab of the task; something they asked to keep goes in the \
-         project's artifacts library, {library}. Write it there.",
+         look at goes in {artifacts_dir}/, where it opens as a tab of the task; something they asked to keep goes in \
+         the project's artifacts library, {library}. Write it there.",
         target.display(),
-        py_path_join(workdir, ARTIFACTS_FOLDER)
     ))
 }
 
@@ -1220,7 +1224,7 @@ mod tests {
 
     fn guard() -> Guard {
         let dir = tempfile::tempdir().unwrap();
-        let root = dir.path().canonicalize().unwrap();
+        let root = crate::platform::canonicalize_clean(dir.path()).unwrap();
         let workdir = root.join("worktrees").join("task-7");
         std::fs::create_dir_all(&workdir).unwrap();
         Guard {

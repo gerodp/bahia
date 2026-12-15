@@ -728,6 +728,9 @@ mod tests {
         assert_eq!(projects_dir(&home), PathBuf::from("/home/dev-a/.claude/projects"));
         assert_eq!(projects_dir(&elsewhere), PathBuf::from("/elsewhere/claude/projects"));
         let untidy: Env = [("CLAUDE_CONFIG_DIR".to_string(), "/elsewhere//claude/./".to_string())].into();
-        assert_eq!(projects_dir(&untidy).to_string_lossy(), "/elsewhere/claude/projects");
+        assert_eq!(
+            projects_dir(&untidy),
+            PathBuf::from("/elsewhere/claude").join("projects")
+        );
     }
 }

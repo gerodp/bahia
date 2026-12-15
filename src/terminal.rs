@@ -83,7 +83,7 @@ pub(crate) struct TerminalRefused {
 }
 
 impl TerminalRefused {
-    #[cfg(test)]
+    #[cfg(all(test, unix))]
     pub(crate) fn py_name(&self) -> &'static str {
         "TerminalRefused"
     }
@@ -1104,7 +1104,7 @@ mod windows_tests {
             0,
             Box::new(move |_| {
                 Ok(Launch {
-                    argv: vec!["cmd.exe".into(), "/d".into(), "/c".into(), "echo CONPTY_OK".into()],
+                    argv: vec!["cmd.exe".into(), "/d".into(), "/q".into()],
                     cwd: cwd.clone(),
                     env: Env::new(),
                 })
@@ -1118,12 +1118,18 @@ mod windows_tests {
         req.headers_mut()
             .insert("Origin", HeaderValue::from_static("http://127.0.0.1:8765"));
         let (mut ws, _) = tungstenite::connect(req).unwrap();
-        ws.write(Message::Text(
+        ws.send(Message::Text(
             json!({"type": "resize", "rows": 30, "cols": 100}).to_string().into(),
         ))
         .unwrap();
+        ws.send(Message::Text(
+            json!({"type": "input", "data": "echo CONPTY_OK\r\nexit\r\n"})
+                .to_string()
+                .into(),
+        ))
+        .unwrap();
         let mut out = String::new();
-        let deadline = Instant::now() + Duration::from_secs(10);
+        let deadline = Instant::now() + Duration::from_secs(15);
         while Instant::now() < deadline {
             match ws.read() {
                 Ok(Message::Binary(data)) => {

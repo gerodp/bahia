@@ -267,7 +267,7 @@ mod tests {
         let env = env_of(&[("HOME", "/Users/dev")]);
         let cfg = DesktopConfig::parse(&[], &env);
         assert_eq!(cfg.port, DEFAULT_PORT);
-        assert_eq!(cfg.data_dir, PathBuf::from("/Users/dev/.local/share/bahia"));
+        assert_eq!(cfg.data_dir, resolve_data_dir(&env));
 
         let env_port = env_of(&[("HOME", "/Users/dev"), ("BAHIA_PORT", "8790")]);
         let cfg = DesktopConfig::parse(&[], &env_port);
@@ -289,63 +289,75 @@ mod tests {
     #[test]
     fn resolves_data_dir_precedence() {
         let home = env_of(&[("HOME", "/Users/dev")]);
-        assert_eq!(resolve_data_dir(&home), PathBuf::from("/Users/dev/.local/share/bahia"));
+        assert_eq!(
+            resolve_data_dir_for(&home, false),
+            PathBuf::from("/Users/dev").join(".local").join("share").join("bahia")
+        );
 
         let xdg = env_of(&[("HOME", "/Users/dev"), ("XDG_DATA_HOME", "/tmp/xdg")]);
-        assert_eq!(resolve_data_dir(&xdg), PathBuf::from("/tmp/xdg/bahia"));
+        assert_eq!(
+            resolve_data_dir_for(&xdg, false),
+            PathBuf::from("/tmp/xdg").join("bahia")
+        );
 
         let explicit = env_of(&[
             ("HOME", "/Users/dev"),
             ("XDG_DATA_HOME", "/tmp/xdg"),
             ("BAHIA_DATA", "/tmp/custom"),
         ]);
-        assert_eq!(resolve_data_dir(&explicit), PathBuf::from("/tmp/custom"));
+        assert_eq!(resolve_data_dir_for(&explicit, false), PathBuf::from("/tmp/custom"));
     }
 
     #[test]
     fn resolves_binary_in_expected_order() {
         let custom = PathBuf::from("/opt/bahia");
         let bundled = PathBuf::from("/Applications/Bahia.app/Contents/MacOS/bahia");
-        let cargo = PathBuf::from("/Users/dev/.cargo/bin/bahia");
-        let usr_local = PathBuf::from("/usr/local/bin/bahia");
+        let cargo = PathBuf::from("/Users/dev").join(".cargo").join("bin").join("bahia");
+        let usr_local = PathBuf::from("/usr/local/bin").join("bahia");
 
-        let found = resolve_binary(
+        let found = resolve_binary_for(
             Some(&custom),
             Some(&bundled),
             Some(Path::new("/Users/dev")),
             Some("/usr/local/bin"),
+            false,
             &|p| p == custom || p == bundled || p == cargo || p == usr_local,
         );
         assert_eq!(found, Some(custom.clone()));
 
-        let found = resolve_binary(
+        let found = resolve_binary_for(
             Some(&custom),
             Some(&bundled),
             Some(Path::new("/Users/dev")),
             Some("/usr/local/bin"),
+            false,
             &|p| p == bundled || p == cargo || p == usr_local,
         );
         assert_eq!(found, Some(bundled.clone()));
 
-        let found = resolve_binary(
+        let found = resolve_binary_for(
             None,
             Some(&bundled),
             Some(Path::new("/Users/dev")),
             Some("/usr/local/bin"),
+            false,
             &|p| p == cargo || p == usr_local,
         );
         assert_eq!(found, Some(cargo));
 
-        let found = resolve_binary(
+        let found = resolve_binary_for(
             None,
             None,
             Some(Path::new("/Users/dev")),
             Some("/bin:/usr/local/bin"),
+            false,
             &|p| p == usr_local,
         );
         assert_eq!(found, Some(usr_local));
 
-        let found = resolve_binary(None, None, Some(Path::new("/Users/dev")), Some("/bin"), &|_| false);
+        let found = resolve_binary_for(None, None, Some(Path::new("/Users/dev")), Some("/bin"), false, &|_| {
+            false
+        });
         assert_eq!(found, None);
     }
 

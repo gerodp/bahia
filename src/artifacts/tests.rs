@@ -61,7 +61,7 @@ struct Library {
 
 fn library_with(runner: Arc<dyn Runner>, now: Arc<Mutex<f64>>, environ: Env) -> Library {
     let dir = tempfile::tempdir().unwrap();
-    let root = fs::canonicalize(dir.path()).unwrap();
+    let root = crate::platform::canonicalize_clean(dir.path()).unwrap();
     let default_dir = root.join("default-artifacts");
     let configured = Arc::new(Mutex::new(String::new()));
     let reading = Arc::clone(&configured);
@@ -329,7 +329,7 @@ fn resolve_blocks_traversal_hidden_files_and_index_json() {
     l.save(&src, "sub");
     assert_eq!(
         l.library.resolve("alpha", "sub/ok.html"),
-        Some(fs::canonicalize(l.alpha().join("sub/ok.html")).unwrap())
+        Some(crate::platform::canonicalize_clean(&l.alpha().join("sub/ok.html")).unwrap())
     );
     for bad in [
         "../escape.txt",
@@ -474,7 +474,7 @@ fn configured_root_switches_where_artifacts_are_read_and_written() {
     assert!(custom.join("alpha/specs/spec.md").is_file());
     assert_eq!(
         entry["abs_path"],
-        json!(fs::canonicalize(custom.join("alpha/specs/spec.md")).unwrap())
+        json!(crate::platform::canonicalize_clean(&custom.join("alpha/specs/spec.md")).unwrap())
     );
 }
 
@@ -961,7 +961,7 @@ fn helpers_and_library_operations_give_what_python_gives() {
         assert_eq!(answer(normalize_folder(case[0].as_str())), case[1], "{}", case[0]);
     }
     let dir = tempfile::tempdir().unwrap();
-    let root = fs::canonicalize(dir.path()).unwrap();
+    let root = crate::platform::canonicalize_clean(dir.path()).unwrap();
     for step in golden["setup"].as_array().unwrap() {
         let path = root.join(step[1].as_str().unwrap());
         fs::create_dir_all(path.parent().unwrap()).unwrap();

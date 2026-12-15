@@ -567,7 +567,7 @@ fn the_send_writes_the_guards_spec_privately_and_removes_it_after() {
     let agent: RunAgent = Arc::new(move |prompt, cwd, command, _| {
         let hook = &command.settings.as_ref().unwrap()["hooks"]["PreToolUse"][0];
         let guard = hook["hooks"][0]["command"].as_str().unwrap().to_string();
-        let path = PathBuf::from(guard.rsplit_once(' ').unwrap().1);
+        let path = PathBuf::from(crate::pycompat::shlex_split(&guard).unwrap().pop().unwrap());
         #[cfg(unix)]
         let mode = {
             use std::os::unix::fs::PermissionsExt;

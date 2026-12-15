@@ -638,6 +638,7 @@ fn new_id() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
     use serde_json::Map;
 
     const DAY: &str = "2026-11-26";

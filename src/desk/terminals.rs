@@ -633,7 +633,11 @@ impl Desk {
         let folder = self.memory.dir.clone();
         mkdirs(&folder)?;
         let mut allowed = strings(&["Read", "Glob", "Grep"]);
-        allowed.extend(files.iter().map(|path| format!("Edit(./{})", path.to_string_lossy())));
+        allowed.extend(
+            files
+                .iter()
+                .map(|path| format!("Edit(./{})", crate::platform::path_to_posix(path))),
+        );
         let hooks = py_dumps(&json!({"hooks": self.state_hooks(key)}), None, true, false);
         // An agent of the desk, like the reviewers.
         let model = py_str(&self.cfg()["agents"]["model"]);

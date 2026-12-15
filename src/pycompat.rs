@@ -965,7 +965,38 @@ pub(crate) fn resolve_lenient(path: &Path, cwd: &Path) -> PathBuf {
     } else {
         join_real("", &format!("{base}/{text}"), &mut HashMap::new())
     };
-    PathBuf::from(if resolved.is_empty() { ".".to_string() } else { resolved })
+    let resolved = if resolved.is_empty() {
+        ".".to_string()
+    } else if cfg!(windows) && crate::platform::is_windows_drive_path(&resolved) {
+        resolved.replace('/', "\\")
+    } else {
+        resolved
+    };
+    let out = PathBuf::from(resolved);
+    #[cfg(windows)]
+    {
+        // Match Python's Path.resolve(strict=False) on Windows: expand 8.3 short names (e.g. RUNNER~1) and casing
+        // for the deepest existing prefix while preserving non-existent trailing parts.
+        let mut existing = out.as_path();
+        let mut tail: Vec<std::ffi::OsString> = Vec::new();
+        while !existing.exists() {
+            let Some(name) = existing.file_name() else {
+                return out;
+            };
+            let Some(parent) = existing.parent() else {
+                return out;
+            };
+            tail.push(name.to_os_string());
+            existing = parent;
+        }
+        if let Ok(mut real) = crate::platform::canonicalize_clean(existing) {
+            for part in tail.into_iter().rev() {
+                real.push(part);
+            }
+            return real;
+        }
+    }
+    out
 }
 
 fn join_path(base: &str, name: &str) -> String {
@@ -2116,13 +2147,23 @@ mod tests {
         assert_eq!(py_path_name(r"C:\Users\dev\plan.md"), "plan.md");
         assert_eq!(py_path_suffix(r"C:\Users\dev\.bahia"), "");
         assert_eq!(py_path_suffix(r"C:\Users\dev\plan.md"), ".md");
+        let want_docs = if cfg!(windows) {
+            PathBuf::from(r"C:\Users\dev\docs\plan.md")
+        } else {
+            PathBuf::from("C:/Users/dev/docs/plan.md")
+        };
         assert_eq!(
             resolve_lenient(Path::new(r"C:\Users\dev\work\..\docs\plan.md"), Path::new(r"C:\Other")),
-            PathBuf::from("C:/Users/dev/docs/plan.md")
+            want_docs
         );
+        let want_root = if cfg!(windows) {
+            PathBuf::from(r"C:\")
+        } else {
+            PathBuf::from("C:/")
+        };
         assert_eq!(
             resolve_lenient(Path::new(r"..\..\.."), Path::new(r"C:\Users")),
-            PathBuf::from("C:/")
+            want_root
         );
 
         let win_env: Env = [

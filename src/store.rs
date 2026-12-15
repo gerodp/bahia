@@ -1806,6 +1806,7 @@ mod tests {
     #[test]
     fn database_file_is_private_to_the_user() {
         let t = setup();
+        assert!(t.path.is_file());
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;

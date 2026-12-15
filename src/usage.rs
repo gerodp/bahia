@@ -565,6 +565,7 @@ mod tests {
     #[test]
     fn database_is_private_and_uses_wal() {
         let t = setup();
+        assert!(t.path.is_file());
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;

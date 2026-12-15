@@ -537,11 +537,7 @@ pub(crate) fn artifact_files(claude_tmp: &Path, item: &Item) -> Vec<(String, Pat
     if !is_symlink(&folder) && folder.is_dir() && resolved(&folder).starts_with(resolved(cwd)) {
         for path in rglob(&folder) {
             if no_symlinks_under(&folder, &path) && path.is_file() {
-                let rel = path
-                    .strip_prefix(&folder)
-                    .expect("below the folder")
-                    .to_string_lossy()
-                    .to_string();
+                let rel = crate::platform::path_to_posix(path.strip_prefix(&folder).expect("below the folder"));
                 own.push((rel, path));
             }
         }

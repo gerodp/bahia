@@ -50,14 +50,15 @@ fn no_browser(_: &str) -> Option<PathBuf> {
 #[test]
 fn on_macos_a_chromium_browser_opens_an_app_window() {
     let home = tempfile::tempdir().unwrap();
-    let exists = |p: &Path| p == Path::new("/Applications/Microsoft Edge.app");
+    let edge = PathBuf::from("/Applications").join("Microsoft Edge.app");
+    let exists = |p: &Path| p == edge;
     let argv = app_window_command(URL, "darwin", &exists, &no_browser, home.path(), &fake_read_key);
     assert_eq!(
         argv.unwrap(),
         [
             "open",
             "-na",
-            "/Applications/Microsoft Edge.app",
+            &edge.to_string_lossy(),
             "--args",
             &format!("--app={URL}")
         ]
@@ -79,14 +80,15 @@ fn on_macos_the_desk_installed_as_an_app_opens_as_that_app() {
 fn the_app_of_another_desk_is_not_this_one() {
     let home = tempfile::tempdir().unwrap();
     installed(home.path(), "Brave Browser", "bahia", "http://127.0.0.1:8790/");
-    let exists = |p: &Path| p == Path::new("/Applications/Google Chrome.app");
+    let chrome = PathBuf::from("/Applications").join("Google Chrome.app");
+    let exists = |p: &Path| p == chrome;
     let argv = app_window_command(URL, "darwin", &exists, &no_browser, home.path(), &fake_read_key);
     assert_eq!(
         argv.unwrap(),
         [
             "open",
             "-na",
-            "/Applications/Google Chrome.app",
+            &chrome.to_string_lossy(),
             "--args",
             &format!("--app={URL}")
         ]
@@ -583,14 +585,14 @@ fn its_icon_is_made_in_every_size_from_the_desks_own() {
     let sized: Vec<&Vec<String>> = ran.iter().filter(|argv| argv[0] == "sips").collect();
     assert_eq!(sized.len(), 10);
     // The desk's own icon, written where sips reads it while it runs; gone with the temporary folder after.
-    assert!(sized.iter().all(|argv| argv[argv.len() - 3].ends_with("/icon-512.png")));
+    assert!(sized.iter().all(|argv| argv[argv.len() - 3].ends_with("icon-512.png")));
     let names: HashSet<&str> = sized.iter().map(|argv| py_name(&argv[argv.len() - 1])).collect();
     assert!(names.contains("icon_512x512@2x.png"));
     assert_eq!(ran.last().unwrap()[..3], ["iconutil", "-c", "icns"]);
 }
 
 fn py_name(path: &str) -> &str {
-    path.rsplit('/').next().unwrap()
+    path.rsplit(['/', '\\']).next().unwrap()
 }
 
 #[test]

@@ -233,17 +233,13 @@ impl Runner for RealRunner {
             }
         };
         let _ = writer.join();
+        #[cfg(unix)]
         let returncode = status.code().unwrap_or_else(|| {
-            #[cfg(unix)]
-            {
-                use std::os::unix::process::ExitStatusExt;
-                -status.signal().unwrap_or(0)
-            }
-            #[cfg(not(unix))]
-            {
-                -1
-            }
+            use std::os::unix::process::ExitStatusExt;
+            -status.signal().unwrap_or(0)
         });
+        #[cfg(not(unix))]
+        let returncode = status.code().unwrap_or(-1);
         let stdout = text_mode(take(&out), &name)?;
         if returncode != 0 {
             let stderr = text_mode(take(&err), &name)?;

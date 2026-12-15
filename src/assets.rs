@@ -57,6 +57,7 @@ impl Assets {
     pub fn text(&self, rel: &str) -> Option<String> {
         self.get(rel)
             .and_then(|bytes| String::from_utf8(bytes.into_owned()).ok())
+            .map(|s| s.replace("\r\n", "\n"))
     }
 
     /// `embedded`, or the folder's path, for the startup line.
