@@ -6,7 +6,7 @@ What bahia does not do, what has only been checked against fakes, and the rough 
 
 - GitHub.com and Bitbucket Cloud only: no GitHub Enterprise Server, GitLab or Bitbucket Data Center.
 - macOS and Linux today; **Windows is work in progress** (sessions currently rely on Unix PTYs and need a ConPTY backend).
-- **Agent backends:** Claude Code has full support and Antigravity CLI (`agy`) is experimental; bahia is designed to be agent-agnostic, and additional CLI agents (e.g. Codex CLI) are planned.
+- **Agent backends:** Claude Code and Antigravity CLI (`agy`) are supported for tasks and coordination (headless reviews and the memory session run in Claude Code); bahia is designed to be agent-agnostic, and additional CLI agents (e.g. Codex CLI) are planned.
 - GitHub allows one pending review per person per pull request. If you already have one, **Save as draft** fails with GitHub's message.
 - Line comments must point at lines in the diff, or GitHub rejects the review. Edit the line in the panel and try again.
 - Whether GitHub accepts a review published on a pull request that is already merged is not known: its docs do not say. If it refuses, the publish shows GitHub's error.
@@ -17,7 +17,7 @@ These work in tests and in limited trials, and have not been used day to day:
 
 - **Slack.** The scan's sources (direct messages, mentions, threads, channels) are unit-tested only; a scan of a real workspace with per-project settings has not been checked.
 - **Bitbucket Cloud.** `bitbucket.rs` follows the REST reference and is tested with fakes. Pull requests only (no issues), no ignored authors, and a review that fails halfway is posted again whole on a retry.
-- **Antigravity (`agy`).** Checked with the real CLI on synthetic folders. Not there: **Review** and **Watch PR**, the coordination reading a task's transcript, answering its permission dialogs with `bahia task reply --permission`, and learning from its sessions. `agy` has no event for a permission question, so a session that asks you shows as working. In a git worktree, `agy`'s sandbox keeps the worktree itself as the writable workspace (passing `--add-dir <repo/.git>` makes `agy` switch its command working directory to `.git`), so git commands that write to the main repository's `.git` folder may ask to run outside the sandbox.
+- **Antigravity (`agy`) remaining gaps.** Interactive tasks, multiple sessions, native brain artifacts, transcripts (`task tail`, `continue_task`), live tool activity, `ask_question` asking state, `Stop` summaries, and coordination `Summarize tasks` are supported. Remaining upstream gaps: `agy` has no hook event for terminal permission prompts (so a permission prompt still shows as working, and `bahia task reply --permission` stays Claude-only), and headless reviews / memory sessions stay on Claude Code. In a git worktree, `agy`'s sandbox keeps the worktree itself as the writable workspace (passing `--add-dir <repo/.git>` makes `agy` switch its command working directory to `.git`), so git commands that write to the main repository's `.git` folder may ask to run outside the sandbox.
 
 ## Checked only on a test desk
 

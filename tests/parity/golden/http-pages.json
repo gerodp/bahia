@@ -25,8 +25,8 @@
       "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
     },
     "body": {
-      "length": 11900,
-      "fnv1a": "3dda6bec3453c42f"
+      "length": 11907,
+      "fnv1a": "68804c94d2990d36"
     }
   },
   {
@@ -64,8 +64,8 @@
       "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
     },
     "body": {
-      "length": 173256,
-      "fnv1a": "04a3b6d6e7319595"
+      "length": 173823,
+      "fnv1a": "d5f5d0c967dec37a"
     }
   },
   {

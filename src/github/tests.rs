@@ -1015,6 +1015,41 @@ fn antigravitys_hooks_go_in_the_worktree_hidden_from_git() {
 }
 
 #[test]
+fn release_local_keeps_worktree_with_legacy_deskhand_artifacts() {
+    let l = local();
+    let cwd = l.prepare(6);
+    fs::create_dir_all(cwd.join(".deskhand-artifacts")).unwrap();
+    fs::write(cwd.join(".deskhand-artifacts/report.html"), "<h1>old</h1>").unwrap();
+    // Exclude it from git status as old repos had it, so release_local must check the folder directly.
+    let exclude = l.repo.join(".git/info/exclude");
+    let mut existing = fs::read_to_string(&exclude).unwrap_or_default();
+    existing.push_str("\n.deskhand-artifacts/\n");
+    fs::write(&exclude, existing).unwrap();
+    assert!(!l.github.release_local(&l.repo, &l.data, 6, "main").unwrap());
+    assert!(cwd.exists());
+}
+
+#[test]
+fn strip_symlinked_artifacts_also_strips_legacy_deskhand_folder() {
+    let dir = tempfile::tempdir().unwrap();
+    let secret = dir.path().join("secret.md");
+    fs::write(&secret, "secret").unwrap();
+    let work1 = dir.path().join("work1");
+    fs::create_dir(&work1).unwrap();
+    std::os::unix::fs::symlink(&secret, work1.join(".deskhand-artifacts")).unwrap();
+    strip_symlinked_artifacts(&work1).unwrap();
+    assert!(!work1.join(".deskhand-artifacts").exists() && !work1.join(".deskhand-artifacts").is_symlink());
+
+    let work2 = dir.path().join("work2");
+    fs::create_dir_all(work2.join(".deskhand-artifacts")).unwrap();
+    std::os::unix::fs::symlink(&secret, work2.join(".deskhand-artifacts/leak.md")).unwrap();
+    fs::write(work2.join(".deskhand-artifacts/ok.md"), "# ok").unwrap();
+    strip_symlinked_artifacts(&work2).unwrap();
+    assert!(!work2.join(".deskhand-artifacts/leak.md").is_symlink());
+    assert!(work2.join(".deskhand-artifacts/ok.md").is_file());
+}
+
+#[test]
 fn a_repository_with_antigravity_hooks_of_its_own_keeps_them() {
     let l = local();
     fs::create_dir(l.repo.join(".agents")).unwrap();

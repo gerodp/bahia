@@ -486,6 +486,7 @@ impl T {
             bitbucket: None,
             usage: None,
             backup: None,
+            agy_brain_dir: Some(self.data.join("agy-brain")),
         };
         change(&mut options);
         P {
@@ -1930,6 +1931,55 @@ fn record_new_artifacts_ignores_symlinks() {
         .record_new_artifacts(item_id, work.to_str().unwrap(), &t.item(item_id).meta)
         .unwrap();
     assert!(t.store.feed(10, None, &[]).unwrap().is_empty());
+}
+
+#[test]
+fn record_new_artifacts_includes_legacy_and_antigravity_brain_files() {
+    use std::os::unix::fs::PermissionsExt;
+    let t = setup();
+    let brain = t.data.join("agy-brain");
+    fs::create_dir_all(&brain).unwrap();
+    fs::set_permissions(&brain, fs::Permissions::from_mode(0o700)).unwrap();
+    let work = t.data.join("task-agy-feed");
+    fs::create_dir_all(work.join(".deskhand-artifacts")).unwrap();
+    fs::write(work.join(".deskhand-artifacts/old.html"), "<h1>old</h1>").unwrap();
+    let item_id = t.observe(
+        "task",
+        "task:agy-feed",
+        "1",
+        json!({"project": "alpha", "tool": "antigravity"}),
+    );
+    t.store.claim_next().unwrap();
+    t.store
+        .set_session(item_id, "s-agy", work.to_str().unwrap(), "antigravity")
+        .unwrap();
+    t.store
+        .set_conversation(&format!("item-{item_id}"), "conv-feed-1")
+        .unwrap();
+    let conv_dir = brain.join("conv-feed-1");
+    fs::create_dir_all(conv_dir.join("scratch")).unwrap();
+    fs::write(conv_dir.join("plan.md"), "# plan").unwrap();
+    fs::write(conv_dir.join("plan.md.metadata.json"), "{}").unwrap();
+    fs::write(conv_dir.join("scratch/chart.svg"), "<svg/>").unwrap();
+    let p = t.poller(FakeGitHub::empty());
+    p.poller
+        .record_new_artifacts(item_id, work.to_str().unwrap(), &t.item(item_id).meta)
+        .unwrap();
+    let summaries: Vec<String> = t
+        .store
+        .feed(10, Some(item_id), &[])
+        .unwrap()
+        .into_iter()
+        .map(|e| e.summary)
+        .collect();
+    assert_eq!(
+        sorted(summaries),
+        [
+            "Created antigravity/plan.md",
+            "Created antigravity/scratch/chart.svg",
+            "Created old.html",
+        ]
+    );
 }
 
 // Beyond Python's tests -----------------------------------------------------------------------------------------------

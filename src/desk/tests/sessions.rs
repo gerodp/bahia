@@ -282,16 +282,31 @@ fn an_untrusted_task_tells_an_added_session_neither_title_nor_description() {
 }
 
 #[test]
-fn only_one_antigravity_session_per_task() {
+fn a_task_can_have_several_antigravity_sessions_with_per_session_env_key() {
     let t = session_case();
+    t.gh().writes_hooks = true;
     let item = started(&t);
-    let key = open(&t, &item, "antigravity", Some("free"));
-    t.store.clear_session_state(&key).unwrap(); // closed: still the task's
-    refusal(t.desk.open_session(&t.item(item.id), "antigravity", Some("free")));
-    refusal(
-        t.desk
-            .open_session(&started_in_antigravity(&t), "antigravity", Some("free")),
-    );
+    let cwd = PathBuf::from(item.cwd.as_deref().unwrap());
+    let hooks = cwd.join(".agents").join("hooks.json");
+
+    let k2 = open(&t, &item, "antigravity", Some("free"));
+    assert_eq!(t.terminals.launched().last().unwrap().env["BAHIA_SESSION_KEY"], k2);
+    let k3 = open(&t, &t.item(item.id), "antigravity", Some("continue"));
+    assert_eq!(t.terminals.launched().last().unwrap().env["BAHIA_SESSION_KEY"], k3);
+    assert_eq!(resolved(&t, &k2).env["BAHIA_SESSION_KEY"], k2);
+    assert_eq!(resolved(&t, &k3).env["BAHIA_SESSION_KEY"], k3);
+
+    // Removing one added Antigravity session keeps .agents/hooks.json while another Antigravity session remains.
+    t.desk.remove_session(&t.item(item.id), 2).unwrap();
+    assert!(hooks.exists());
+    // Removing the last Antigravity session removes the desk-written hooks file.
+    t.desk.remove_session(&t.item(item.id), 3).unwrap();
+    assert!(!hooks.exists());
+
+    // A task that started in Antigravity can also open another Antigravity session.
+    let agy_item = started_in_antigravity(&t);
+    let added = open(&t, &agy_item, "antigravity", Some("review"));
+    assert_eq!(t.terminals.launched().last().unwrap().env["BAHIA_SESSION_KEY"], added);
 }
 
 #[test]
@@ -509,7 +524,7 @@ fn continue_hands_over_the_last_session_that_worked() {
 }
 
 #[test]
-fn continue_after_an_antigravity_session_carries_only_the_task_and_the_branch() {
+fn continue_after_an_antigravity_session_reads_its_transcript_when_present() {
     let t = session_case();
     let item = in_repo(&t);
     said(
@@ -519,11 +534,71 @@ fn continue_after_an_antigravity_session_carries_only_the_task_and_the_branch() 
     t.store.mark_active(&format!("item-{}", item.id)).unwrap();
     let agy = open(&t, &item, "antigravity", Some("free"));
     t.store.mark_active(&agy).unwrap();
+    // Without a conversation yet, it falls back cleanly to the branch without reading the old Claude session.
     let key = open(&t, &t.item(item.id), "claude", Some("continue"));
     let message = first_message(&t, &key);
-    assert!(message.contains("cannot be read"));
+    assert!(message.contains("left no conversation to read"));
     assert!(message.contains("abc123 Add the route"));
     assert!(!message.contains("Old words"));
+
+    // Once the Antigravity session has a conversation transcript, Continue carries it over.
+    let agy_log = t
+        .data
+        .join("home/.gemini/antigravity-cli/brain/conv-agy-1/.system_generated/logs");
+    fs::create_dir_all(&agy_log).unwrap();
+    fs::write(
+        agy_log.join("transcript.jsonl"),
+        [
+            json!({"source": "USER_EXPLICIT", "type": "USER_INPUT", "content": "Wire /metrics too"}),
+            json!({"source": "MODEL", "type": "PLANNER_RESPONSE", "content": "Added /metrics handler."}),
+        ]
+        .iter()
+        .map(Value::to_string)
+        .collect::<Vec<_>>()
+        .join("\n")
+            + "\n",
+    )
+    .unwrap();
+    t.store.set_conversation(&agy, "conv-agy-1").unwrap();
+    t.store.mark_active(&agy).unwrap();
+    let key2 = open(&t, &t.item(item.id), "claude", Some("continue"));
+    let message2 = first_message(&t, &key2);
+    assert!(message2.contains("Wire /metrics too"));
+    assert!(message2.contains("Added /metrics handler."));
+    assert!(!message2.contains("Old words"));
+}
+
+#[test]
+fn antigravity_task_tail_reads_its_conversation_transcript() {
+    let t = session_case();
+    let item = started_in_antigravity(&t);
+    let key = format!("item-{}", item.id);
+    t.store.set_conversation(&key, "conv-tail-1").unwrap();
+    let agy_log = t
+        .data
+        .join("home/.gemini/antigravity-cli/brain/conv-tail-1/.system_generated/logs");
+    fs::create_dir_all(&agy_log).unwrap();
+    fs::write(
+        agy_log.join("transcript.jsonl"),
+        [
+            json!({"source": "USER_EXPLICIT", "type": "USER_INPUT", "content": "Add health endpoint"}),
+            json!({"source": "MODEL", "type": "PLANNER_RESPONSE", "content": "Implemented /health."}),
+        ]
+        .iter()
+        .map(Value::to_string)
+        .collect::<Vec<_>>()
+        .join("\n")
+            + "\n",
+    )
+    .unwrap();
+    let tail = t.desk.session_tail(&t.item(item.id), 30).unwrap();
+    assert_eq!(
+        tail["entries"],
+        json!([
+            {"who": "you", "text": "Add health endpoint"},
+            {"who": "antigravity", "text": "Implemented /health."},
+        ])
+    );
 }
 
 #[test]
@@ -979,11 +1054,18 @@ fn a_task_can_work_in_antigravity_in_its_own_worktree() {
         py_str(&hooks["PreInvocation"][0]["command"]).contains(&format!("session-state {key} working --antigravity"))
     );
     assert!(py_str(&hooks["Stop"][0]["command"]).contains(&format!("session-state {key} waiting --antigravity")));
-    // A PreToolUse hook without a decision denies the tool.
-    assert_eq!(
-        hooks.as_object().unwrap().keys().collect::<HashSet<_>>(),
-        HashSet::from([&"PreInvocation".to_string(), &"Stop".to_string()])
-    );
+    // PreToolUse tracks live activity / ask_question and steers external document writes into .bahia-artifacts/.
+    let pre = hooks["PreToolUse"].as_array().unwrap();
+    assert!(pre.iter().any(|g| {
+        g["matcher"] == "*"
+            && py_str(&g["hooks"][0]["command"]).contains(&format!("session-state {key} working --antigravity"))
+    }));
+    assert!(pre.iter().any(|g| {
+        g["matcher"] == "write_file"
+            && py_str(&g["hooks"][0]["command"]).contains("artifact-guard")
+            && py_str(&g["hooks"][0]["command"]).contains("--antigravity")
+    }));
+    assert_eq!(launch.env["BAHIA_SESSION_KEY"], key);
     // It waits for you until agy starts working: first it may ask you to trust the folder.
     assert_eq!((item.status.as_str(), states(&t)[&key].as_str()), ("ready", "waiting"));
     assert!(item.session_id.is_some_and(|s| !s.is_empty())); // started: the desk offers its terminal
@@ -1179,7 +1261,19 @@ fn the_coordination_runs_in_antigravity_and_never_edits() {
             py_str(&hooks["bahia"]["Stop"][0]["command"])
                 .contains(&format!("session-state {key} waiting --antigravity"))
         );
+        assert!(
+            py_str(&hooks["bahia"]["PreToolUse"][0]["hooks"][0]["command"])
+                .contains(&format!("session-state {key} working --antigravity"))
+        );
+        // Its quick action Summarize tasks uses the skill written under .agents/skills/summarize-tasks/SKILL.md.
+        let skill = fs::read_to_string(launch.cwd.join(".agents/skills/summarize-tasks/SKILL.md")).unwrap();
+        assert!(skill.contains("name: summarize-tasks"));
+        assert!(skill.contains("bahia artifacts write"));
+        if key == "coordination:all" {
+            assert!(skill.contains("--project default"));
+        }
         assert_eq!(launch.env["BAHIA_URL"], "http://127.0.0.1:8765");
+        assert_eq!(launch.env["BAHIA_SESSION_KEY"], key);
     }
 }
 

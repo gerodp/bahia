@@ -42,6 +42,8 @@ pub(crate) const MAX_BODY: i64 = 1_000_000;
 const MAX_ARTIFACT_RENDER: u64 = 10_000_000;
 /// Inside an item's working folder: what its session wrote for the person.
 pub(crate) const ARTIFACTS: &str = ".bahia-artifacts";
+/// Legacy artifacts folder from before the rename, kept as a read-only fallback for existing tasks.
+pub(crate) const LEGACY_ARTIFACTS: &str = ".deskhand-artifacts";
 static ARTIFACT: LazyLock<Regex> = LazyLock::new(|| re(r"^/items/(\d+)/artifacts/(.+)$"));
 static SAVED_ARTIFACT: LazyLock<Regex> = LazyLock::new(|| re(r"^/artifacts/([a-z0-9][a-z0-9-]{0,39})/(.+)$"));
 static ITEM_ARTIFACT_SAVE: LazyLock<Regex> = LazyLock::new(|| re(r"^/api/items/(\d+)/artifacts/save$"));
@@ -57,7 +59,14 @@ const ARTIFACT_NO_SCRIPT_CSP: &str = "sandbox; default-src 'none'; style-src 'un
 /// Claude Code gives each session a scratchpad, `/tmp/claude-<uid>/<cwd with / and . as ->/<session>/scratchpad`,
 /// and sessions often leave pages there: those show as artifacts too, under `scratchpad/`.
 const SCRATCH: &str = "scratchpad/";
+/// Antigravity CLI keeps each conversation's artifacts under `~/.gemini/antigravity-cli/brain/<conversationId>/`:
+/// viewable files there (and in its `scratch/` subfolder) show under `antigravity/`.
+pub(crate) const AGY_ARTIFACTS: &str = "antigravity/";
 const VIEWABLE: [&str; 6] = [".html", ".htm", ".md", ".pdf", ".svg", ".png"];
+const AGY_VIEWABLE: [&str; 10] = [
+    ".html", ".htm", ".md", ".pdf", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp",
+];
+static CONVERSATION_ID: LazyLock<Regex> = LazyLock::new(|| re(r"^[A-Za-z0-9-]{1,64}$"));
 const ARTIFACT_TYPES: [(&str, &str); 13] = [
     (".html", "text/html; charset=utf-8"),
     (".htm", "text/html; charset=utf-8"),
@@ -478,9 +487,9 @@ pub(crate) fn markdown_page(assets: &Assets, text: &str, selection_origin: Optio
     .into_bytes())
 }
 
-/// `claude_tmp` is a non-symlink folder owned by this user and not writable by group or others.
-fn safe_claude_tmp(claude_tmp: &Path) -> bool {
-    fs::symlink_metadata(claude_tmp)
+/// A non-symlink folder owned by this user and not writable by group or others.
+fn safe_user_dir(dir: &Path) -> bool {
+    fs::symlink_metadata(dir)
         .is_ok_and(|m| m.file_type().is_dir() && m.uid() == unsafe { libc::getuid() } && m.mode() & 0o022 == 0)
 }
 
@@ -491,7 +500,7 @@ fn children(folder: &Path) -> Vec<PathBuf> {
 
 /// Viewable non-symlink files at the top of the scratchpads of the sessions run in `cwd`, newest wins a name.
 pub(crate) fn scratch_pages(claude_tmp: &Path, cwd: &str) -> Vec<(String, PathBuf)> {
-    if !safe_claude_tmp(claude_tmp) {
+    if !safe_user_dir(claude_tmp) {
         return Vec::new();
     }
     let encoded: String = cwd
@@ -528,13 +537,88 @@ pub(crate) fn scratch_pages(claude_tmp: &Path, cwd: &str) -> Vec<(String, PathBu
     pages
 }
 
-/// An item's artifacts, as the page names them, and where each is: its own first, then its sessions' scratchpads.
-pub(crate) fn artifact_files(claude_tmp: &Path, item: &Item) -> Vec<(String, PathBuf)> {
-    let Some(cwd_text) = item.cwd.as_deref().filter(|c| !c.is_empty()) else {
+/// Viewable non-symlink files written by Antigravity sessions under `<agy_brain_dir>/<conversationId>/` (top-level
+/// artifacts and `scratch/` files; hidden folders and `.metadata.json` sidecars skipped). Newest wins a name.
+pub(crate) fn agy_pages(agy_brain_dir: &Path, conversations: &[String]) -> Vec<(String, PathBuf)> {
+    if conversations.is_empty() || !safe_user_dir(agy_brain_dir) {
         return Vec::new();
-    };
-    let cwd = Path::new(cwd_text);
-    let folder = cwd.join(ARTIFACTS);
+    }
+    let mut found: Vec<(f64, String, PathBuf)> = Vec::new();
+    for conv_id in conversations {
+        if !CONVERSATION_ID.is_match(conv_id) {
+            continue;
+        }
+        let base = agy_brain_dir.join(conv_id);
+        if is_symlink(&base) || !base.is_dir() {
+            continue;
+        }
+        let mut candidates: Vec<(String, PathBuf)> = Vec::new();
+        for entry in children(&base) {
+            let name = py_path_name(&entry.to_string_lossy()).to_string();
+            if name.starts_with('.') {
+                continue;
+            }
+            if name == "scratch" && !is_symlink(&entry) && entry.is_dir() {
+                for page in children(&entry) {
+                    let sub_name = py_path_name(&page.to_string_lossy()).to_string();
+                    if sub_name.starts_with('.') {
+                        continue;
+                    }
+                    candidates.push((format!("scratch/{sub_name}"), page));
+                }
+            } else {
+                candidates.push((name, entry));
+            }
+        }
+        for (rel, page) in candidates {
+            if rel.ends_with(".metadata.json") {
+                continue;
+            }
+            if !AGY_VIEWABLE.contains(&py_path_suffix(&rel).to_lowercase().as_str()) {
+                continue;
+            }
+            if !no_symlinks_under(agy_brain_dir, &page) || !page.is_file() {
+                continue;
+            }
+            let Ok(meta) = page.metadata() else { continue };
+            let mtime = meta.mtime() as f64 + f64::from(meta.mtime_nsec() as u32) / 1e9;
+            found.push((mtime, rel, page));
+        }
+    }
+    found.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut pages: Vec<(String, PathBuf)> = Vec::new();
+    for (_, rel, page) in found {
+        match pages.iter_mut().find(|(n, _)| *n == rel) {
+            Some(entry) => entry.1 = page,
+            None => pages.push((rel, page)),
+        }
+    }
+    pages
+}
+
+/// Conversation ids recorded for any Antigravity session of `item` (its first session and any added sessions).
+pub(crate) fn item_conversations(store: &Store, item: &Item) -> Vec<String> {
+    let mut keys = vec![format!("item-{}", item.id)];
+    for session in item.sessions.as_deref().unwrap_or(&[]) {
+        if !keys.contains(&session.key) {
+            keys.push(session.key.clone());
+        }
+    }
+    let mut convs = Vec::new();
+    for key in keys {
+        if let Ok(Some(conv)) = store.conversation(&key)
+            && !conv.is_empty()
+            && !convs.contains(&conv)
+        {
+            convs.push(conv);
+        }
+    }
+    convs
+}
+
+/// Non-symlink files under `cwd/<dir_name>`, when `<dir_name>` is a real folder inside `cwd`.
+fn folder_artifacts(cwd: &Path, dir_name: &str) -> Vec<(String, PathBuf)> {
+    let folder = cwd.join(dir_name);
     let mut own: Vec<(String, PathBuf)> = Vec::new();
     if !is_symlink(&folder) && folder.is_dir() && resolved(&folder).starts_with(resolved(cwd)) {
         for path in rglob(&folder) {
@@ -549,21 +633,59 @@ pub(crate) fn artifact_files(claude_tmp: &Path, item: &Item) -> Vec<(String, Pat
         }
     }
     own.sort();
-    let mut scratch: Vec<(String, PathBuf)> = scratch_pages(claude_tmp, cwd_text)
-        .into_iter()
-        .map(|(name, path)| (format!("{SCRATCH}{name}"), path))
-        .collect();
-    scratch.sort();
+    own
+}
+
+/// An item's artifacts, as the page names them, and where each is: `.bahia-artifacts/` first, legacy
+/// `.deskhand-artifacts/` fallback, then Claude scratchpads and Antigravity brain artifacts.
+pub(crate) fn artifact_files_for(
+    claude_tmp: &Path,
+    agy_brain_dir: Option<&Path>,
+    conversations: &[String],
+    item: &Item,
+) -> Vec<(String, PathBuf)> {
     let mut files: Vec<(String, PathBuf)> = Vec::new();
-    for (name, path) in own.into_iter().chain(scratch) {
-        match files.iter_mut().find(|(n, _)| *n == name) {
-            Some(entry) => entry.1 = path,
-            None => files.push((name, path)),
+    let mut push_keep_first = |entries: Vec<(String, PathBuf)>| {
+        for (name, path) in entries {
+            if !files.iter().any(|(n, _)| *n == name) {
+                files.push((name, path));
+            }
         }
+    };
+    if let Some(cwd_text) = item.cwd.as_deref().filter(|c| !c.is_empty()) {
+        let cwd = Path::new(cwd_text);
+        let mut own = folder_artifacts(cwd, ARTIFACTS);
+        for (name, path) in folder_artifacts(cwd, LEGACY_ARTIFACTS) {
+            if !own.iter().any(|(n, _)| *n == name) {
+                own.push((name, path));
+            }
+        }
+        own.sort_by(|a, b| a.0.cmp(&b.0));
+        push_keep_first(own);
+        let mut scratch: Vec<(String, PathBuf)> = scratch_pages(claude_tmp, cwd_text)
+            .into_iter()
+            .map(|(name, path)| (format!("{SCRATCH}{name}"), path))
+            .collect();
+        scratch.sort();
+        push_keep_first(scratch);
+    }
+    if let Some(brain) = agy_brain_dir {
+        let mut agy: Vec<(String, PathBuf)> = agy_pages(brain, conversations)
+            .into_iter()
+            .map(|(name, path)| (format!("{AGY_ARTIFACTS}{name}"), path))
+            .collect();
+        agy.sort();
+        push_keep_first(agy);
     }
     files
 }
 
+#[cfg(test)]
+pub(crate) fn artifact_files(claude_tmp: &Path, item: &Item) -> Vec<(String, PathBuf)> {
+    artifact_files_for(claude_tmp, None, &[], item)
+}
+
+#[cfg(test)]
 pub(crate) fn artifacts_of(claude_tmp: &Path, item: &Item) -> Vec<String> {
     artifact_files(claude_tmp, item)
         .into_iter()
@@ -572,9 +694,9 @@ pub(crate) fn artifacts_of(claude_tmp: &Path, item: &Item) -> Vec<String> {
 }
 
 /// When each of an item's artifacts last changed. One a session removes meanwhile is left out.
-fn artifact_times(claude_tmp: &Path, item: &Item) -> Map<String, Value> {
+fn artifact_times_for(files: &[(String, PathBuf)]) -> Map<String, Value> {
     let mut times = Map::new();
-    for (name, path) in artifact_files(claude_tmp, item) {
+    for (name, path) in files {
         let Ok(meta) = path.metadata() else {
             continue;
         };
@@ -584,7 +706,7 @@ fn artifact_times(claude_tmp: &Path, item: &Item) -> Map<String, Value> {
         let micros = (mtime.fract() * 1e6).round_ties_even();
         let seconds = mtime.trunc() as i64 + i64::from(micros >= 1e6) - i64::from(micros < 0.0);
         if let Some(when) = DateTime::<Utc>::from_timestamp(seconds, 0) {
-            times.insert(name, json!(iso_utc(when)));
+            times.insert(name.clone(), json!(iso_utc(when)));
         }
     }
     times
@@ -1078,6 +1200,8 @@ pub(crate) struct Options {
     pub coord_token: Option<String>,
     /// Claude Code's folder of session scratchpads, `/tmp/claude-<uid>`.
     pub claude_tmp: PathBuf,
+    /// Antigravity CLI's folder of conversation artifacts, `~/.gemini/antigravity-cli/brain`.
+    pub agy_brain_dir: PathBuf,
 }
 
 pub(crate) struct Server {
@@ -1367,30 +1491,41 @@ impl Routes {
 
     fn resolve_item_artifact(&self, item: Option<&Item>, rel: &str) -> Option<PathBuf> {
         let item = item?;
-        let cwd_text = item.cwd.as_deref().filter(|c| !c.is_empty())?;
         if rel.contains('\0') {
             return None;
         }
-        let target = if let Some(name) = rel.strip_prefix(SCRATCH) {
+        let target = if let Some(name) = rel.strip_prefix(AGY_ARTIFACTS) {
+            let convs = item_conversations(&self.o.store, item);
+            agy_pages(&self.o.agy_brain_dir, &convs)
+                .into_iter()
+                .find(|(n, _)| n == name)
+                .map(|(_, path)| path)
+        } else if let Some(name) = rel.strip_prefix(SCRATCH) {
+            let cwd_text = item.cwd.as_deref().filter(|c| !c.is_empty())?;
             // Only non-symlink names it listed.
             scratch_pages(&self.o.claude_tmp, cwd_text)
                 .into_iter()
                 .find(|(n, _)| n == name)
                 .map(|(_, path)| path)
         } else {
+            let cwd_text = item.cwd.as_deref().filter(|c| !c.is_empty())?;
             let cwd = Path::new(cwd_text);
-            let folder_raw = cwd.join(ARTIFACTS);
-            if is_symlink(&folder_raw) || !folder_raw.is_dir() {
-                return None;
-            }
-            if !resolved(&folder_raw).starts_with(resolved(cwd)) {
-                return None;
-            }
-            let candidate = folder_raw.join(rel);
-            if !no_symlinks_under(&folder_raw, &candidate) {
-                return None;
-            }
-            Some(resolved(&candidate))
+            let resolve_in = |dir_name: &str| -> Option<PathBuf> {
+                let folder_raw = cwd.join(dir_name);
+                if is_symlink(&folder_raw) || !folder_raw.is_dir() {
+                    return None;
+                }
+                if !resolved(&folder_raw).starts_with(resolved(cwd)) {
+                    return None;
+                }
+                let candidate = folder_raw.join(rel);
+                if !no_symlinks_under(&folder_raw, &candidate) {
+                    return None;
+                }
+                let target = resolved(&candidate);
+                target.is_file().then_some(target)
+            };
+            resolve_in(ARTIFACTS).or_else(|| resolve_in(LEGACY_ARTIFACTS))
         };
         target.filter(|t| t.is_file())
     }
@@ -1748,8 +1883,10 @@ impl Routes {
         let mut value = row(item);
         value["sessions"] = json!(shown);
         value["terminal_open"] = json!((self.o.terminal_open)(&format!("item-{}", item.id)));
-        value["artifacts"] = json!(artifacts_of(&self.o.claude_tmp, item));
-        value["artifact_times"] = Value::Object(artifact_times(&self.o.claude_tmp, item));
+        let convs = item_conversations(&self.o.store, item);
+        let files = artifact_files_for(&self.o.claude_tmp, Some(&self.o.agy_brain_dir), &convs, item);
+        value["artifacts"] = json!(files.iter().map(|(name, _)| name).collect::<Vec<_>>());
+        value["artifact_times"] = Value::Object(artifact_times_for(&files));
         value["saved_artifacts"] = Value::Object(self.o.artifacts.saved_from_item(&owner_id, item.id));
         value["project"] = json!(owner_id);
         Ok(value)

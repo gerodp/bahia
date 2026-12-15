@@ -242,8 +242,14 @@ function sessionToShow(item, front) {
   return (item.sessions || []).find((s) => s.open)?.key || null;
 }
 
-// A task has one Antigravity session at most: agy reads its hooks from a file of the folder.
-const antigravityTaken = (item) => (item.sessions || []).some((s) => s.tool === "antigravity");
+// Task quick actions (Review, Watch PR): always offered in Claude Code when the item supports them, and in
+// Antigravity when the matching skill is discovered for that repository/account.
+function availableTaskActions(actions, item, tool, discoveredSkills = []) {
+  if (tool === "claude") return actions.filter((a) => a.shows(item));
+  if (tool !== "antigravity") return [];
+  const names = new Set((discoveredSkills || []).map((s) => String(s?.name || s || "").toLowerCase()));
+  return actions.filter((a) => a.shows(item) && a.skill && names.has(a.skill.toLowerCase()));
+}
 
 // Only a task in a repository has a branch to review.
 const canReviewBranch = (item) => Boolean(item.meta?.repo || item.meta?.local_repo);
@@ -354,7 +360,7 @@ function artifactLinksInRows(rows, cols, places = {}) {
   return links;
 }
 
-function artifactTarget(path, { cwd = null, scratch = [], library = [] }) {
+function artifactTarget(path, { cwd = null, scratch = [], antigravity = [], artifacts = [], library = [] }) {
   const under = (folder) => {
     const prefix = folder.endsWith("/") ? folder : `${folder}/`;
     const rel = path.startsWith(prefix) ? path.slice(prefix.length) : "";
@@ -363,8 +369,19 @@ function artifactTarget(path, { cwd = null, scratch = [], library = [] }) {
   if (cwd) {
     const own = under(".bahia-artifacts") || under("./.bahia-artifacts") || under(`${cwd}/.bahia-artifacts`);
     if (own) return { kind: "item", path: own };
+    // Legacy artifact folders (e.g. from older tasks) open when the desk listed that file on the item.
+    const legacy = /^(?:\.\/)?\.[a-z0-9_-]+-artifacts\/(.+)$/.exec(path)
+      || (path.startsWith(`${cwd}/`) ? /^\.[a-z0-9_-]+-artifacts\/(.+)$/.exec(path.slice(cwd.length + 1)) : null);
+    if (legacy && !legacy[1].split("/").some((part) => part === ".." || part === ".") && artifacts.includes(legacy[1])) {
+      return { kind: "item", path: legacy[1] };
+    }
     const page = `scratchpad/${path.split("/").pop()}`;
     if (path.includes("/scratchpad/") && scratch.includes(page)) return { kind: "item", path: page };
+    const brain = /\/antigravity-cli\/brain\/[A-Za-z0-9-]+\/((?:scratch\/)?[^/]+)$/.exec(path);
+    if (brain) {
+      const agyPage = `antigravity/${brain[1]}`;
+      if (antigravity.includes(agyPage)) return { kind: "item", path: agyPage };
+    }
   }
   for (const { project, dir } of library) {
     const rel = under(dir);
@@ -693,7 +710,7 @@ const Projects = {
   taskRepoOptions, repoRowText, cloneRepo, viewForKey, colorOf, coordinationOf, isCoordination, restoreCoordination, neighbours, parkable, closable, startable, usesBitbucket,
   nextAfterClosing, reopenable, askingProjects, externalUrl, canFinalize, shouldAutoFoldList, filterFeed,
   buildArtifactTree, filterArtifacts, unsavedArtifactCount, lostWithTask, backupLine, artifactTime, artifactsByRecency, canPreviewArtifact, splitTaskSkills,
-  sessionLabel, sessionDot, newSessionDefaults, antigravityTaken, canReviewBranch, sessionToShow,
+  sessionLabel, sessionDot, newSessionDefaults, availableTaskActions, canReviewBranch, sessionToShow,
   MOSAIC_SIZES, FOLD_AFTER_MS, lastActive, mosaicKeys, mosaicSize, foldedSessions, restoreMosaic, mosaicForProject,
 };
 if (typeof module !== "undefined" && module.exports) module.exports = Projects;
