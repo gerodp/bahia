@@ -30,9 +30,12 @@ type Outcome<T> = Result<T, Box<dyn Error>>;
 /// page it asks them to open), and its tools that ask in a dialog (a multiple-choice question, a plan to approve).
 /// Not the reminder that it is idle, nor the others (signed in, a background session done).
 const ASKING_NOTIFICATIONS: [&str; 3] = ["permission_prompt", "elicitation_dialog", "elicitation_url_dialog"];
-const ASKING_TOOLS: [&str; 2] = ["AskUserQuestion", "ExitPlanMode"];
+const ASKING_TOOLS: [&str; 3] = ["AskUserQuestion", "ExitPlanMode", "ask_question"];
 
 static CONVERSATION_ID: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Za-z0-9-]{1,64}$").expect("valid"));
+static SESSION_KEY_ENV: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(?:item-\d+(?:\.\d+)?|coordination(?:=[a-z0-9][a-z0-9-]{0,39}|_all)?)$").expect("valid")
+});
 static SHELL_META: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[;|&><`\n\r]|\$\(").expect("valid"));
 const REVIEW_GIT_DENY: [&str; 15] = [
     "--output",
@@ -142,6 +145,26 @@ fn event_name(payload: &Payload) -> Option<&Value> {
     first_true([get(payload, "hook_event_name"), get(payload, "hookEventName")])
 }
 
+/// The tool name on a PreToolUse hook, under Claude Code's schema (`tool_name`) or Antigravity's (`toolCall.name`).
+fn tool_name(payload: &Payload) -> Option<&str> {
+    get(payload, "tool_name")
+        .as_str()
+        .filter(|s| !s.is_empty())
+        .or_else(|| {
+            get(payload, "toolCall")
+                .get("name")
+                .and_then(Value::as_str)
+                .filter(|s| !s.is_empty())
+        })
+}
+
+/// The tool arguments on a PreToolUse hook, under Claude Code's schema (`tool_input`) or Antigravity's (`toolCall.args`).
+fn tool_input(payload: &Payload) -> Option<&Map<String, Value>> {
+    get(payload, "tool_input")
+        .as_object()
+        .or_else(|| get(payload, "toolCall").get("args").and_then(Value::as_object))
+}
+
 fn cut(text: &str, n: usize) -> String {
     text.chars().take(n).collect()
 }
@@ -149,23 +172,24 @@ fn cut(text: &str, n: usize) -> String {
 /// Whether the hook reports a session asking the person something, not just done with its turn.
 pub(crate) fn asks(payload: &Payload) -> bool {
     let is = |value: &Value, list: &[&str]| value.as_str().is_some_and(|s| list.contains(&s));
-    if get(payload, "hook_event_name") == "Notification" {
+    if event_name(payload).is_some_and(|e| e == "Notification") {
         return is(get(payload, "notification_type"), &ASKING_NOTIFICATIONS);
     }
-    get(payload, "hook_event_name") == "PreToolUse" && is(get(payload, "tool_name"), &ASKING_TOOLS)
+    event_name(payload).is_some_and(|e| e == "PreToolUse")
+        && tool_name(payload).is_some_and(|t| ASKING_TOOLS.contains(&t))
 }
 
-/// What a session waits for, in one line, from what Claude Code hands the hook that reports it.
+/// What a session waits for, in one line, from what Claude Code or Antigravity hands the hook that reports it.
 ///
 /// A field of another JSON type than Claude Code sends, where Python's hook would crash, counts as missing.
 pub(crate) fn waiting_for(payload: &Payload) -> Option<String> {
-    if get(payload, "hook_event_name") == "PreToolUse" {
+    if event_name(payload).is_some_and(|e| e == "PreToolUse") {
         // A question in a dialog, or a plan to approve.
-        if get(payload, "tool_name") == "ExitPlanMode" {
+        if tool_name(payload) == Some("ExitPlanMode") {
             return Some("Its plan, for you to approve".into());
         }
-        let first = get(payload, "tool_input")
-            .get("questions")
+        let first = tool_input(payload)
+            .and_then(|i| i.get("questions"))
             .and_then(Value::as_array)
             .and_then(|q| q.first());
         let question = first
@@ -174,7 +198,7 @@ pub(crate) fn waiting_for(payload: &Payload) -> Option<String> {
             .filter(|q| !q.is_empty());
         return question.map(|q| cut(q, 160));
     }
-    if get(payload, "hook_event_name") == "Notification" {
+    if event_name(payload).is_some_and(|e| e == "Notification") {
         // The reminder that it is idle comes a while after it stopped, and says less than what it stopped with.
         if get(payload, "notification_type") == "idle_prompt" {
             return None;
@@ -190,18 +214,25 @@ pub(crate) fn waiting_for(payload: &Payload) -> Option<String> {
         .into_iter()
         .map(|line| line.trim_matches(|c| " \t#*->`".contains(c)))
         .rfind(|line| !line.is_empty());
-    last.map(|line| cut(line, 160))
+    if let Some(line) = last {
+        return Some(cut(line, 160));
+    }
+    // Antigravity's Stop hook omits last_assistant_message but gives transcriptPath.
+    if event_name(payload).is_some_and(|e| e == "Stop")
+        && let Some(tp) = get(payload, "transcriptPath").as_str().filter(|p| !p.is_empty())
+    {
+        return crate::sessions::last_assistant_line(Path::new(tp));
+    }
+    None
 }
 
 /// One-line live description of what a working session is doing right now, from its hook stdin.
 pub(crate) fn activity_from(payload: &Payload) -> Option<String> {
     let event = event_name(payload);
     if event.is_some_and(|e| e == "PreToolUse") {
-        let tool = get(payload, "tool_name")
-            .as_str()
-            .filter(|t| !t.is_empty() && !ASKING_TOOLS.contains(t))?;
+        let tool = tool_name(payload).filter(|t| !ASKING_TOOLS.contains(t))?;
         let empty = Map::new();
-        let input = get(payload, "tool_input").as_object().unwrap_or(&empty);
+        let input = tool_input(payload).unwrap_or(&empty);
         let field = |keys: &[&str]| first_true(keys.iter().map(|k| input.get(*k).unwrap_or(&Value::Null))).map(py_str);
         let name_of = |keys: &[&str]| {
             field(keys)
@@ -233,7 +264,7 @@ pub(crate) fn activity_from(payload: &Payload) -> Option<String> {
                     format!("Reading {name}")
                 }
             }
-            "Grep" | "Glob" => match field(&["pattern"]) {
+            "Grep" | "Glob" | "grep_search" | "find_by_name" => match field(&["pattern", "Pattern", "Query"]) {
                 Some(pattern) => format!("Searching {}", cut(&pattern, 60)),
                 None => format!("Using {tool}"),
             },
@@ -426,11 +457,12 @@ fn git_bash_to_windows(path: &str) -> String {
 /// Any file in its working directory is its own (part of the change, or in .bahia-artifacts/ for the person), and
 /// so are its project's artifacts library and Claude Code's folder (plans, memory). A document anywhere else (a
 /// scratchpad, /tmp) never reaches the desk; other files are not this guard's business.
-pub(crate) fn artifact_write_decision(
+pub(crate) fn artifact_write_decision_with_extra(
     file_path: &Value,
     workdir: &str,
     library: &str,
     claude_dir: &Path,
+    extra_allowed: Option<&Path>,
     cwd: &Path,
 ) -> Option<String> {
     let file_path = file_path.as_str()?;
@@ -450,11 +482,14 @@ pub(crate) fn artifact_write_decision(
     } else {
         resolve_lenient(&Path::new(&py_pure_path(workdir)).join(&file_path_norm), cwd)
     };
-    let folders = [
+    let mut folders = vec![
         resolve(workdir),
         resolve(library),
         resolve(&claude_dir.to_string_lossy()),
     ];
+    if let Some(extra) = extra_allowed {
+        folders.push(resolve(&extra.to_string_lossy()));
+    }
     if folders
         .iter()
         .any(|folder| crate::platform::path_within(&target, folder))
@@ -472,6 +507,17 @@ pub(crate) fn artifact_write_decision(
          the project's artifacts library, {library}. Write it there.",
         target.display(),
     ))
+}
+
+#[cfg(test)]
+pub(crate) fn artifact_write_decision(
+    file_path: &Value,
+    workdir: &str,
+    library: &str,
+    claude_dir: &Path,
+    cwd: &Path,
+) -> Option<String> {
+    artifact_write_decision_with_extra(file_path, workdir, library, claude_dir, None, cwd)
 }
 
 fn deny_json(reason: &str) -> String {
@@ -531,6 +577,16 @@ fn fail_closed(io: &mut Io, what: &str, guard: impl FnOnce(&mut Io) -> Outcome<O
 pub(super) fn session_state(key: &str, state: &str, antigravity: bool, io: &mut Io) -> i32 {
     fail_open(io, "session-state", |io| {
         let payload = payload_or_empty(io)?;
+        let env_key = if antigravity {
+            io.env
+                .get("BAHIA_SESSION_KEY")
+                .map(String::as_str)
+                .filter(|k| SESSION_KEY_ENV.is_match(k))
+                .map(str::to_string)
+        } else {
+            None
+        };
+        let key = env_key.as_deref().unwrap_or(key);
         let store = open_store(io.env)?;
         let idle = get(&payload, "notification_type") == "idle_prompt";
         let mut state = state;
@@ -576,14 +632,12 @@ pub(super) fn session_state(key: &str, state: &str, antigravity: bool, io: &mut 
                     store.set_task_activity(item_id, Some(&activity))?;
                 }
             } else if asking {
-                let tool = first_true([get(&payload, "tool_name"), get(&payload, "notification_type")]);
+                let tool = tool_name(&payload)
+                    .map(|t| json!(t))
+                    .or_else(|| first_true([get(&payload, "notification_type")]).cloned())
+                    .unwrap_or_else(|| json!(""));
                 let summary = said + reason.as_deref().unwrap_or("Waiting for your answer");
-                store.record_task_event(
-                    item_id,
-                    "asking",
-                    &summary,
-                    Some(&json!({"tool": tool.unwrap_or(&json!(""))})),
-                )?;
+                store.record_task_event(item_id, "asking", &summary, Some(&json!({"tool": tool})))?;
             } else if event_name(&payload).is_some_and(|e| e == "Stop")
                 && let Some(reason) = &reason
             {
@@ -613,7 +667,15 @@ pub(super) fn session_state(key: &str, state: &str, antigravity: bool, io: &mut 
             )?;
         }
         if antigravity {
-            writeln!(io.stdout, "{{}}")?; // no decision: carry on as it would
+            if hook == "PreToolUse" {
+                writeln!(
+                    io.stdout,
+                    "{}",
+                    py_dumps(&json!({"decision": "allow"}), None, true, false)
+                )?;
+            } else {
+                writeln!(io.stdout, "{{}}")?; // no decision: carry on as it would
+            }
         }
         Ok(())
     })
@@ -653,23 +715,54 @@ pub(super) fn review_bash_guard(io: &mut Io) -> i32 {
 }
 
 /// PreToolUse hook for a task's session: a document for the person goes in its folder or its project's library.
-pub(super) fn artifact_guard(workdir: &str, library: &str, io: &mut Io) -> i32 {
+pub(super) fn artifact_guard(workdir: &str, library: &str, antigravity: bool, io: &mut Io) -> i32 {
     fail_open(io, "artifact-guard", |io| {
         let payload = payload_or_empty(io)?;
-        if get(&payload, "tool_name") != "Write" {
+        let expected_tool = if antigravity { "write_file" } else { "Write" };
+        if tool_name(&payload) != Some(expected_tool) {
+            if antigravity {
+                writeln!(
+                    io.stdout,
+                    "{}",
+                    py_dumps(&json!({"decision": "allow"}), None, true, false)
+                )?;
+            }
             return Ok(());
         }
         let claude_dir = match io.env.get("CLAUDE_CONFIG_DIR").filter(|d| !d.is_empty()) {
             Some(dir) => PathBuf::from(dir),
             None => home_dir(io.env).join(".claude"),
         };
-        let file_path = get(&payload, "tool_input")
-            .as_object()
-            .and_then(|i| i.get("file_path"))
+        let path_key = if antigravity { "Path" } else { "file_path" };
+        let file_path = tool_input(&payload)
+            .and_then(|i| i.get(path_key))
             .unwrap_or(&Value::Null);
+        let extra = antigravity
+            .then(|| {
+                get(&payload, "artifactDirectoryPath")
+                    .as_str()
+                    .filter(|p| !p.is_empty())
+                    .map(Path::new)
+            })
+            .flatten();
         let cwd = std::env::current_dir()?;
-        if let Some(reason) = artifact_write_decision(file_path, workdir, library, &claude_dir, &cwd) {
-            writeln!(io.stdout, "{}", deny_json(&reason))?;
+        if let Some(reason) = artifact_write_decision_with_extra(file_path, workdir, library, &claude_dir, extra, &cwd)
+        {
+            if antigravity {
+                writeln!(
+                    io.stdout,
+                    "{}",
+                    py_dumps(&json!({"decision": "deny", "reason": reason}), None, true, false)
+                )?;
+            } else {
+                writeln!(io.stdout, "{}", deny_json(&reason))?;
+            }
+        } else if antigravity {
+            writeln!(
+                io.stdout,
+                "{}",
+                py_dumps(&json!({"decision": "allow"}), None, true, false)
+            )?;
         }
         Ok(())
     })
@@ -974,6 +1067,123 @@ mod tests {
         );
         let expected: std::collections::BTreeMap<String, String> = [("coordination".into(), "working".into())].into();
         assert_eq!(d.states(), expected);
+    }
+
+    #[test]
+    fn antigravity_pre_tool_use_tracks_live_activity_and_ask_question_and_allows() {
+        let d = desk();
+        let task = d.task();
+        let key = format!("item-{task}");
+        let edit = d.hook(
+            &["session-state", &key, "working", "--antigravity"],
+            &json!({
+                "hookEventName": "PreToolUse",
+                "conversationId": "conv-live-1",
+                "toolCall": {
+                    "id": "call_1",
+                    "name": "edit_file",
+                    "args": {"Path": "/repo/src/web.rs"}
+                }
+            }),
+        );
+        assert_eq!(
+            serde_json::from_str::<Value>(&edit.stdout).unwrap(),
+            json!({"decision": "allow"})
+        );
+        assert_eq!(d.store().get(task).unwrap().unwrap().meta["activity"], "Editing web.rs");
+        assert_eq!(d.states()[&key], "working");
+        assert!(!d.store().asking_sessions().unwrap().contains(&key));
+
+        let question = d.hook(
+            &["session-state", &key, "working", "--antigravity"],
+            &json!({
+                "hookEventName": "PreToolUse",
+                "conversationId": "conv-live-1",
+                "toolCall": {
+                    "id": "call_2",
+                    "name": "ask_question",
+                    "args": {"questions": [{"question": "Use option 2a?", "options": ["Yes", "No"]}]}
+                }
+            }),
+        );
+        assert_eq!(
+            serde_json::from_str::<Value>(&question.stdout).unwrap(),
+            json!({"decision": "allow"})
+        );
+        let card = d.store().get(task).unwrap().unwrap();
+        assert_eq!(
+            (
+                d.states()[&key].as_str(),
+                d.store().asking_sessions().unwrap().contains(&key),
+                card.status.as_str(),
+                &card.meta["waiting_for"]
+            ),
+            ("waiting", true, "ready", &json!("Use option 2a?"))
+        );
+        let events = d.store().feed(10, Some(task), &[]).unwrap();
+        assert_eq!(events[0].kind, "asking");
+        assert_eq!(events[0].summary, "Use option 2a?");
+        assert_eq!(events[0].detail, json!({"tool": "ask_question"}));
+    }
+
+    #[test]
+    fn antigravity_stop_hook_reads_last_assistant_line_from_transcript_path() {
+        let d = desk();
+        let task = d.task();
+        let key = format!("item-{task}");
+        let tp = d.dir.path().join("agy-transcript.jsonl");
+        std::fs::write(
+            &tp,
+            [
+                json!({"source": "USER_EXPLICIT", "type": "USER_INPUT", "content": "Check tests"}),
+                json!({"source": "MODEL", "type": "PLANNER_RESPONSE", "content": "Ran the suite.\n\n**All checks pass.**"}),
+            ]
+            .iter()
+            .map(Value::to_string)
+            .collect::<Vec<_>>()
+            .join("\n")
+                + "\n",
+        )
+        .unwrap();
+        let out = d.hook(
+            &["session-state", &key, "waiting", "--antigravity"],
+            &json!({
+                "hookEventName": "Stop",
+                "conversationId": "conv-stop-1",
+                "transcriptPath": tp.to_string_lossy()
+            }),
+        );
+        assert_eq!(out.stdout, "{}\n");
+        let card = d.store().get(task).unwrap().unwrap();
+        assert_eq!(card.meta["waiting_for"], json!("All checks pass."));
+        let events = d.store().feed(10, Some(task), &[]).unwrap();
+        assert_eq!(events[0].kind, "turn");
+        assert_eq!(events[0].summary, "All checks pass.");
+    }
+
+    #[test]
+    fn antigravity_session_state_prefers_bahia_session_key_env() {
+        let d = desk();
+        let task = d.task();
+        let store = d.store();
+        store.set_session(task, "s-1", "/w/t", "antigravity").unwrap();
+        let n2 = store.add_session(task, "antigravity", "review", Some("s-2")).unwrap();
+        let fallback_key = format!("item-{task}");
+        let env_key = format!("item-{task}.{n2}");
+        let mut env = d.env.clone();
+        env.insert("BAHIA_SESSION_KEY".into(), env_key.clone());
+        let ran = run_with(
+            &["session-state", &fallback_key, "working", "--antigravity"],
+            &env,
+            Some(&json!({"hookEventName": "PreInvocation", "conversationId": "conv-second"}).to_string()),
+        );
+        assert_eq!(ran.code, 0, "{}", ran.stderr);
+        assert_eq!(
+            d.store().conversation(&env_key).unwrap().as_deref(),
+            Some("conv-second")
+        );
+        assert_eq!(d.store().conversation(&fallback_key).unwrap(), None);
+        assert_eq!(d.states().get(&env_key).map(String::as_str), Some("working"));
     }
 
     #[test]
@@ -1378,6 +1588,45 @@ mod tests {
             run(json!({"tool_name": "mcp__files__Write", "tool_input": {"file_path": outside}})),
             ""
         );
+    }
+
+    #[test]
+    fn antigravity_artifact_guard_allows_workspace_library_and_brain_and_denies_outside() {
+        let g = guard();
+        let brain = g._dir.path().join("agy-brain/conv-1");
+        std::fs::create_dir_all(&brain).unwrap();
+        let env: Env = Env::new();
+        let (workdir, library) = (text(g.workdir.clone()), text(g.library.clone()));
+        let run = |stdin: Value| -> Value {
+            let ran = run_with(
+                &["artifact-guard", &workdir, &library, "--antigravity"],
+                &env,
+                Some(&stdin.to_string()),
+            );
+            assert_eq!(ran.code, 0, "{}", ran.stderr);
+            serde_json::from_str(&ran.stdout).expect("valid JSON output")
+        };
+        let outside = text(g.outside.join("stray.html"));
+        let denied = run(json!({
+            "hookEventName": "PreToolUse",
+            "artifactDirectoryPath": text(brain.clone()),
+            "toolCall": {"name": "write_file", "args": {"Path": outside}}
+        }));
+        assert_eq!(denied["decision"], "deny");
+        assert!(denied["reason"].as_str().unwrap().contains(".bahia-artifacts"));
+
+        for allowed_path in [
+            text(g.workdir.join(".bahia-artifacts/plan.md")),
+            text(g.library.join("saved.md")),
+            text(brain.join("plan.md")),
+        ] {
+            let ok = run(json!({
+                "hookEventName": "PreToolUse",
+                "artifactDirectoryPath": text(brain.clone()),
+                "toolCall": {"name": "write_file", "args": {"Path": allowed_path}}
+            }));
+            assert_eq!(ok, json!({"decision": "allow"}), "should allow {allowed_path}");
+        }
     }
 
     #[test]

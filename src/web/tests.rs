@@ -499,6 +499,7 @@ impl Desk {
             bitbucket_tokens: extras.bitbucket_tokens,
             coord_token: extras.coord_token,
             claude_tmp: root.join("claude-tmp"),
+            agy_brain_dir: root.join("agy-brain"),
         })
         .unwrap();
         let port = server.port();
@@ -1758,6 +1759,138 @@ fn pages_left_in_the_sessions_scratchpad_are_artifacts_too() {
         desk.get(&format!("/items/{item_id}/artifacts/scratchpad/../../../secret.txt"))
             .status,
         404
+    );
+}
+
+#[test]
+fn legacy_deskhand_artifacts_are_listed_served_and_saved_with_bahia_taking_precedence() {
+    let desk = Desk::new();
+    let item_id = desk.observe("task", "task:legacy", "1", json!({"project": "default"}));
+    let cwd = desk.root.join("task-legacy");
+    fs::create_dir_all(&cwd).unwrap();
+    desk.store
+        .set_session(item_id, "sess-legacy", cwd.to_str().unwrap(), "claude")
+        .unwrap();
+    let legacy = cwd.join(".deskhand-artifacts");
+    let current = cwd.join(".bahia-artifacts");
+    write(&legacy.join("embedding-model-evaluation-report.html"), "<h1>old</h1>");
+    write(&legacy.join("shared.md"), "# from legacy");
+    write(&current.join("shared.md"), "# from bahia");
+    #[cfg(unix)]
+    {
+        // Symlink in legacy folder must never be listed, served, or saved.
+        let secret = desk.root.join("secret.md");
+        write(&secret, "SECRET");
+        std::os::unix::fs::symlink(&secret, legacy.join("leak.md")).unwrap();
+    }
+
+    let listed = desk.get(&format!("/api/items/{item_id}")).body["artifacts"].clone();
+    assert_eq!(listed, json!(["embedding-model-evaluation-report.html", "shared.md"]));
+
+    let old_report = desk.get(&format!(
+        "/items/{item_id}/artifacts/embedding-model-evaluation-report.html"
+    ));
+    assert_eq!(old_report.status, 200);
+    assert!(old_report.text().contains("<h1>old</h1>"));
+
+    // .bahia-artifacts/ wins when the same relative path exists in both.
+    let shared = desk.get(&format!("/items/{item_id}/artifacts/shared.md"));
+    assert_eq!(shared.status, 200);
+    assert!(shared.text().contains("# from bahia"));
+
+    #[cfg(unix)]
+    assert_eq!(desk.get(&format!("/items/{item_id}/artifacts/leak.md")).status, 404);
+
+    let saved = desk.post(
+        &format!("/api/items/{item_id}/artifacts/save"),
+        json!({"path": "embedding-model-evaluation-report.html", "title": "Eval Report"}),
+    );
+    assert_eq!(saved.status, 201);
+}
+
+#[test]
+fn antigravity_brain_artifacts_are_listed_served_and_saved() {
+    let desk = Desk::new();
+    let brain = desk.root.join("agy-brain");
+    fs::create_dir_all(&brain).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&brain, fs::Permissions::from_mode(0o700)).unwrap();
+    }
+    let item_id = desk.observe(
+        "task",
+        "task:agy-art",
+        "1",
+        json!({"project": "default", "tool": "antigravity"}),
+    );
+    let cwd = desk.root.join("task-agy");
+    fs::create_dir_all(&cwd).unwrap();
+    desk.store
+        .set_session(item_id, "s-agy-1", cwd.to_str().unwrap(), "antigravity")
+        .unwrap();
+    desk.store
+        .set_conversation(&format!("item-{item_id}"), "conv-agy-1")
+        .unwrap();
+    let n2 = desk
+        .store
+        .add_session(item_id, "antigravity", "review", Some("s-agy-2"))
+        .unwrap();
+    desk.store
+        .set_conversation(&format!("item-{item_id}.{n2}"), "conv-agy-2")
+        .unwrap();
+
+    let conv1 = brain.join("conv-agy-1");
+    let conv2 = brain.join("conv-agy-2");
+    write(&conv1.join("plan.md"), "# Plan");
+    write(&conv1.join("plan.md.metadata.json"), r#"{"summary":"meta"}"#);
+    write(&conv1.join("scratch/diagram.html"), "<h1>diag</h1>");
+    write(&conv1.join("scratch/helper.py"), "print(1)");
+    write(&conv1.join(".system_generated/logs/transcript.jsonl"), "{}\n");
+    write(&conv2.join("review.md"), "# Review");
+    let secret = desk.root.join("secret-agy.md");
+    write(&secret, "TOP SECRET");
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&secret, conv1.join("leak.md")).unwrap();
+
+    let listed = desk.get(&format!("/api/items/{item_id}")).body["artifacts"].clone();
+    assert_eq!(
+        listed,
+        json!([
+            "antigravity/plan.md",
+            "antigravity/review.md",
+            "antigravity/scratch/diagram.html",
+        ])
+    );
+
+    let plan = desk.get(&format!("/items/{item_id}/artifacts/antigravity/plan.md"));
+    assert_eq!(plan.status, 200);
+    assert!(plan.text().contains("# Plan"));
+
+    let diag = desk.get(&format!("/items/{item_id}/artifacts/antigravity/scratch/diagram.html"));
+    assert_eq!(diag.status, 200);
+    assert!(diag.text().contains("<h1>diag</h1>"));
+
+    #[cfg(unix)]
+    assert_eq!(
+        desk.get(&format!("/items/{item_id}/artifacts/antigravity/leak.md"))
+            .status,
+        404
+    );
+    assert_eq!(
+        desk.get(&format!(
+            "/items/{item_id}/artifacts/antigravity/../../../secret-agy.md"
+        ))
+        .status,
+        404
+    );
+    assert_eq!(
+        desk.post(
+            &format!("/api/items/{item_id}/artifacts/save"),
+            json!({"path": "antigravity/plan.md", "title": "Saved Plan"}),
+        )
+        .status,
+        201
     );
 }
 

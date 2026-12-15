@@ -243,7 +243,8 @@ pub(crate) fn command() -> Command {
             Command::new("artifact-guard")
                 .hide(true)
                 .arg(positional("workdir"))
-                .arg(positional("library")),
+                .arg(positional("library"))
+                .arg(flag("antigravity").help("the hook is Antigravity's")),
         )
         .subcommand(Command::new("slack-send-guard").hide(true).arg(positional("spec_path")))
         .subcommand(
@@ -474,7 +475,14 @@ pub(crate) fn run(argv: Vec<OsString>, io: &mut Io) -> i32 {
         }
         "task-state" => return hooks::task_state(number(args, "item_id"), text(args, "state"), io),
         "review-bash-guard" => return hooks::review_bash_guard(io),
-        "artifact-guard" => return hooks::artifact_guard(text(args, "workdir"), text(args, "library"), io),
+        "artifact-guard" => {
+            return hooks::artifact_guard(
+                text(args, "workdir"),
+                text(args, "library"),
+                args.get_flag("antigravity"),
+                io,
+            );
+        }
         "slack-send-guard" => return hooks::slack_send_guard(text(args, "spec_path"), io),
         other => {
             let _ = writeln!(io.stderr, "bahia: {other} is not ported yet");

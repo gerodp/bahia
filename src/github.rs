@@ -43,6 +43,7 @@ const REVIEW_DECISIONS: [(&str, &str); 3] = [
 ];
 /// Where a session leaves files for the person.
 pub(crate) const ARTIFACTS_IGNORE: &str = ".bahia-artifacts/";
+pub(crate) const LEGACY_ARTIFACTS_IGNORE: &str = ".deskhand-artifacts/";
 /// Where Antigravity's CLI reads a workspace's hooks.
 pub(crate) const AGENT_HOOKS: &str = ".agents/hooks.json";
 /// Where a task's worktree goes: inside its repository, as Claude Code keeps its own, but not in Claude Code's own
@@ -428,18 +429,22 @@ fn remove_missing_ok(path: &Path) -> io::Result<()> {
     }
 }
 
-/// Remove any symlinked .bahia-artifacts entry (or symlinks inside it) committed in an untrusted PR checkout.
+/// Remove any symlinked .bahia-artifacts or legacy .deskhand-artifacts entry (or symlinks inside them) committed in an
+/// untrusted PR checkout.
 pub(crate) fn strip_symlinked_artifacts(cwd: &Path) -> io::Result<()> {
-    let folder = cwd.join(".bahia-artifacts");
-    if folder.is_symlink() {
-        return remove_missing_ok(&folder);
-    }
-    if !folder.is_dir() {
-        return Ok(());
-    }
-    for path in rglob(&folder) {
-        if path.is_symlink() {
-            remove_missing_ok(&path)?;
+    for name in [".bahia-artifacts", ".deskhand-artifacts"] {
+        let folder = cwd.join(name);
+        if folder.is_symlink() {
+            remove_missing_ok(&folder)?;
+            continue;
+        }
+        if !folder.is_dir() {
+            continue;
+        }
+        for path in rglob(&folder) {
+            if path.is_symlink() {
+                remove_missing_ok(&path)?;
+            }
         }
     }
     Ok(())
@@ -1311,6 +1316,9 @@ impl GitHubOps for GitHub {
             let branch = py_strip(&self.git(&worktree, &["branch", "--show-current"])?).to_string();
             if !py_strip(&self.git(&worktree, &["status", "--porcelain"])?).is_empty()
                 || rglob(&worktree.join(ARTIFACTS_IGNORE)).iter().any(|p| p.is_file())
+                || rglob(&worktree.join(LEGACY_ARTIFACTS_IGNORE))
+                    .iter()
+                    .any(|p| p.is_file())
             {
                 return Ok(None);
             }

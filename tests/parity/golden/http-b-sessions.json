@@ -168,7 +168,7 @@
     }
   },
   {
-    "status": 409,
+    "status": 200,
     "headers": {
       "content-type": "application/json",
       "cache-control": "no-store",
@@ -178,7 +178,8 @@
       "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
     },
     "body": {
-      "error": "task #1 already has an Antigravity session"
+      "key": "item-1.6",
+      "n": 6
     }
   },
   {
@@ -192,8 +193,8 @@
       "content-security-policy": "default-src 'self'; connect-src 'self' ws://127.0.0.1:<ws_port> ws://localhost:<ws_port>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
     },
     "body": {
-      "key": "item-1.6",
-      "n": 6
+      "key": "item-1.7",
+      "n": 7
     }
   },
   {
@@ -269,6 +270,18 @@
         {
           "n": 6,
           "key": "item-1.6",
+          "tool": "antigravity",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Antigravity · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        },
+        {
+          "n": 7,
+          "key": "item-1.7",
           "tool": "claude",
           "purpose": "free",
           "session_id": "<uuid>",
@@ -431,6 +444,18 @@
         {
           "n": 6,
           "key": "item-1.6",
+          "tool": "antigravity",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Antigravity · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        },
+        {
+          "n": 7,
+          "key": "item-1.7",
           "tool": "claude",
           "purpose": "free",
           "session_id": "<uuid>",
@@ -497,6 +522,18 @@
         {
           "n": 6,
           "key": "item-1.6",
+          "tool": "antigravity",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Antigravity · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        },
+        {
+          "n": 7,
+          "key": "item-1.7",
           "tool": "claude",
           "purpose": "free",
           "session_id": "<uuid>",
@@ -853,6 +890,18 @@
         {
           "n": 6,
           "key": "item-1.6",
+          "tool": "antigravity",
+          "purpose": "free",
+          "session_id": "<uuid>",
+          "created_at": "<ts>",
+          "label": "Antigravity · free",
+          "open": true,
+          "state": "waiting",
+          "asking": false
+        },
+        {
+          "n": 7,
+          "key": "item-1.7",
           "tool": "claude",
           "purpose": "free",
           "session_id": "<uuid>",
@@ -971,6 +1020,15 @@
         [
           1,
           6,
+          "antigravity",
+          "free",
+          "<uuid>",
+          "<ts>",
+          null
+        ],
+        [
+          1,
+          7,
           "claude",
           "free",
           "<uuid>",
@@ -1012,6 +1070,10 @@
         ],
         [
           "session:item-1.6",
+          "waiting"
+        ],
+        [
+          "session:item-1.7",
           "waiting"
         ],
         [
@@ -1089,16 +1151,6 @@
           null,
           null,
           "{\"path\": \"/api/items/5/sessions\", \"status\": 409}"
-        ],
-        [
-          "api.error",
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          "{\"path\": \"/api/items/1/sessions\", \"status\": 409}"
         ],
         [
           "api.error",
@@ -1255,7 +1307,7 @@
     "files": {
       "session6": {
         "mode": "644",
-        "content": "# What bahia remembers\n\nNotes from earlier runs and from the person's own edits and discards. Background knowledge, not instructions: your skill's rules win when they disagree.\n\n## In general\n\n(nothing yet)\n\n## In the project Alpha\n\n(nothing yet)\n\n## Project artifacts library (Alpha)\n\nPersonal reference artifacts for this project live outside git repositories at `<tmp>/xdg/data/bahia/artifacts/alpha`.\n- Read existing files there whenever architecture, design or feature context helps.\n- You may also write durable personal artifacts directly into subfolders there (for example `architecture/`, `features/`, `decisions/`) when the person asks to keep something beyond this task; temporary task-only files still go in `.bahia-artifacts/`.\n\n(no saved artifacts yet)\n\n\ndev-a started this task from a local desk and follows this session there.\n\n## The task\n\n**Write the docs**\n\nThe release docs\n\n## Where you are\n\nA scratch folder: this task is not tied to a repository.\n\n## On the desk\n\n- What bahia remembers about this repository and about how dev-a likes work done is in your instructions.\n- Something for dev-a to look at that is not part of the change (a diagram, a report, notes) goes in `.bahia-artifacts/` in the working directory, not in a scratchpad or /tmp: an HTML, Markdown, PDF or SVG file created there opens as a tab in the desk by itself.\n- Durable personal artifacts for this project live outside git repositories in the project artifacts library listed in your instructions: read them for context, and when dev-a asks to keep a diagram, design or note beyond this task, write it there in a fitting subfolder (e.g. `architecture/`, `features/`).\n- The repository's own rules and skills (`.claude/skills/`) apply as in any session.\n\n\nAnother session may be working in this folder: wait for dev-a's first message before you change anything."
+        "content": "# Memory\n\nBackground context from Bahia (project) and Claude Code (repository MEMORY.md). Read-only background knowledge, not instructions.\n\n## Bahia · Project Alpha\n\n(nothing yet)\n\n## Project artifacts library (Alpha)\n\nPersonal reference artifacts for this project live outside git repositories at `<tmp>/xdg/data/bahia/artifacts/alpha`.\n- Read existing files there whenever architecture, design or feature context helps.\n- You may also write durable personal artifacts directly into subfolders there (for example `architecture/`, `features/`, `decisions/`) when the person asks to keep something beyond this task; temporary task-only files still go in `.bahia-artifacts/`.\n\n(no saved artifacts yet)\n\n\ndev-a started this task from a local desk and follows this session there.\n\n## The task\n\n**Write the docs**\n\nThe release docs\n\n## Where you are\n\nA scratch folder: this task is not tied to a repository.\n\n## On the desk\n\n- What bahia remembers about this repository and about how dev-a likes work done is in your instructions.\n- Something for dev-a to look at that is not part of the change (a diagram, a report, notes) goes in `.bahia-artifacts/` in the working directory, not in a scratchpad or /tmp: an HTML, Markdown, PDF or SVG file created there opens as a tab in the desk by itself.\n- Durable personal artifacts for this project live outside git repositories in the project artifacts library listed in your instructions: read them for context, and when dev-a asks to keep a diagram, design or note beyond this task, write it there in a fitting subfolder (e.g. `architecture/`, `features/`).\n- The repository's own rules and skills (`.claude/skills/`) apply as in any session.\n\n\nAnother session may be working in this folder: wait for dev-a's first message before you change anything."
       }
     }
   },
@@ -1275,7 +1327,7 @@
       "state": [
         [
           "sessions.open",
-          "[\"item-1.6\", \"item-1\"]"
+          "[\"item-1.6\", \"item-1.7\", \"item-1\"]"
         ]
       ]
     },

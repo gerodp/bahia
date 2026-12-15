@@ -253,11 +253,32 @@ test("a new session proposes the agent the task has not used, to continue", () =
   assert.deepEqual(Projects.newSessionDefaults({}), { tool: "claude", purpose: "continue" });
 });
 
-test("antigravity is taken once the task has one, open or closed", () => {
-  assert.equal(Projects.antigravityTaken({ sessions: [session(1, "claude", "start")] }), false);
-  assert.equal(Projects.antigravityTaken({ sessions: [session(1, "claude", "start"), session(2, "antigravity", "free", { open: false })] }), true);
-  assert.equal(Projects.antigravityTaken({ sessions: [session(1, "antigravity", "start")] }), true);
-  assert.equal(Projects.antigravityTaken({}), false);
+test("task quick actions show for Claude and dynamically for Antigravity when matching skills exist", () => {
+  const actions = [
+    { label: "Review", skill: "code-review", shows: (item) => Boolean(item.meta?.local_repo) },
+    { label: "Watch PR", skill: "steward", shows: (item) => Boolean(item.meta?.pr?.open) },
+  ];
+  const item = { meta: { local_repo: "/code/api", pr: { open: true } } };
+  assert.deepEqual(
+    Projects.availableTaskActions(actions, item, "claude", []).map((a) => a.label),
+    ["Review", "Watch PR"],
+  );
+  assert.deepEqual(
+    Projects.availableTaskActions(actions, item, "antigravity", []).map((a) => a.label),
+    [],
+  );
+  assert.deepEqual(
+    Projects.availableTaskActions(actions, item, "antigravity", [{ name: "code-review" }]).map((a) => a.label),
+    ["Review"],
+  );
+  assert.deepEqual(
+    Projects.availableTaskActions(actions, item, "antigravity", [{ name: "code-review" }, { name: "steward" }]).map((a) => a.label),
+    ["Review", "Watch PR"],
+  );
+  assert.deepEqual(
+    Projects.availableTaskActions(actions, item, "terminal", [{ name: "code-review" }]),
+    [],
+  );
 });
 
 test("review needs a repository", () => {
@@ -826,6 +847,8 @@ test("each group starts in the order it always had, and keeps the one chosen in 
 const LINK_PLACES = {
   cwd: "/work/acme-api/task-7",
   scratch: ["scratchpad/flow.html"],
+  antigravity: ["antigravity/plan.md", "antigravity/scratch/notes.html"],
+  artifacts: ["legacy-report.html"],
   library: [{ project: "alpha", dir: "/data/artifacts/alpha" }, { project: "beta", dir: "/data/artifacts/beta/" }],
 };
 const links = (text, places = LINK_PLACES) =>
@@ -842,6 +865,24 @@ test("a path a session prints opens on the desk when the desk shows that file", 
   assert.deepEqual(links("`/private/tmp/claude-501/x/scratchpad/flow.html`"), [
     ["/private/tmp/claude-501/x/scratchpad/flow.html", { kind: "item", path: "scratchpad/flow.html" }],
   ]);
+  assert.deepEqual(
+    links("See /Users/me/.gemini/antigravity-cli/brain/c-123/plan.md and ~/.gemini/antigravity-cli/brain/c-123/scratch/notes.html."),
+    [
+      ["/Users/me/.gemini/antigravity-cli/brain/c-123/plan.md", { kind: "item", path: "antigravity/plan.md" }],
+      ["~/.gemini/antigravity-cli/brain/c-123/scratch/notes.html", { kind: "item", path: "antigravity/scratch/notes.html" }],
+    ],
+  );
+  // Legacy artifact folder paths open when the backend listed that file on the item.
+  const legacyDir = "." + "desk" + "hand-artifacts";
+  assert.deepEqual(
+    links(`Old report ${legacyDir}/legacy-report.html and /work/acme-api/task-7/${legacyDir}/legacy-report.html`),
+    [
+      [`${legacyDir}/legacy-report.html`, { kind: "item", path: "legacy-report.html" }],
+      [`/work/acme-api/task-7/${legacyDir}/legacy-report.html`, { kind: "item", path: "legacy-report.html" }],
+    ],
+  );
+  assert.deepEqual(links(`${legacyDir}/not-listed.html`), []);
+  assert.deepEqual(links("/Users/me/.gemini/antigravity-cli/brain/c-123/unknown.md"), []);
   assert.deepEqual(links("/data/artifacts/beta/coordination/task-summary-04-12-2026-1000.md"), [
     ["/data/artifacts/beta/coordination/task-summary-04-12-2026-1000.md",
       { kind: "library", project: "beta", path: "coordination/task-summary-04-12-2026-1000.md" }],

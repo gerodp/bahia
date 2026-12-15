@@ -27,6 +27,12 @@ const ADDED_PURPOSES: [&str; 3] = ["continue", "review", "free"];
 /// Bracketed paste: a message's new lines do not send it before its end.
 const PASTE: (&str, &str) = ("\x1b[200~", "\x1b[201~");
 
+/// Environment for an Antigravity session: names its own session key so several Antigravity sessions in one folder
+/// can share `.agents/hooks.json` while reporting independent state and conversation ids.
+pub(super) fn antigravity_env(key: &str) -> Env {
+    Env::from([("BAHIA_SESSION_KEY".to_string(), key.to_string())])
+}
+
 /// A permission dialog's first option is always Yes, and Escape always says No; the options between them change from
 /// one dialog to the next (some allow for good), so the coordination session has only these.
 fn permission_key(permission: &str) -> Result<&'static str> {
@@ -279,22 +285,42 @@ impl Desk {
         })
     }
 
-    /// Antigravity's hooks through which a session says it is working or waiting, and which conversation it is.
-    ///
-    /// No PreToolUse: one that answers no decision denies the tool. And no event says agy asks for a permission, so a
-    /// session that asks still says it is working.
-    pub(super) fn antigravity_hooks(&self, key: &str) -> Value {
+    /// Legacy two-event Antigravity hooks (before PreToolUse was added), recognized when upgrading existing checkouts.
+    pub(super) fn legacy_antigravity_hooks(&self, key: &str) -> Value {
         let state = |name: &str| json!([{"type": "command", "command": self.cli(&["session-state", key, name, "--antigravity"])}]);
         json!({"bahia": {"PreInvocation": state("working"), "Stop": state("waiting")}})
     }
 
-    /// Write a session's Antigravity hooks in its folder: a file there already is replaced only when it is the one the
-    /// desk wrote for this session. False when the repository has hooks of its own.
-    fn write_agent_hooks(&self, folder: &Path, key: &str) -> Result<bool> {
-        let owned = self.owns_agent_hooks(folder, key);
-        Ok(self
-            .github
-            .write_agent_hooks(folder, &self.antigravity_hooks(key), owned)?)
+    /// Antigravity's hooks through which a session reports working/waiting, live tool activity, `ask_question` dialogs,
+    /// its conversation id, and (for tasks) steers stray external documents into `.bahia-artifacts/`.
+    pub(super) fn antigravity_hooks(&self, key: &str, guard: Option<(&Path, &Path)>) -> Value {
+        let state = |name: &str| json!([{"type": "command", "command": self.cli(&["session-state", key, name, "--antigravity"])}]);
+        let mut pre_tool = vec![json!({"matcher": "*", "hooks": state("working")})];
+        if let Some((folder, library)) = guard {
+            let cmd = self.cli(&[
+                "artifact-guard",
+                &folder.to_string_lossy(),
+                &library.to_string_lossy(),
+                "--antigravity",
+            ]);
+            pre_tool.push(json!({"matcher": "write_file", "hooks": [{"type": "command", "command": cmd}]}));
+        }
+        json!({
+            "bahia": {
+                "PreInvocation": state("working"),
+                "PreToolUse": pre_tool,
+                "Stop": state("waiting"),
+            }
+        })
+    }
+
+    /// Write a task session's Antigravity hooks in its folder: a file there already is replaced only when it is one the
+    /// desk wrote for this task. False when the repository has hooks of its own.
+    fn write_agent_hooks(&self, item: &Item, folder: &Path, key: &str) -> Result<bool> {
+        let library = self.artifacts.project_dir(&self.project_id(item))?;
+        let owned = self.owns_agent_hooks(item, folder, key);
+        let hooks = self.antigravity_hooks(key, Some((folder, &library)));
+        Ok(self.github.write_agent_hooks(folder, &hooks, owned)?)
     }
 
     /// An Antigravity task's session: its conversation, or its first message again if that never began.
@@ -514,7 +540,7 @@ impl Desk {
                 &context.join("memory.md"),
                 &format!("{}\n\n{prompt}", self.task_context(item, None)?),
             )?;
-            if !self.write_agent_hooks(&cwd, &key)? {
+            if !self.write_agent_hooks(item, &cwd, &key)? {
                 self.log(&format!(
                     "{key}: its repository has Antigravity hooks of its own; its card does not follow its session"
                 ));
@@ -524,7 +550,7 @@ impl Desk {
             // It waits for you until agy starts working: first it may ask you to trust the folder.
             self.store.set_session_state(&key, "waiting", false)?;
             let started = self.store.get(item.id)?.expect("the task");
-            terminals.launch(&key, &self.antigravity_task(&started)?, &cwd, &Env::new())?;
+            terminals.launch(&key, &self.antigravity_task(&started)?, &cwd, &antigravity_env(&key))?;
             self.store.set_task_state(item.id, "waiting", None)?;
             return Ok(());
         }
@@ -630,10 +656,6 @@ impl Desk {
         let Some(cwd) = self.checkout(item) else {
             return Err(refused(format!("task #{}'s folder is gone", item.id)));
         };
-        let sessions = item.sessions.as_deref().unwrap_or_default();
-        if tool == "antigravity" && sessions.iter().any(|s| s.tool == "antigravity") {
-            return Err(refused(format!("task #{} already has an Antigravity session", item.id)));
-        }
         if purpose == Some("review") && self.base(item)?.is_none() {
             return Err(refused(format!(
                 "task #{} works in a scratch folder: it has no branch to review",
@@ -653,7 +675,12 @@ impl Desk {
                 self.store
                     .set_session_state(&key, if starts { "working" } else { "waiting" }, false)?;
             }
-            self.terminals("launch")?.launch(&key, &argv, &cwd, &Env::new())?;
+            let env = if tool == "antigravity" {
+                antigravity_env(&key)
+            } else {
+                Env::new()
+            };
+            self.terminals("launch")?.launch(&key, &argv, &cwd, &env)?;
             Ok(())
         })();
         match started {
@@ -702,7 +729,7 @@ impl Desk {
                 brief
             };
             let context = self.session_context(item, n, tool, &shown)?;
-            if !self.write_agent_hooks(&cwd, key)? {
+            if !self.write_agent_hooks(item, &cwd, key)? {
                 self.log(&format!(
                     "{key}: its repository has Antigravity hooks of its own; the desk does not follow its state"
                 ));
@@ -800,8 +827,23 @@ impl Desk {
             .then(|| "refs/bahia/default".into()))
     }
 
+    /// Path to a session's transcript (Claude Code's by session id, or Antigravity's by conversation id).
+    pub(super) fn transcript_for(&self, key: &str, tool: &str, session_id: Option<&str>) -> Option<PathBuf> {
+        if tool == "antigravity" {
+            let conv = self.store.conversation(key).ok().flatten()?;
+            let conv = conv.trim();
+            if conv.is_empty() {
+                return None;
+            }
+            return sessions::agy_transcript(&self.agy_brain_dir, conv).or_else(|| (self.find_transcript)(conv));
+        }
+        session_id
+            .filter(|id| !id.is_empty())
+            .and_then(|id| (self.find_transcript)(id))
+    }
+
     /// Where a task's work stands, for a session that takes over: what the last of its agent sessions that worked said
-    /// (Claude Code's transcripts only: Antigravity's cannot be read), and the state of its branch.
+    /// (Claude Code or Antigravity), and the state of its branch.
     fn handoff(&self, item: &Item) -> Result<String> {
         let agents_of: Vec<_> = item
             .sessions
@@ -818,17 +860,8 @@ impl Desk {
         let mut parts = Vec::new();
         match session {
             None => parts.push("No earlier session to read.".to_string()),
-            Some(session) if session.tool == "antigravity" => parts.push(format!(
-                "The last session that worked ({}) ran in Antigravity: its conversation cannot be read. Rely on the \
-                 branch.",
-                session_label(&session.tool, &session.purpose)
-            )),
             Some(session) => {
-                let transcript = session
-                    .session_id
-                    .as_deref()
-                    .filter(|id| !id.is_empty())
-                    .and_then(|id| (self.find_transcript)(id));
+                let transcript = self.transcript_for(&session.key, &session.tool, session.session_id.as_deref());
                 let entries = match transcript {
                     Some(path) => sessions::tail(&path, 30)?,
                     None => Vec::new(),
@@ -942,18 +975,24 @@ impl Desk {
             Ok(())
         };
         if row.tool == "antigravity" {
-            self.refresh_agent_hooks(&cwd, &key)?;
-            if let Some(conversation) = self
+            self.refresh_agent_hooks(&item, &cwd, &key)?;
+            let argv = if let Some(conversation) = self
                 .store
                 .conversation(&key)
                 .map_err(ActionError::from)?
                 .filter(|c| !c.is_empty())
             {
-                return Ok(launch(vec!["agy".into(), "--conversation".into(), conversation], cwd));
-            }
-            restore_context()?;
-            let first = fs::read_to_string(&context).map_err(ActionError::from)?;
-            return Ok(launch(vec!["agy".into(), "-i".into(), first], cwd));
+                vec!["agy".into(), "--conversation".into(), conversation]
+            } else {
+                restore_context()?;
+                let first = fs::read_to_string(&context).map_err(ActionError::from)?;
+                vec!["agy".into(), "-i".into(), first]
+            };
+            return Ok(Launch {
+                argv,
+                cwd,
+                env: antigravity_env(&key),
+            });
         }
         restore_context()?;
         let mut argv = vec![
@@ -979,10 +1018,18 @@ impl Desk {
         }
         self.store.remove_session(item.id, n)?;
         self.store.clear_session_state(&key)?;
+        let other_antigravity = self
+            .store
+            .get(item.id)?
+            .and_then(|fresh| fresh.sessions)
+            .unwrap_or_default()
+            .iter()
+            .any(|s| s.tool == "antigravity");
         if row.tool == "antigravity"
+            && !other_antigravity
             && let Some(cwd) = item.cwd.as_deref().filter(|cwd| !cwd.is_empty())
             // Only the hooks the desk wrote for it: a file of the repository's own stays.
-            && self.owns_agent_hooks(Path::new(cwd), &key)
+            && self.owns_agent_hooks(item, Path::new(cwd), &key)
         {
             fs::remove_file(Path::new(cwd).join(AGENT_HOOKS))?;
         }
@@ -995,7 +1042,8 @@ impl Desk {
             return Err(refused("only a task's session can be read here"));
         }
         let key = format!("item-{}", item.id);
-        let transcript = session_of(item).and_then(|id| (self.find_transcript)(id));
+        let tool = if in_antigravity(item) { "antigravity" } else { "claude" };
+        let transcript = self.transcript_for(&key, tool, session_of(item));
         let state = if item.status == "backlog" || item.status == "new" {
             if item.status == "new" {
                 "queued".to_string()
@@ -1070,7 +1118,7 @@ impl Desk {
                         item.id
                     )));
                 }
-                self.refresh_agent_hooks(&cwd, &key)?;
+                self.refresh_agent_hooks(item, &cwd, &key)?;
                 let mut argv = self.antigravity_task(item)?;
                 argv.extend(["-i".into(), message.into()]);
                 argv
@@ -1081,13 +1129,19 @@ impl Desk {
                 argv
             };
             self.store.set_session_state(&key, "working", false)?;
+            let env = if in_antigravity(item) {
+                antigravity_env(&key)
+            } else {
+                Env::new()
+            };
             // Opened on the desk since it was found closed: the session runs without this message.
-            if !terminals.launch(&key, &argv, &cwd, &Env::new())? {
+            if !terminals.launch(&key, &argv, &cwd, &env)? {
                 return Err(refused(format!("task #{}'s session just opened: try again", item.id)));
             }
             return Ok("its session was closed: resumed with your message".into());
         }
-        let transcript = (self.find_transcript)(session);
+        let tool = if in_antigravity(item) { "antigravity" } else { "claude" };
+        let transcript = self.transcript_for(&key, tool, Some(session));
         let entries = match transcript {
             Some(path) => sessions::tail(&path, 30)?,
             None => Vec::new(),
@@ -1102,7 +1156,10 @@ impl Desk {
         } else {
             Vec::new()
         };
-        if asking.iter().any(|e| e["tool"] == "AskUserQuestion") {
+        if asking
+            .iter()
+            .any(|e| e["tool"] == "AskUserQuestion" || e["tool"] == "ask_question")
+        {
             return Err(refused(format!(
                 "task #{} asks a question in a dialog: answer it in its session on the desk",
                 item.id
@@ -1169,7 +1226,7 @@ impl Desk {
                 other => other?,
             }
             if in_antigravity(item) {
-                self.write_agent_hooks(&cwd, &format!("item-{}", item.id))?;
+                self.write_agent_hooks(item, &cwd, &format!("item-{}", item.id))?;
             }
         }
         mkdirs(&context)?;

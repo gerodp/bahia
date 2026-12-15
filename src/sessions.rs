@@ -30,6 +30,13 @@ const CWD_LINES: usize = 400;
 
 static SYSTEM_REMINDER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?s)<system-reminder>.*?</system-reminder>").expect("valid"));
+static AGY_USER_REQUEST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<USER_REQUEST>\s*(.*?)\s*</USER_REQUEST>").expect("valid"));
+static AGY_META_TAG: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)<(?:ADDITIONAL_METADATA|USER_SETTINGS_CHANGE)>.*?</(?:ADDITIONAL_METADATA|USER_SETTINGS_CHANGE)>")
+        .expect("valid")
+});
+static AGY_CONV_ID: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Za-z0-9-]{1,64}$").expect("valid"));
 
 fn claude_dir(env: &Env) -> Option<&str> {
     env.get("CLAUDE_CONFIG_DIR")
@@ -51,6 +58,64 @@ pub(crate) fn projects_dir(env: &Env) -> PathBuf {
         Some(base) => PathBuf::from(py_pure_path(base)).join("projects"),
         None => PathBuf::from(py_pure_path(&home_dir(env).to_string_lossy())).join(".claude/projects"),
     }
+}
+
+/// Where Antigravity CLI keeps each conversation's artifacts and transcript (`~/.gemini/antigravity-cli/brain`).
+pub(crate) fn agy_brain_dir(env: &Env) -> PathBuf {
+    PathBuf::from(py_pure_path(&home_dir(env).to_string_lossy()))
+        .join(".gemini")
+        .join("antigravity-cli")
+        .join("brain")
+}
+
+/// Path to an Antigravity conversation's JSONL transcript, when it exists on disk.
+pub(crate) fn agy_transcript(brain_dir: &Path, conversation_id: &str) -> Option<PathBuf> {
+    if !AGY_CONV_ID.is_match(conversation_id) {
+        return None;
+    }
+    let path = brain_dir
+        .join(conversation_id)
+        .join(".system_generated")
+        .join("logs")
+        .join("transcript.jsonl");
+    path.is_file().then_some(path)
+}
+
+/// Clean an Antigravity `USER_INPUT` message: unwrap `<USER_REQUEST>`, drop metadata tags and system reminders.
+fn clean_agy_user_text(raw: &str) -> Option<String> {
+    let body = match AGY_USER_REQUEST.captures(raw) {
+        Some(caps) => caps.get(1).map_or(raw, |m| m.as_str()),
+        None => raw,
+    };
+    let body = AGY_META_TAG.replace_all(body, "");
+    let body = SYSTEM_REMINDER.replace_all(&body, "");
+    let text = py_strip(&body);
+    (!text.is_empty()).then(|| text.to_string())
+}
+
+/// Antigravity transcripts often store tool argument values as JSON-encoded strings (e.g. `Path: "\"/a/b\""`).
+fn decode_agy_arg(value: &Value) -> Value {
+    if let Value::String(text) = value {
+        let trimmed = text.trim();
+        let looks_json = (trimmed.starts_with('"') && trimmed.ends_with('"'))
+            || (trimmed.starts_with('[') && trimmed.ends_with(']'))
+            || (trimmed.starts_with('{') && trimmed.ends_with('}'));
+        if looks_json && let Ok(parsed) = serde_json::from_str::<Value>(trimmed) {
+            return parsed;
+        }
+    }
+    value.clone()
+}
+
+fn decode_agy_args(args: Option<&Value>) -> Value {
+    let Some(map) = args.and_then(Value::as_object) else {
+        return Value::Object(Map::new());
+    };
+    let decoded = map
+        .iter()
+        .map(|(k, v)| (k.clone(), decode_agy_arg(v)))
+        .collect::<Map<String, Value>>();
+    Value::Object(decoded)
 }
 
 /// One line of a transcript, when it is a JSON object, read as Python's json.loads reads it.
@@ -170,7 +235,7 @@ fn cut_message(text: &str) -> String {
 fn tool_text(name: &str, args: Option<&Value>) -> String {
     let empty = Map::new();
     let args = args.and_then(Value::as_object).unwrap_or(&empty);
-    if name == "AskUserQuestion" {
+    if name == "AskUserQuestion" || name == "ask_question" {
         let questions = args
             .get("questions")
             .and_then(Value::as_array)
@@ -186,7 +251,13 @@ fn tool_text(name: &str, args: Option<&Value>) -> String {
                 let numbered: Vec<String> = options
                     .iter()
                     .enumerate()
-                    .map(|(n, o)| format!("{}. {}", n + 1, o.get("label").map_or(String::new(), py_str)))
+                    .map(|(n, o)| {
+                        let label = match o {
+                            Value::String(s) => s.clone(),
+                            _ => o.get("label").map_or(String::new(), py_str),
+                        };
+                        format!("{}. {label}", n + 1)
+                    })
                     .collect();
                 format!(
                     "{} {}",
@@ -199,12 +270,19 @@ fn tool_text(name: &str, args: Option<&Value>) -> String {
     }
     for field in [
         "command",
+        "CommandLine",
         "file_path",
+        "Path",
         "notebook_path",
+        "DirectoryPath",
+        "SearchPath",
         "pattern",
+        "Pattern",
         "url",
         "query",
+        "Query",
         "description",
+        "Prompt",
     ] {
         if let Some(Value::String(text)) = args.get(field) {
             return text.clone();
@@ -249,40 +327,83 @@ fn last_of<T>(mut items: Vec<T>, limit: i64) -> Vec<T> {
     items.split_off(start as usize)
 }
 
-/// The end of a session: what the person and Claude wrote, and each tool call in one line, without its output.
+/// The end of a session: what the person and the agent wrote, and each tool call in one line, without its output.
 ///
-/// A tool call with no result yet is pending: running, or waiting for the person's permission or answer.
+/// Supports both Claude Code and Antigravity JSONL transcripts. A tool call with no result yet is pending: running,
+/// or waiting for the person's permission or answer.
 pub(crate) fn tail(path: &Path, limit: i64) -> io::Result<Vec<Value>> {
     let mut shown: Vec<(Map<String, Value>, Option<Value>)> = Vec::new();
     let mut answered: Vec<Value> = Vec::new();
+    let mut agy_pending: std::collections::VecDeque<Value> = std::collections::VecDeque::new();
+    let mut agy_call_seq: u64 = 0;
     for line in text_lines(path)? {
-        let Some((kind, content, _)) = conversation_entry(&line?) else {
+        let raw = line?;
+        if let Some((kind, content, _)) = conversation_entry(&raw) {
+            let blocks: Vec<&Map<String, Value>> = match &content {
+                Some(Value::Array(blocks)) => blocks.iter().filter_map(Value::as_object).collect(),
+                _ => Vec::new(),
+            };
+            for block in blocks
+                .iter()
+                .filter(|b| b.get("type").is_some_and(|t| t == "tool_result"))
+            {
+                answered.push(block.get("tool_use_id").cloned().unwrap_or(Value::Null));
+            }
+            if let Some(text) = shown_text(content.as_ref()) {
+                let who = if kind == "user" { "you" } else { "claude" };
+                let message = json!({"who": who, "text": cut_message(&text)});
+                shown.push((message.as_object().expect("an object").clone(), None));
+            }
+            if kind != "assistant" {
+                continue;
+            }
+            for block in blocks.iter().filter(|b| b.get("type").is_some_and(|t| t == "tool_use")) {
+                let name = py_str(block.get("name").unwrap_or(&Value::Null));
+                let text = cut_message(&tool_text(&name, block.get("input")));
+                let call = json!({"who": "tool", "tool": name, "text": text});
+                let id = block.get("id").cloned().unwrap_or(Value::Null);
+                shown.push((call.as_object().expect("an object").clone(), Some(id)));
+            }
             continue;
-        };
-        let blocks: Vec<&Map<String, Value>> = match &content {
-            Some(Value::Array(blocks)) => blocks.iter().filter_map(Value::as_object).collect(),
-            _ => Vec::new(),
-        };
-        for block in blocks
-            .iter()
-            .filter(|b| b.get("type").is_some_and(|t| t == "tool_result"))
-        {
-            answered.push(block.get("tool_use_id").cloned().unwrap_or(Value::Null));
         }
-        if let Some(text) = shown_text(content.as_ref()) {
-            let who = if kind == "user" { "you" } else { "claude" };
-            let message = json!({"who": who, "text": cut_message(&text)});
-            shown.push((message.as_object().expect("an object").clone(), None));
-        }
-        if kind != "assistant" {
-            continue;
-        }
-        for block in blocks.iter().filter(|b| b.get("type").is_some_and(|t| t == "tool_use")) {
-            let name = py_str(block.get("name").unwrap_or(&Value::Null));
-            let text = cut_message(&tool_text(&name, block.get("input")));
-            let call = json!({"who": "tool", "tool": name, "text": text});
-            let id = block.get("id").cloned().unwrap_or(Value::Null);
-            shown.push((call.as_object().expect("an object").clone(), Some(id)));
+        let Some(entry) = entry(&raw) else { continue };
+        let step_type = entry.get("type").and_then(Value::as_str).unwrap_or("");
+        match step_type {
+            "USER_INPUT" => {
+                if let Some(raw_text) = entry.get("content").and_then(Value::as_str)
+                    && let Some(text) = clean_agy_user_text(raw_text)
+                {
+                    let message = json!({"who": "you", "text": cut_message(&text)});
+                    shown.push((message.as_object().expect("an object").clone(), None));
+                }
+            }
+            "PLANNER_RESPONSE" => {
+                if let Some(raw_text) = entry.get("content").and_then(Value::as_str) {
+                    let text = py_strip(raw_text);
+                    if !text.is_empty() {
+                        let message = json!({"who": "antigravity", "text": cut_message(text)});
+                        shown.push((message.as_object().expect("an object").clone(), None));
+                    }
+                }
+                if let Some(calls) = entry.get("tool_calls").and_then(Value::as_array) {
+                    for call in calls.iter().filter_map(Value::as_object) {
+                        let name = py_str(call.get("name").unwrap_or(&Value::Null));
+                        let decoded = decode_agy_args(call.get("args"));
+                        let text = cut_message(&tool_text(&name, Some(&decoded)));
+                        let item = json!({"who": "tool", "tool": name, "text": text});
+                        agy_call_seq += 1;
+                        let id = json!(format!("agy-{agy_call_seq}"));
+                        agy_pending.push_back(id.clone());
+                        shown.push((item.as_object().expect("an object").clone(), Some(id)));
+                    }
+                }
+            }
+            "GENERIC" => {
+                if let Some(id) = agy_pending.pop_front() {
+                    answered.push(id);
+                }
+            }
+            _ => {}
         }
     }
     let shown = shown
@@ -298,33 +419,67 @@ pub(crate) fn tail(path: &Path, limit: i64) -> io::Result<Vec<Value>> {
 }
 
 /// The conversation of one session as Markdown, or None if the person said nothing in it.
+///
+/// Supports both Claude Code and Antigravity JSONL transcripts.
 pub(crate) fn digest(path: &Path, max_chars: usize) -> io::Result<Option<String>> {
     let mut parts: Vec<String> = Vec::new();
     let mut started = Value::Null;
     let mut said_something = false;
     let mut size = 0;
-    for line in text_lines(path)? {
-        let Some((kind, content, mut entry)) = conversation_entry(&line?) else {
-            continue;
-        };
-        let Some(text) = shown_text(content.as_ref()) else {
-            continue;
-        };
-        if !py_truthy(&started) {
-            started = entry.remove("timestamp").unwrap_or(Value::Null);
+    let mut push_turn = |who: &str, text: &str, is_user: bool, ts: Option<Value>| -> bool {
+        if !py_truthy(&started)
+            && let Some(ts) = ts
+        {
+            started = ts;
         }
-        if kind == "user" {
+        if is_user {
             said_something = true;
         }
-        let who = if kind == "user" { "You" } else { "Claude" };
-        let part = format!("**{who}:** {}", cut_message(&text));
+        let part = format!("**{who}:** {}", cut_message(text));
         let length = part.chars().count();
         if size + length > max_chars {
             parts.push("[…]".into());
-            break;
+            return false;
         }
         parts.push(part);
         size += length;
+        true
+    };
+    for line in text_lines(path)? {
+        let raw = line?;
+        if let Some((kind, content, mut entry)) = conversation_entry(&raw) {
+            let Some(text) = shown_text(content.as_ref()) else {
+                continue;
+            };
+            let who = if kind == "user" { "You" } else { "Claude" };
+            let ts = entry.remove("timestamp");
+            if !push_turn(who, &text, kind == "user", ts) {
+                break;
+            }
+            continue;
+        }
+        let Some(mut entry) = entry(&raw) else { continue };
+        let step_type = entry.get("type").and_then(Value::as_str).unwrap_or("");
+        match step_type {
+            "USER_INPUT" => {
+                if let Some(raw_text) = entry.get("content").and_then(Value::as_str)
+                    && let Some(text) = clean_agy_user_text(raw_text)
+                    && !push_turn("You", &text, true, entry.remove("created_at"))
+                {
+                    break;
+                }
+            }
+            "PLANNER_RESPONSE" => {
+                let ts = entry.remove("created_at");
+                if let Some(raw_text) = entry.get("content").and_then(Value::as_str) {
+                    let text = py_strip(raw_text);
+                    if !text.is_empty() && !push_turn("Antigravity", text, false, ts) {
+                        break;
+                    }
+                }
+            }
+            _ => {}
+        }
     }
     if !said_something {
         return Ok(None);
@@ -339,12 +494,53 @@ pub(crate) fn digest(path: &Path, max_chars: usize) -> io::Result<Option<String>
         }
     };
     let name = py_path_name(&path.to_string_lossy()).to_string();
-    let stem = &name[..name.len() - py_path_suffix(&name).len()];
+    let stem = if name == "transcript.jsonl" {
+        // `<brain>/<conversationId>/.system_generated/logs/transcript.jsonl`
+        path.parent()
+            .and_then(Path::parent)
+            .and_then(Path::parent)
+            .and_then(Path::file_name)
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "transcript".into())
+    } else {
+        name[..name.len() - py_path_suffix(&name).len()].to_string()
+    };
     Ok(Some(format!(
         "# Session of {day} ({})\n\n{}\n",
-        cut(stem, 8),
+        cut(&stem, 8),
         parts.join("\n\n")
     )))
+}
+
+/// Last non-empty line of the last assistant reply in a transcript (used by Antigravity's Stop hook).
+pub(crate) fn last_assistant_line(path: &Path) -> Option<String> {
+    let lines = text_lines(path).ok()?;
+    let mut last_message: Option<String> = None;
+    for line in lines.flatten() {
+        if let Some((kind, content, _)) = conversation_entry(&line) {
+            if kind == "assistant"
+                && let Some(text) = shown_text(content.as_ref())
+            {
+                last_message = Some(text);
+            }
+            continue;
+        }
+        let Some(entry) = entry(&line) else { continue };
+        if entry.get("type").and_then(Value::as_str) == Some("PLANNER_RESPONSE")
+            && let Some(raw_text) = entry.get("content").and_then(Value::as_str)
+        {
+            let text = py_strip(raw_text);
+            if !text.is_empty() {
+                last_message = Some(text.to_string());
+            }
+        }
+    }
+    let message = last_message?;
+    let last = crate::pycompat::py_splitlines(&message, false)
+        .into_iter()
+        .map(|line| line.trim_matches(|c| " \t#*->`".contains(c)))
+        .rfind(|line| !line.is_empty())?;
+    Some(cut(last, 160).to_string())
 }
 
 #[cfg(test)]
@@ -732,5 +928,85 @@ mod tests {
             projects_dir(&untidy),
             PathBuf::from("/elsewhere/claude").join("projects")
         );
+    }
+
+    #[test]
+    fn antigravity_transcript_tail_digest_and_last_line() {
+        let dir = tempfile::tempdir().unwrap();
+        let logs = dir.path().join("abcdef12-3456/.system_generated/logs");
+        fs::create_dir_all(&logs).unwrap();
+        let path = logs.join("transcript.jsonl");
+        let lines = [
+            json!({
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "status": "DONE",
+                "created_at": "2026-12-15T11:24:43Z",
+                "content": "<USER_REQUEST>\nFix the retry backoff.\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\ntime\n</ADDITIONAL_METADATA>"
+            }),
+            json!({
+                "step_index": 1,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "status": "DONE",
+                "created_at": "2026-12-15T11:24:50Z",
+                "thinking": "internal thoughts must stay hidden",
+                "tool_calls": [{"name": "read_file", "args": {"Path": "\"/repo/src/retry.rs\""}}]
+            }),
+            json!({
+                "step_index": 2,
+                "source": "MODEL",
+                "type": "GENERIC",
+                "status": "DONE",
+                "created_at": "2026-12-15T11:24:51Z",
+                "content": "tool result must not appear"
+            }),
+            json!({
+                "step_index": 3,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "status": "DONE",
+                "created_at": "2026-12-15T11:25:00Z",
+                "content": "Updated the retry backoff.\n\n**All tests pass.**"
+            }),
+            json!({
+                "step_index": 4,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "status": "RUNNING",
+                "created_at": "2026-12-15T11:25:10Z",
+                "tool_calls": [{"name": "ask_question", "args": {"questions": "[{\"question\":\"Ship now?\",\"options\":[\"Yes\",\"No\"]}]"}}]
+            }),
+        ];
+        fs::write(
+            &path,
+            lines.iter().map(Value::to_string).collect::<Vec<_>>().join("\n") + "\n",
+        )
+        .unwrap();
+
+        let entries = tail(&path, 30).unwrap();
+        assert_eq!(entries.len(), 4);
+        assert_eq!(entries[0], json!({"who": "you", "text": "Fix the retry backoff."}));
+        assert_eq!(
+            entries[1],
+            json!({"who": "tool", "tool": "read_file", "text": "/repo/src/retry.rs"})
+        );
+        assert_eq!(
+            entries[2],
+            json!({"who": "antigravity", "text": "Updated the retry backoff.\n\n**All tests pass.**"})
+        );
+        assert_eq!(
+            entries[3],
+            json!({"who": "tool", "tool": "ask_question", "text": "Ship now? 1. Yes · 2. No", "pending": true})
+        );
+
+        let text = digest(&path, 20_000).unwrap().unwrap();
+        assert!(text.contains("# Session of 2026-12-15 (abcdef12)"));
+        assert!(text.contains("**You:** Fix the retry backoff."));
+        assert!(text.contains("**Antigravity:** Updated the retry backoff."));
+        assert!(!text.contains("internal thoughts"));
+        assert!(!text.contains("tool result must not appear"));
+        assert!(!text.contains("ADDITIONAL_METADATA"));
     }
 }
