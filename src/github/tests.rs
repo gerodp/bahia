@@ -202,7 +202,7 @@ fn prepare_clones_once_fetches_and_checks_out_the_head() {
     let dir = tempfile::tempdir().unwrap();
     let data = dir.path();
     let fake = workspace_fake();
-    let mirror = data.join("repos/acme__web.git");
+    let mirror = data.join("repos").join("acme__web.git");
     let (cwd, context) = faked(fake.clone()).prepare_pr(12, &pr_meta(), data).unwrap();
 
     let cmds = fake.0.argvs();
@@ -216,7 +216,10 @@ fn prepare_clones_once_fetches_and_checks_out_the_head() {
     let add = cmds.iter().find(|c| has(c, "worktree") && has(c, "add")).unwrap();
     assert_eq!(
         add[add.len() - 2..],
-        [shown(&data.join("work/item-12/repo")), "abc123".to_string()]
+        [
+            shown(&data.join("work").join("item-12").join("repo")),
+            "abc123".to_string()
+        ]
     );
     assert_eq!(cwd, data.join("work/item-12/repo"));
     assert_eq!(context, data.join("work/item-12/context"));
@@ -259,7 +262,7 @@ fn concurrent_prepares_share_one_clone() {
 fn failed_clone_leaves_no_half_mirror() {
     let dir = tempfile::tempdir().unwrap();
     let data = dir.path();
-    let mirror = data.join("repos/acme__web.git");
+    let mirror = data.join("repos").join("acme__web.git");
     let gh = faked(scripted(|cmd, _| {
         if has(cmd, "clone") {
             fs::create_dir_all(cmd.last().unwrap()).unwrap(); // git created the target before failing
@@ -295,7 +298,7 @@ fn cleanup_removes_the_worktree_and_context() {
 fn cleanup_tolerates_a_missing_worktree() {
     let dir = tempfile::tempdir().unwrap();
     let data = dir.path();
-    let mirror = data.join("repos/acme__web.git");
+    let mirror = data.join("repos").join("acme__web.git");
     fs::create_dir_all(&mirror).unwrap();
     let fake = Arc::new(FakeRunner::default());
     fake.answer(
@@ -317,7 +320,7 @@ struct Mirrored {
 fn mirrored() -> Mirrored {
     let dir = tempfile::tempdir().unwrap();
     let data = dir.path().to_path_buf();
-    let mirror = data.join("repos/acme__web.git");
+    let mirror = data.join("repos").join("acme__web.git");
     fs::create_dir_all(&mirror).unwrap();
     Mirrored {
         _dir: dir,
@@ -617,7 +620,7 @@ struct Local {
 
 fn local() -> Local {
     let dir = tempfile::tempdir().unwrap();
-    let root = fs::canonicalize(dir.path()).unwrap();
+    let root = crate::platform::canonicalize_clean(dir.path()).unwrap();
     fs::create_dir(root.join("home")).unwrap();
     let env = git_env(&root.join("home"));
     let repo = root.join("tool");
@@ -1029,6 +1032,7 @@ fn release_local_keeps_worktree_with_legacy_deskhand_artifacts() {
     assert!(cwd.exists());
 }
 
+#[cfg(unix)]
 #[test]
 fn strip_symlinked_artifacts_also_strips_legacy_deskhand_folder() {
     let dir = tempfile::tempdir().unwrap();
@@ -1108,8 +1112,8 @@ fn a_worktrees_git_data_is_its_repositorys_git_folder() {
     let cwd = l.prepare(5);
     let common = l.github.git_common_dir(&cwd).unwrap().unwrap();
     assert_eq!(
-        fs::canonicalize(common).unwrap(),
-        fs::canonicalize(l.repo.join(".git")).unwrap()
+        crate::platform::canonicalize_clean(&common).unwrap(),
+        crate::platform::canonicalize_clean(&l.repo.join(".git")).unwrap()
     );
     assert_eq!(l.github.git_common_dir(&l.data).unwrap(), None); // a folder in no repository has none
 }
@@ -1473,7 +1477,10 @@ fn prepare_issue_checks_out_the_default_branch_and_writes_the_thread() {
     let add = cmds.iter().find(|c| has(c, "worktree") && has(c, "add")).unwrap();
     assert_eq!(
         add[add.len() - 2..],
-        [shown(&data.join("work/item-5/repo")), "refs/bahia/default".into()]
+        [
+            shown(&data.join("work").join("item-5").join("repo")),
+            "refs/bahia/default".into()
+        ]
     );
     let thread: Value = serde_json::from_str(&fs::read_to_string(context.join("issue.json")).unwrap()).unwrap();
     assert_eq!(thread["number"], 3);
@@ -1555,6 +1562,7 @@ fn create_issue_posts_json_via_gh_api() {
 
 /// Python replaces `checkout` to plant the link; here the fake git's worktree brings it, as a pull request's
 /// committed link would.
+#[cfg(unix)]
 #[test]
 fn prepare_pr_strips_committed_symlinked_artifacts_dir() {
     let dir = tempfile::tempdir().unwrap();
@@ -1677,6 +1685,7 @@ fn errors_are_named_and_written_as_python_names_and_writes_them() {
 
 // Recorded from Python ----------------------------------------------------------------------------------------------
 
+#[cfg(unix)]
 fn answered<T: serde::Serialize>(result: Result<T>) -> Value {
     match result {
         Ok(value) => json!({"ok": value}),
@@ -1685,6 +1694,7 @@ fn answered<T: serde::Serialize>(result: Result<T>) -> Value {
 }
 
 /// Every string of a JSON value, keys too, passed through `f`.
+#[cfg(unix)]
 fn strings(value: &Value, f: &dyn Fn(&str) -> String) -> Value {
     match value {
         Value::String(s) => Value::String(f(s)),
@@ -1695,6 +1705,7 @@ fn strings(value: &Value, f: &dyn Fn(&str) -> String) -> Value {
 }
 
 /// What a scenario's answer is: its text, or a failed command with its exit code and stderr.
+#[cfg(unix)]
 fn replied(cmd: &[String], answer: &Value) -> std::result::Result<String, ProcError> {
     match answer {
         Value::String(text) => Ok(text.clone()),
@@ -1714,6 +1725,7 @@ fn replied(cmd: &[String], answer: &Value) -> std::result::Result<String, ProcEr
 }
 
 /// Python's answer and Rust's agree; for a JSON error, only its class (deviation 8).
+#[cfg(unix)]
 fn assert_same_answer(got: &Value, want: &Value, case: &Value) {
     if want["error"][0] == "JSONDecodeError" {
         assert_eq!(got["error"][0], want["error"][0], "{case}");
@@ -1725,6 +1737,7 @@ fn assert_same_answer(got: &Value, want: &Value, case: &Value) {
 /// Recorded from Python: the pure functions on 29 inputs (missing fields, other values, every branch of the summary
 /// line), and 62 operations with a fake git and gh, each with the commands it sent (argv, folder, stdin, timeout and
 /// environment), what it gave back or raised, and the files and folders it left. Keys are compared in order.
+#[cfg(unix)]
 #[test]
 fn functions_and_operations_give_what_python_gives() {
     let golden: Value = serde_json::from_str(include_str!("../testdata/github_golden.json")).unwrap();

@@ -1,5 +1,3 @@
-use std::os::unix::fs::PermissionsExt;
-
 use super::*;
 use crate::proc::RealRunner;
 
@@ -63,7 +61,7 @@ struct Library {
 
 fn library_with(runner: Arc<dyn Runner>, now: Arc<Mutex<f64>>, environ: Env) -> Library {
     let dir = tempfile::tempdir().unwrap();
-    let root = fs::canonicalize(dir.path()).unwrap();
+    let root = crate::platform::canonicalize_clean(dir.path()).unwrap();
     let default_dir = root.join("default-artifacts");
     let configured = Arc::new(Mutex::new(String::new()));
     let reading = Arc::clone(&configured);
@@ -157,7 +155,11 @@ fn save_copies_file_into_project_hierarchy_and_records_metadata() {
     assert_eq!(fs::read_to_string(&saved_file).unwrap(), "<h1>OAuth2</h1>");
     // Metadata file is private to the user.
     let index = l.alpha().join("index.json");
-    assert_eq!(fs::metadata(&index).unwrap().permissions().mode() & 0o777, 0o600);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(fs::metadata(&index).unwrap().permissions().mode() & 0o777, 0o600);
+    }
     // As Python writes it: indent 2, UTF-8 kept, keys in the order they were set, a final newline.
     let written: Value = serde_json::from_str(&fs::read_to_string(&index).unwrap()).unwrap();
     let keys: Vec<&String> = written[0].as_object().unwrap().keys().collect();
@@ -327,7 +329,7 @@ fn resolve_blocks_traversal_hidden_files_and_index_json() {
     l.save(&src, "sub");
     assert_eq!(
         l.library.resolve("alpha", "sub/ok.html"),
-        Some(fs::canonicalize(l.alpha().join("sub/ok.html")).unwrap())
+        Some(crate::platform::canonicalize_clean(&l.alpha().join("sub/ok.html")).unwrap())
     );
     for bad in [
         "../escape.txt",
@@ -388,6 +390,7 @@ fn a_file_named_like_the_index_never_replaces_it() {
     );
 }
 
+#[cfg(unix)]
 #[test]
 fn resolve_judges_where_a_path_leads_not_how_it_is_written() {
     let l = library();
@@ -410,6 +413,7 @@ fn resolve_judges_where_a_path_leads_not_how_it_is_written() {
     assert_eq!(index[0]["path"], "ok.md");
 }
 
+#[cfg(unix)]
 #[test]
 fn a_folder_that_links_out_of_the_library_is_refused() {
     let l = library();
@@ -470,7 +474,7 @@ fn configured_root_switches_where_artifacts_are_read_and_written() {
     assert!(custom.join("alpha/specs/spec.md").is_file());
     assert_eq!(
         entry["abs_path"],
-        json!(fs::canonicalize(custom.join("alpha/specs/spec.md")).unwrap())
+        json!(crate::platform::canonicalize_clean(&custom.join("alpha/specs/spec.md")).unwrap())
     );
 }
 
@@ -917,6 +921,7 @@ fn backup_refuses_to_init_non_empty_folder_with_unrelated_files() {
 
 // Recorded from Python ----------------------------------------------------------------------------------------------
 
+#[cfg(unix)]
 fn answer<T: serde::Serialize>(result: Result<T>) -> Value {
     match result {
         Ok(value) => json!({"ok": value}),
@@ -927,6 +932,7 @@ fn answer<T: serde::Serialize>(result: Result<T>) -> Value {
 }
 
 /// Every string of a JSON value passed through `f`.
+#[cfg(unix)]
 fn strings(value: &Value, f: &dyn Fn(&str) -> String) -> Value {
     match value {
         Value::String(s) => Value::String(f(s)),
@@ -940,8 +946,10 @@ fn strings(value: &Value, f: &dyn Fn(&str) -> String) -> Value {
 /// and 50 library operations over a fixed tree (an `index.json` with duplicates, entries that are not objects and
 /// values of other types; links inside and out; hidden files; fixed times), with every answer and the files and
 /// folders left. Times the run itself writes are compared as `<ts>`.
+#[cfg(unix)]
 #[test]
 fn helpers_and_library_operations_give_what_python_gives() {
+    use std::os::unix::fs::PermissionsExt;
     let golden: Value = serde_json::from_str(include_str!("../testdata/artifacts_golden.json")).unwrap();
     for case in golden["safe_filename"].as_array().unwrap() {
         assert_eq!(safe_filename(case[0].as_str().unwrap()), case[1], "{}", case[0]);
@@ -953,7 +961,7 @@ fn helpers_and_library_operations_give_what_python_gives() {
         assert_eq!(answer(normalize_folder(case[0].as_str())), case[1], "{}", case[0]);
     }
     let dir = tempfile::tempdir().unwrap();
-    let root = fs::canonicalize(dir.path()).unwrap();
+    let root = crate::platform::canonicalize_clean(dir.path()).unwrap();
     for step in golden["setup"].as_array().unwrap() {
         let path = root.join(step[1].as_str().unwrap());
         fs::create_dir_all(path.parent().unwrap()).unwrap();

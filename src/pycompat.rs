@@ -7,7 +7,6 @@
 use std::collections::{BTreeMap, HashMap};
 use std::fs::{self, File, OpenOptions};
 use std::io;
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 
 use chrono::{DateTime, Local, NaiveDateTime, Utc};
@@ -843,33 +842,47 @@ pub(crate) fn last_chars(text: &str, n: usize) -> &str {
 // ---------------------------------------------------------------------------------------------------------------
 // Paths
 
-/// `PurePosixPath(text).parts`: the root (`/` or `//`) first when there is one, then each name.
+/// Whether `text` uses Windows path semantics (`C:\...`, `\\?\...`, UNC `\\...`, or running on Windows).
+fn is_windows_path_text(text: &str) -> bool {
+    cfg!(windows)
+        || crate::platform::is_windows_drive_path(text)
+        || text.starts_with(r"\\?\")
+        || text.starts_with(r"\\")
+}
+
+/// Split a path root and its remaining slash-normalized parts.
+fn split_pure_root(text: &str) -> (String, String) {
+    let clean = crate::platform::strip_verbatim_str(text);
+    let win = is_windows_path_text(&clean);
+    let norm = if win { clean.replace('\\', "/") } else { clean };
+    if crate::platform::is_windows_drive_path(&norm) {
+        let drive = &norm[..2];
+        return (format!("{drive}/"), norm[3..].to_string());
+    }
+    if let Some(rest) = norm.strip_prefix("//").filter(|r| !r.starts_with('/')) {
+        return ("//".into(), rest.to_string());
+    }
+    if let Some(rest) = norm.strip_prefix('/') {
+        return ("/".into(), rest.to_string());
+    }
+    (String::new(), norm)
+}
+
+/// `PurePosixPath(text).parts`: the root (`/` or `//`, or `C:/` for Windows drive paths) first when there is one, then
+/// each name.
 pub(crate) fn py_path_parts(text: &str) -> Vec<String> {
-    let pure = py_pure_path(text);
-    let (root, rest) = if let Some(rest) = pure.strip_prefix("//").filter(|r| !r.starts_with('/')) {
-        (Some("//"), rest)
-    } else if let Some(rest) = pure.strip_prefix('/') {
-        (Some("/"), rest)
-    } else {
-        (None, pure.as_str())
-    };
+    let (root, rest) = split_pure_root(text);
+    let root = (!root.is_empty()).then_some(root);
     root.into_iter()
-        .chain(rest.split('/').filter(|p| !p.is_empty() && *p != "."))
-        .map(String::from)
+        .chain(rest.split('/').filter(|p| !p.is_empty() && *p != ".").map(String::from))
         .collect()
 }
 
-/// `str(PurePosixPath(text))`: repeated slashes, `.` parts and a trailing slash dropped, a leading `//` kept, `.`
-/// for nothing.
+/// `str(PurePosixPath(text))`: repeated slashes, `.` parts and a trailing slash dropped, a leading `//` or Windows
+/// drive root kept, `.` for nothing.
 pub(crate) fn py_pure_path(text: &str) -> String {
-    let root = if text.starts_with("//") && !text.starts_with("///") {
-        "//"
-    } else if text.starts_with('/') {
-        "/"
-    } else {
-        ""
-    };
-    let parts: Vec<&str> = text
+    let (root, rest) = split_pure_root(text);
+    let parts: Vec<&str> = rest
         .split('/')
         .filter(|part| !part.is_empty() && *part != ".")
         .collect();
@@ -891,9 +904,21 @@ pub(crate) fn py_path_join(base: &str, name: &str) -> String {
 
 /// `PurePosixPath(text).name`: the last part, `..` included; empty for `/` and `.`.
 pub(crate) fn py_path_name(text: &str) -> &str {
-    text.split('/')
-        .rfind(|part| !part.is_empty() && *part != ".")
-        .unwrap_or("")
+    let text = text.strip_prefix(r"\\?\").unwrap_or(text);
+    if is_windows_path_text(text) {
+        let rest = if crate::platform::is_windows_drive_path(text) {
+            &text[3..]
+        } else {
+            text
+        };
+        rest.split(['/', '\\'])
+            .rfind(|part| !part.is_empty() && *part != ".")
+            .unwrap_or("")
+    } else {
+        text.split('/')
+            .rfind(|part| !part.is_empty() && *part != ".")
+            .unwrap_or("")
+    }
 }
 
 /// `PurePosixPath(text).suffix`: from the name's last `.`, unless it starts or ends the name.
@@ -929,14 +954,49 @@ pub(crate) fn py_int(text: &str) -> Option<i64> {
 /// `Path(path).resolve(strict=False)` (CPython 3.12's `os.path.realpath`): made absolute against `cwd`, then walked
 /// one part at a time, symlinks resolved while the parts exist and `..` applied to the path built so far.
 pub(crate) fn resolve_lenient(path: &Path, cwd: &Path) -> PathBuf {
-    let text = path.to_string_lossy();
-    let (resolved, _) = if text.starts_with('/') {
+    let raw = crate::platform::strip_verbatim_str(&path.to_string_lossy());
+    let base_raw = crate::platform::strip_verbatim_str(&cwd.to_string_lossy());
+    let win = is_windows_path_text(&raw) || is_windows_path_text(&base_raw);
+    let text = if win { raw.replace('\\', "/") } else { raw };
+    let base = if win { base_raw.replace('\\', "/") } else { base_raw };
+    let is_abs = text.starts_with('/') || crate::platform::is_windows_drive_path(&text);
+    let (resolved, _) = if is_abs {
         join_real("", &text, &mut HashMap::new())
     } else {
-        let base = cwd.to_string_lossy().into_owned();
         join_real("", &format!("{base}/{text}"), &mut HashMap::new())
     };
-    PathBuf::from(if resolved.is_empty() { ".".to_string() } else { resolved })
+    let resolved = if resolved.is_empty() {
+        ".".to_string()
+    } else if cfg!(windows) && crate::platform::is_windows_drive_path(&resolved) {
+        resolved.replace('/', "\\")
+    } else {
+        resolved
+    };
+    let out = PathBuf::from(resolved);
+    #[cfg(windows)]
+    {
+        // Match Python's Path.resolve(strict=False) on Windows: expand 8.3 short names (e.g. RUNNER~1) and casing
+        // for the deepest existing prefix while preserving non-existent trailing parts.
+        let mut existing = out.as_path();
+        let mut tail: Vec<std::ffi::OsString> = Vec::new();
+        while !existing.exists() {
+            let Some(name) = existing.file_name() else {
+                return out;
+            };
+            let Some(parent) = existing.parent() else {
+                return out;
+            };
+            tail.push(name.to_os_string());
+            existing = parent;
+        }
+        if let Ok(mut real) = crate::platform::canonicalize_clean(existing) {
+            for part in tail.into_iter().rev() {
+                real.push(part);
+            }
+            return real;
+        }
+    }
+    out
 }
 
 fn join_path(base: &str, name: &str) -> String {
@@ -950,8 +1010,14 @@ fn join_path(base: &str, name: &str) -> String {
 }
 
 fn split_path(path: &str) -> (String, String) {
+    if crate::platform::is_windows_drive_root(path) {
+        return (path.to_string(), String::new());
+    }
     let cut = path.rfind('/').map(|i| i + 1).unwrap_or(0);
     let (head, tail) = path.split_at(cut);
+    if crate::platform::is_windows_drive_root(head) {
+        return (head[..3].to_string(), tail.to_string());
+    }
     let trimmed = head.trim_end_matches('/');
     let head = if trimmed.is_empty() {
         head.to_string()
@@ -964,7 +1030,10 @@ fn split_path(path: &str) -> (String, String) {
 fn join_real(start: &str, rest: &str, seen: &mut HashMap<String, Option<String>>) -> (String, bool) {
     let mut path = start.to_string();
     let mut rest = rest.to_string();
-    if let Some(stripped) = rest.strip_prefix('/') {
+    if crate::platform::is_windows_drive_path(&rest) {
+        path = format!("{}/", &rest[..2]);
+        rest = rest[3..].to_string();
+    } else if let Some(stripped) = rest.strip_prefix('/') {
         rest = stripped.to_string();
         path = "/".into();
     }
@@ -1008,7 +1077,14 @@ fn join_real(start: &str, rest: &str, seen: &mut HashMap<String, Option<String>>
         }
         seen.insert(newpath.clone(), None);
         let target = fs::read_link(&newpath)
-            .map(|t| t.to_string_lossy().into_owned())
+            .map(|t| {
+                let s = crate::platform::strip_verbatim_str(&t.to_string_lossy());
+                if is_windows_path_text(&s) {
+                    s.replace('\\', "/")
+                } else {
+                    s
+                }
+            })
             .unwrap_or_default();
         let (resolved, ok) = join_real(&path, &target, seen);
         if !ok {
@@ -1249,15 +1325,62 @@ impl UrlParts {
 // ---------------------------------------------------------------------------------------------------------------
 // System helpers
 
-/// `shutil.which(name)`: a name with a `/` is checked as given; otherwise the first executable file of that name in
-/// a folder of `PATH`.
-pub(crate) fn which(name: &str, env: &Env) -> Option<PathBuf> {
-    let executable = |p: &Path| {
-        fs::metadata(p).is_ok_and(|m| !m.is_dir()) && {
-            let c = std::ffi::CString::new(p.as_os_str().as_encoded_bytes()).ok();
-            c.is_some_and(|c| unsafe { libc::access(c.as_ptr(), libc::X_OK) } == 0)
+fn which_for(name: &str, env: &Env, windows: bool, executable: &dyn Fn(&Path) -> bool) -> Option<PathBuf> {
+    if windows {
+        let pathext_raw = crate::platform::env_get_ci(env, "PATHEXT")
+            .map(String::as_str)
+            .unwrap_or(".COM;.EXE;.BAT;.CMD");
+        let exts: Vec<&str> = pathext_raw
+            .split(';')
+            .map(str::trim)
+            .filter(|e| !e.is_empty())
+            .collect();
+        let has_known_ext = exts
+            .iter()
+            .any(|ext| name.len() >= ext.len() && name[name.len() - ext.len()..].eq_ignore_ascii_case(ext));
+        let probe = |base: &Path| -> Option<PathBuf> {
+            if has_known_ext && executable(base) {
+                return Some(base.to_path_buf());
+            }
+            for ext in &exts {
+                let mut os = base.as_os_str().to_os_string();
+                os.push(ext);
+                let candidate = PathBuf::from(os);
+                if executable(&candidate) {
+                    return Some(candidate);
+                }
+            }
+            if !has_known_ext && executable(base) {
+                return Some(base.to_path_buf());
+            }
+            None
+        };
+        if name.contains('/') || name.contains('\\') {
+            return probe(Path::new(name));
         }
-    };
+        let path = crate::platform::env_get_ci(env, "PATH").cloned().unwrap_or_default();
+        if path.is_empty() {
+            return None;
+        }
+        let mut seen: Vec<String> = Vec::new();
+        for raw_dir in path.split(';') {
+            let dir = raw_dir.trim_matches('"');
+            let key = dir.to_ascii_lowercase();
+            if seen.contains(&key) {
+                continue;
+            }
+            seen.push(key);
+            let base = if dir.is_empty() {
+                PathBuf::from(name)
+            } else {
+                Path::new(dir).join(name)
+            };
+            if let Some(found) = probe(&base) {
+                return Some(found);
+            }
+        }
+        return None;
+    }
     if name.contains('/') {
         let p = PathBuf::from(name);
         return executable(&p).then_some(p);
@@ -1290,18 +1413,45 @@ pub(crate) fn which(name: &str, env: &Env) -> Option<PathBuf> {
     None
 }
 
-/// `getpass.getuser()`: `LOGNAME`, `USER`, `LNAME`, `USERNAME`, then the password entry of the user id.
+/// `shutil.which(name)`: a name with a path separator is checked as given; otherwise the first executable file of that
+/// name in a folder of `PATH` (resolving `PATHEXT` on Windows).
+pub(crate) fn which(name: &str, env: &Env) -> Option<PathBuf> {
+    let executable = |p: &Path| {
+        #[cfg(unix)]
+        {
+            fs::metadata(p).is_ok_and(|m| !m.is_dir()) && {
+                let c = std::ffi::CString::new(p.as_os_str().as_encoded_bytes()).ok();
+                c.is_some_and(|c| unsafe { libc::access(c.as_ptr(), libc::X_OK) } == 0)
+            }
+        }
+        #[cfg(not(unix))]
+        {
+            fs::metadata(p).is_ok_and(|m| m.is_file())
+        }
+    };
+    which_for(name, env, cfg!(windows), &executable)
+}
+
+/// `getpass.getuser()`: `LOGNAME`, `USER`, `LNAME`, `USERNAME`, then the password entry of the user id on Unix.
 pub(crate) fn getuser(env: &Env) -> Option<String> {
     for name in ["LOGNAME", "USER", "LNAME", "USERNAME"] {
-        if let Some(user) = env.get(name).filter(|u| !u.is_empty()) {
+        if let Some(user) = crate::platform::env_get(env, name).filter(|u| !u.is_empty()) {
             return Some(user.clone());
         }
     }
-    password_field(|entry| entry.pw_name)
+    #[cfg(unix)]
+    {
+        password_field(|entry| entry.pw_name)
+    }
+    #[cfg(not(unix))]
+    {
+        None
+    }
 }
 
 /// A text field of the user id's password entry (`pwd.getpwuid(os.getuid())`), None without an entry or a value.
 /// Read with `getpwuid_r` into a buffer of its own: `getpwuid`'s static storage is shared with every other thread.
+#[cfg(unix)]
 pub(crate) fn password_field(field: fn(&libc::passwd) -> *mut libc::c_char) -> Option<String> {
     // SAFETY: sysconf only reads a limit.
     let mut size = match unsafe { libc::sysconf(libc::_SC_GETPW_R_SIZE_MAX) } {
@@ -1345,14 +1495,9 @@ fn random_name(prefix: &str, suffix: &str) -> String {
 pub(crate) fn mkstemp(dir: &Path, prefix: &str, suffix: &str) -> io::Result<(File, PathBuf)> {
     for _ in 0..10_000 {
         let path = dir.join(random_name(prefix, suffix));
-        match OpenOptions::new()
-            .read(true)
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
-            .open(&path)
-        {
+        let mut opts = OpenOptions::new();
+        opts.read(true).write(true).create_new(true);
+        match crate::platform::open_mkstemp_options(&mut opts).open(&path) {
             Ok(file) => return Ok((file, path)),
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
             Err(e) => return Err(e),
@@ -1387,7 +1532,7 @@ pub(crate) fn mkdtemp(prefix: &str) -> io::Result<TempDir> {
     for _ in 0..10_000 {
         let path = base.join(random_name(prefix, ""));
         // Private from the start, as Python's `os.mkdir(path, 0o700)`: never readable by others, even for a moment.
-        match fs::DirBuilder::new().mode(0o700).create(&path) {
+        match crate::platform::create_private_dir(&path) {
             Ok(()) => return Ok(TempDir { path }),
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
             Err(e) => return Err(e),
@@ -1404,7 +1549,6 @@ mod tests {
     use super::*;
     use chrono::TimeZone;
     use serde_json::json;
-    use std::os::unix::fs::PermissionsExt;
 
     // Values taken from CPython 3.12.
 
@@ -1772,6 +1916,7 @@ mod tests {
         assert_eq!(today_local().len(), 10);
     }
 
+    #[cfg(unix)]
     #[test]
     fn resolve_lenient_walks_missing_parts() {
         let tmp = tempfile::tempdir().unwrap();
@@ -1790,8 +1935,10 @@ mod tests {
         assert_eq!(resolve_lenient(Path::new("/"), &root), PathBuf::from("/"));
     }
 
+    #[cfg(unix)]
     #[test]
     fn which_and_getuser_read_the_given_environment() {
+        use std::os::unix::fs::PermissionsExt;
         let tmp = tempfile::tempdir().unwrap();
         let tool = tmp.path().join("tool");
         fs::write(&tool, "#!/bin/sh\n").unwrap();
@@ -1820,10 +1967,18 @@ mod tests {
         let (_file, path) = mkstemp(tmp.path(), ".index-", "").unwrap();
         let name = path.file_name().unwrap().to_str().unwrap();
         assert!(name.starts_with(".index-") && name.len() == ".index-".len() + 8);
-        assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600);
+        }
         let dir = mkdtemp("bahia-icon-").unwrap();
         let kept = dir.path().to_path_buf();
-        assert_eq!(fs::metadata(&kept).unwrap().permissions().mode() & 0o777, 0o700);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(fs::metadata(&kept).unwrap().permissions().mode() & 0o777, 0o700);
+        }
         drop(dir);
         assert!(!kept.exists());
     }
@@ -1964,6 +2119,7 @@ mod tests {
     }
 
     /// What CPython 3.12's `rglob("*")` lists for this tree: hidden names, and a link to a folder without what is in it.
+    #[cfg(unix)]
     #[test]
     fn rglob_lists_what_python_lists() {
         let dir = tempfile::tempdir().unwrap();
@@ -1981,5 +2137,50 @@ mod tests {
         assert_eq!(found, ["a/.hidden", "a/.hidden/x.md", "a/link"]);
         assert!(rglob(&root.join("no-such")).is_empty());
         assert!(rglob(&root.join("top.md")).is_empty());
+    }
+
+    #[test]
+    fn windows_paths_and_which_support_drive_letters_and_pathext() {
+        assert_eq!(py_pure_path(r"C:\Users\dev\.\code\"), "C:/Users/dev/code");
+        assert_eq!(py_pure_path(r"\\?\C:\Users\dev\repo"), "C:/Users/dev/repo");
+        assert_eq!(py_path_parts(r"C:\Users\dev\repo"), vec!["C:/", "Users", "dev", "repo"]);
+        assert_eq!(py_path_name(r"C:\Users\dev\plan.md"), "plan.md");
+        assert_eq!(py_path_suffix(r"C:\Users\dev\.bahia"), "");
+        assert_eq!(py_path_suffix(r"C:\Users\dev\plan.md"), ".md");
+        let want_docs = if cfg!(windows) {
+            PathBuf::from(r"C:\Users\dev\docs\plan.md")
+        } else {
+            PathBuf::from("C:/Users/dev/docs/plan.md")
+        };
+        assert_eq!(
+            resolve_lenient(Path::new(r"C:\Users\dev\work\..\docs\plan.md"), Path::new(r"C:\Other")),
+            want_docs
+        );
+        let want_root = if cfg!(windows) {
+            PathBuf::from(r"C:\")
+        } else {
+            PathBuf::from("C:/")
+        };
+        assert_eq!(
+            resolve_lenient(Path::new(r"..\..\.."), Path::new(r"C:\Users")),
+            want_root
+        );
+
+        let win_env: Env = [
+            ("Path".into(), r"C:\Tools;C:\Users\dev\AppData\Roaming\npm".into()),
+            ("PATHEXT".into(), ".EXE;.CMD;.BAT".into()),
+        ]
+        .into();
+        let found = which_for("claude", &win_env, true, &|p| {
+            p == Path::new(r"C:\Users\dev\AppData\Roaming\npm").join("claude.CMD")
+        });
+        assert_eq!(
+            found,
+            Some(Path::new(r"C:\Users\dev\AppData\Roaming\npm").join("claude.CMD"))
+        );
+        let direct = which_for("git.exe", &win_env, true, &|p| {
+            p == Path::new(r"C:\Tools").join("git.exe")
+        });
+        assert_eq!(direct, Some(Path::new(r"C:\Tools").join("git.exe")));
     }
 }

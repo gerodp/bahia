@@ -6,7 +6,6 @@
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::io::Write;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, Mutex};
 
@@ -14,9 +13,9 @@ use regex::Regex;
 use serde_json::{Map, Value, json};
 use unicode_normalization::UnicodeNormalization;
 
-use crate::pycompat::{
-    Env, mkstemp, password_field, py_dumps, py_loads, py_repr, py_str, py_strip, py_truthy, resolve_lenient,
-};
+#[cfg(unix)]
+use crate::pycompat::password_field;
+use crate::pycompat::{Env, mkstemp, py_dumps, py_loads, py_repr, py_str, py_strip, py_truthy, resolve_lenient};
 
 pub(crate) const TERMINAL_THEMES: [&str; 2] = ["bahia", "homebrew"];
 pub(crate) const SESSION_TOOLS: [&str; 2] = ["claude", "antigravity"];
@@ -73,8 +72,8 @@ static SLACK_CHANNEL_RE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^#?[^\s\x1
 static REPO_SKILL_RE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[a-z0-9][a-z0-9_-]{0,63}\n?\z"));
 static EMAIL_RE: LazyLock<Regex> =
     LazyLock::new(|| pattern(r"^[^@\s\x1c-\x1f]+@[^@\s\x1c-\x1f]+\.[^@\s\x1c-\x1f]+\n?\z"));
-/// Optional per project: repositories on this machine, for tasks.
-pub(crate) static LOCAL_REPO_RE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^/[^\n\x00]+\n?\z"));
+/// Optional per project: repositories on this machine, for tasks (POSIX `/...` or Windows `C:\...` / `C:/...`).
+pub(crate) static LOCAL_REPO_RE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^(?:/|[A-Za-z]:[\\/])[^\n\x00]+\n?\z"));
 /// Where the artifacts library is pushed: user@host:path, ssh://…, or https:// with no user or token in it. Never
 /// a leading "-", which git would read as an option.
 static GIT_REMOTE_RE: LazyLock<Regex> = LazyLock::new(|| {
@@ -139,38 +138,104 @@ impl std::fmt::Display for ConfigError {
 impl std::error::Error for ConfigError {}
 
 fn non_empty<'a>(env: &'a Env, name: &str) -> Option<&'a String> {
-    env.get(name).filter(|v| !v.is_empty())
+    crate::platform::env_get(env, name).filter(|v| !v.is_empty())
 }
 
-/// `Path.home()`: `HOME`, or the password entry's folder, without trailing slashes; the root when that leaves
-/// nothing, as `os.path.expanduser` gives it (an empty `HOME` must not make the data folder relative).
-pub(crate) fn home_dir(env: &Env) -> PathBuf {
+fn non_empty_ci<'a>(env: &'a Env, name: &str) -> Option<&'a String> {
+    crate::platform::env_get_ci(env, name).filter(|v| !v.is_empty())
+}
+
+fn home_dir_for(env: &Env, windows: bool) -> PathBuf {
+    if windows {
+        let home = non_empty_ci(env, "USERPROFILE")
+            .or_else(|| non_empty_ci(env, "HOME"))
+            .cloned()
+            .or_else(|| {
+                let drive = non_empty_ci(env, "HOMEDRIVE")?;
+                let path = non_empty_ci(env, "HOMEPATH")?;
+                Some(format!("{drive}{path}"))
+            })
+            .unwrap_or_default();
+        if crate::platform::is_windows_drive_root(&home) {
+            return PathBuf::from(format!("{}:\\", home.chars().next().unwrap()));
+        }
+        let trimmed = home.trim_end_matches(['/', '\\']);
+        return PathBuf::from(if trimmed.is_empty() { r"C:\" } else { trimmed });
+    }
     let home = match env.get("HOME") {
         Some(home) => home.clone(),
-        None => password_field(|entry| entry.pw_dir).unwrap_or_default(),
+        None => {
+            #[cfg(unix)]
+            {
+                password_field(|entry| entry.pw_dir).unwrap_or_default()
+            }
+            #[cfg(not(unix))]
+            {
+                String::new()
+            }
+        }
     };
     let home = home.trim_end_matches('/');
     PathBuf::from(if home.is_empty() { "/" } else { home })
 }
 
-pub(crate) fn config_path(env: &Env) -> PathBuf {
-    if let Some(path) = non_empty(env, "BAHIA_CONFIG") {
+/// `Path.home()`: `HOME` (or `USERPROFILE` on Windows), without trailing slashes.
+pub(crate) fn home_dir(env: &Env) -> PathBuf {
+    home_dir_for(env, cfg!(windows))
+}
+
+fn config_path_for(env: &Env, windows: bool) -> PathBuf {
+    let get = |name: &str| {
+        if windows {
+            non_empty_ci(env, name)
+        } else {
+            non_empty(env, name)
+        }
+    };
+    if let Some(path) = get("BAHIA_CONFIG") {
         return PathBuf::from(path);
     }
-    let base = non_empty(env, "XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| home_dir(env).join(".config"));
+    let base = get("XDG_CONFIG_HOME").map(PathBuf::from).unwrap_or_else(|| {
+        if windows {
+            get("APPDATA")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| home_dir_for(env, true).join("AppData").join("Roaming"))
+        } else {
+            home_dir_for(env, false).join(".config")
+        }
+    });
     base.join("bahia").join("config.json")
 }
 
-pub(crate) fn data_dir(env: &Env) -> PathBuf {
-    if let Some(path) = non_empty(env, "BAHIA_DATA") {
+pub(crate) fn config_path(env: &Env) -> PathBuf {
+    config_path_for(env, cfg!(windows))
+}
+
+fn data_dir_for(env: &Env, windows: bool) -> PathBuf {
+    let get = |name: &str| {
+        if windows {
+            non_empty_ci(env, name)
+        } else {
+            non_empty(env, name)
+        }
+    };
+    if let Some(path) = get("BAHIA_DATA") {
         return PathBuf::from(path);
     }
-    let base = non_empty(env, "XDG_DATA_HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| home_dir(env).join(".local").join("share"));
+    let base = get("XDG_DATA_HOME").map(PathBuf::from).unwrap_or_else(|| {
+        if windows {
+            get("LOCALAPPDATA")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| home_dir_for(env, true).join("AppData").join("Local"))
+        } else {
+            home_dir_for(env, false).join(".local").join("share")
+        }
+    });
     base.join("bahia")
+}
+
+pub(crate) fn data_dir(env: &Env) -> PathBuf {
+    data_dir_for(env, cfg!(windows))
 }
 
 /// A whole number, never a boolean (`_is_int`).
@@ -200,10 +265,12 @@ fn dangerous_artifacts_dir(raw: &str, env: &Env) -> bool {
     let data = resolve_lenient(&data_dir(env), &cwd);
     let config_parent = config_path(env).parent().map(Path::to_path_buf).unwrap_or_default();
     let cfg_dir = resolve_lenient(&config_parent, &cwd);
-    if [Path::new("/"), home.as_path(), data.as_path(), cfg_dir.as_path()].contains(&target.as_path()) {
+    if [Path::new("/"), home.as_path(), data.as_path(), cfg_dir.as_path()].contains(&target.as_path())
+        || crate::platform::is_windows_drive_root(&target.to_string_lossy())
+    {
         return true;
     }
-    if data.starts_with(&target) || cfg_dir.starts_with(&target) {
+    if crate::platform::path_within(&data, &target) || crate::platform::path_within(&cfg_dir, &target) {
         return true;
     }
     // Sensitive dotdirs directly under home (~/.ssh, ~/.aws, ~/.gnupg, ~/.config).
@@ -757,10 +824,12 @@ pub(crate) fn save(path: &Path, cfg: &Value, env: &Env) -> Result<(), ConfigErro
     fs::create_dir_all(folder).map_err(io_error)?;
     keep_old_copy(path)?;
     let (mut file, tmp) = mkstemp(folder, ".config-", "").map_err(io_error)?;
-    let written = file
-        .write_all(format!("{}\n", py_dumps(cfg, Some(2), true, false)).as_bytes())
-        .and_then(|()| file.sync_all())
-        .and_then(|()| fs::rename(&tmp, path));
+    let written = (|| {
+        file.write_all(format!("{}\n", py_dumps(cfg, Some(2), true, false)).as_bytes())?;
+        file.sync_all()?;
+        drop(file);
+        fs::rename(&tmp, path)
+    })();
     if let Err(e) = written {
         let _ = fs::remove_file(&tmp);
         return Err(io_error(e));
@@ -815,10 +884,7 @@ type Signature = Option<(i128, u64)>;
 
 fn signature(path: &Path) -> Signature {
     let meta = fs::metadata(path).ok()?;
-    Some((
-        i128::from(meta.mtime()) * 1_000_000_000 + i128::from(meta.mtime_nsec()),
-        meta.size(),
-    ))
+    Some((crate::platform::mtime_nanos(&meta), meta.len()))
 }
 
 pub(crate) type OnChange = Arc<dyn Fn(Value) + Send + Sync>;
@@ -901,7 +967,6 @@ mod tests {
     use super::*;
     use crate::assets::Assets;
     use crate::pycompat::process_env;
-    use std::os::unix::fs::PermissionsExt;
     use std::time::Duration;
 
     fn env() -> Env {
@@ -1179,7 +1244,11 @@ mod tests {
     fn save_is_private_to_the_user() {
         let f = folder("nested/config.json");
         save(&f.path, &defaults(), &env()).unwrap();
-        assert_eq!(fs::metadata(&f.path).unwrap().permissions().mode() & 0o777, 0o600);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(fs::metadata(&f.path).unwrap().permissions().mode() & 0o777, 0o600);
+        }
     }
 
     #[test]
@@ -1198,7 +1267,7 @@ mod tests {
         // `json.dumps(DEFAULTS, indent=2) + "\n"`, recorded from Python: the same keys, order and values.
         assert_eq!(
             fs::read_to_string(&f.path).unwrap(),
-            include_str!("testdata/defaults_golden.json")
+            include_str!("testdata/defaults_golden.json").replace("\r\n", "\n")
         );
     }
 
@@ -1226,12 +1295,19 @@ mod tests {
     fn without_variables_the_paths_are_under_home() {
         let env: Env = [("HOME".to_string(), "/home/dev-a".to_string())].into();
         assert_eq!(
-            config_path(&env),
-            PathBuf::from("/home/dev-a/.config/bahia/config.json")
+            config_path_for(&env, false),
+            PathBuf::from("/home/dev-a")
+                .join(".config")
+                .join("bahia")
+                .join("config.json")
         );
-        assert_eq!(data_dir(&env), PathBuf::from("/home/dev-a/.local/share/bahia"));
+        assert_eq!(
+            data_dir_for(&env, false),
+            PathBuf::from("/home/dev-a").join(".local").join("share").join("bahia")
+        );
     }
 
+    #[cfg(unix)]
     #[test]
     fn home_is_what_path_home_gives() {
         // `os.path.expanduser("~")`: trailing slashes go, and the root is what is left of nothing.
@@ -2188,5 +2264,43 @@ mod tests {
                 .iter()
                 .any(|e| e.contains("artifacts.dir"))
         );
+    }
+
+    #[test]
+    fn windows_config_data_and_local_repo_paths() {
+        let win_env: Env = [
+            ("UserProfile".into(), r"C:\Users\dev".into()),
+            ("AppData".into(), r"C:\Users\dev\AppData\Roaming".into()),
+            ("LocalAppData".into(), r"C:\Users\dev\AppData\Local".into()),
+        ]
+        .into();
+        assert_eq!(home_dir_for(&win_env, true), PathBuf::from(r"C:\Users\dev"));
+        assert_eq!(
+            config_path_for(&win_env, true),
+            PathBuf::from(r"C:\Users\dev\AppData\Roaming")
+                .join("bahia")
+                .join("config.json")
+        );
+        assert_eq!(
+            data_dir_for(&win_env, true),
+            PathBuf::from(r"C:\Users\dev\AppData\Local").join("bahia")
+        );
+
+        // XDG and BAHIA overrides take precedence over Windows AppData defaults.
+        let mut with_xdg = win_env.clone();
+        with_xdg.insert("XDG_CONFIG_HOME".into(), r"D:\cfg".into());
+        with_xdg.insert("XDG_DATA_HOME".into(), r"D:\data".into());
+        assert_eq!(
+            config_path_for(&with_xdg, true),
+            PathBuf::from(r"D:\cfg").join("bahia").join("config.json")
+        );
+        assert_eq!(data_dir_for(&with_xdg, true), PathBuf::from(r"D:\data").join("bahia"));
+
+        // Local repositories accept Windows drive paths and reject bare drive roots.
+        assert!(LOCAL_REPO_RE.is_match(r"C:\Users\dev\code\api"));
+        assert!(LOCAL_REPO_RE.is_match("D:/code/api"));
+        assert!(!LOCAL_REPO_RE.is_match(r"C:\"));
+        assert!(!LOCAL_REPO_RE.is_match("C:/"));
+        assert!(dangerous_artifacts_dir(r"C:\", &win_env));
     }
 }

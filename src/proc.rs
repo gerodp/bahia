@@ -146,12 +146,25 @@ fn take(buffer: &Arc<Mutex<Vec<u8>>>) -> Vec<u8> {
 impl Runner for RealRunner {
     fn run(&self, cmd: &[String], opts: &RunOptions) -> Result<String, ProcError> {
         let name = cmd.first().cloned().unwrap_or_default();
-        let mut command = Command::new(&name);
+        #[cfg(windows)]
+        let program = {
+            let search_env = opts.env.clone().unwrap_or_else(|| std::env::vars().collect());
+            crate::pycompat::which(&name, &search_env).unwrap_or_else(|| PathBuf::from(&name))
+        };
+        #[cfg(not(windows))]
+        let program = PathBuf::from(&name);
+        let mut command = Command::new(&program);
         command
             .args(&cmd[1.min(cmd.len())..])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
+            command.creation_flags(CREATE_NO_WINDOW);
+        }
         if let Some(cwd) = &opts.cwd {
             command.current_dir(cwd);
         }
@@ -220,10 +233,13 @@ impl Runner for RealRunner {
             }
         };
         let _ = writer.join();
+        #[cfg(unix)]
         let returncode = status.code().unwrap_or_else(|| {
             use std::os::unix::process::ExitStatusExt;
             -status.signal().unwrap_or(0)
         });
+        #[cfg(not(unix))]
+        let returncode = status.code().unwrap_or(-1);
         let stdout = text_mode(take(&out), &name)?;
         if returncode != 0 {
             let stderr = text_mode(take(&err), &name)?;
@@ -277,6 +293,7 @@ impl Runner for FakeRunner {
 mod tests {
     use super::*;
 
+    #[cfg(unix)]
     fn sh(script: &str) -> Vec<String> {
         vec!["/bin/sh".into(), "-c".into(), script.into()]
     }
@@ -288,11 +305,13 @@ mod tests {
         }
     }
 
+    #[cfg(unix)]
     #[test]
     fn returns_stdout() {
         assert_eq!(RealRunner.run(&sh("echo hi"), &RunOptions::default()).unwrap(), "hi\n");
     }
 
+    #[cfg(unix)]
     #[test]
     fn passes_input_on_stdin() {
         let opts = RunOptions {
@@ -302,6 +321,7 @@ mod tests {
         assert_eq!(RealRunner.run(&sh("tr a-z A-Z; echo"), &opts).unwrap(), "ABC\n");
     }
 
+    #[cfg(unix)]
     #[test]
     fn failure_raises_with_stderr_and_stdout() {
         let e = command_error(RealRunner.run(&sh("echo partial; echo '  boom  ' >&2; exit 1"), &RunOptions::default()));
@@ -311,6 +331,7 @@ mod tests {
         assert_eq!(e.to_string(), "/bin/sh exited with 1: boom");
     }
 
+    #[cfg(unix)]
     #[test]
     fn the_detail_is_stdout_when_stderr_is_blank_and_keeps_the_last_2000_characters() {
         let e = command_error(RealRunner.run(
@@ -320,6 +341,7 @@ mod tests {
         assert_eq!(e.to_string(), format!("/bin/sh exited with 3: {}", "é".repeat(2000)));
     }
 
+    #[cfg(unix)]
     #[test]
     fn environment_can_be_given() {
         let opts = RunOptions {
@@ -332,6 +354,7 @@ mod tests {
         );
     }
 
+    #[cfg(unix)]
     #[test]
     fn timeout_raises_command_error() {
         let started = Instant::now();
@@ -362,6 +385,7 @@ mod tests {
         assert_eq!(e.to_string(), "/bin/sh timed out after 1s");
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_timeout_too_long_for_the_clock_is_no_limit() {
         for timeout in [f64::INFINITY, 1e18, 1e300] {
@@ -384,6 +408,7 @@ mod tests {
         );
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_missing_working_folder_is_reported_like_a_missing_command() {
         let opts = RunOptions {
@@ -398,6 +423,7 @@ mod tests {
         );
     }
 
+    #[cfg(unix)]
     #[test]
     fn output_is_read_in_text_mode() {
         assert_eq!(
@@ -411,10 +437,39 @@ mod tests {
         assert_eq!(result.unwrap_err().py_name(), "UnicodeDecodeError");
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_killed_command_reports_the_negative_signal() {
         let e = command_error(RealRunner.run(&sh("kill -TERM $$"), &RunOptions::default()));
         assert_eq!(e.returncode, -15);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_real_runner_runs_cmd_handles_failure_and_timeout() {
+        let cmd = |line: &str| vec!["cmd.exe".into(), "/d".into(), "/c".into(), line.into()];
+        let out = RealRunner.run(&cmd("echo hi"), &RunOptions::default()).unwrap();
+        assert_eq!(out.trim(), "hi");
+
+        let e = command_error(RealRunner.run(&cmd("echo boom 1>&2 & exit /b 2"), &RunOptions::default()));
+        assert_eq!(e.returncode, 2);
+        assert!(e.stderr.contains("boom"));
+
+        let opts = RunOptions {
+            timeout: Some(0.3),
+            ..Default::default()
+        };
+        let e = command_error(RealRunner.run(
+            &[
+                "powershell.exe".into(),
+                "-NoProfile".into(),
+                "-Command".into(),
+                "Start-Sleep -Seconds 5".into(),
+            ],
+            &opts,
+        ));
+        assert_eq!(e.returncode, -1);
+        assert!(e.to_string().contains("timed out"));
     }
 
     #[test]

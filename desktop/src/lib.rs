@@ -6,11 +6,13 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
+#[cfg(target_os = "macos")]
+use tauri::RunEvent;
 use tauri::image::Image;
 use tauri::menu::{MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::webview::NewWindowResponse;
-use tauri::{AppHandle, Manager, RunEvent, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
+use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 use url::Url;
 
 use crate::config::{DesktopConfig, NavigationAction, classify_navigation, classify_new_window};
@@ -65,6 +67,7 @@ fn adjust_zoom(app: &AppHandle, delta: Option<f64>) {
 }
 
 fn build_app_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
+    #[cfg(target_os = "macos")]
     let app_sub = SubmenuBuilder::new(app, "Bahia")
         .item(&PredefinedMenuItem::about(app, Some("About Bahia"), None)?)
         .separator()
@@ -72,6 +75,17 @@ fn build_app_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry
         .item(&PredefinedMenuItem::hide_others(app, Some("Hide Others"))?)
         .item(&PredefinedMenuItem::show_all(app, Some("Show All"))?)
         .separator()
+        .item(&MenuItemBuilder::with_id(MENU_OPEN_BROWSER, "Open in Browser").build(app)?)
+        .separator()
+        .item(
+            &MenuItemBuilder::with_id(MENU_QUIT, "Quit Bahia")
+                .accelerator("CmdOrCtrl+Q")
+                .build(app)?,
+        )
+        .build()?;
+
+    #[cfg(not(target_os = "macos"))]
+    let app_sub = SubmenuBuilder::new(app, "Bahia")
         .item(&MenuItemBuilder::with_id(MENU_OPEN_BROWSER, "Open in Browser").build(app)?)
         .separator()
         .item(
@@ -204,6 +218,7 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
 /// Normalize xterm's font family to Menlo (matching Chrome on macOS) even when attached to a
 /// daemon serving pre-restart embedded assets, keeping the exact same DOM renderer and default
 /// subpixel font smoothing as Chrome.
+#[cfg(target_os = "macos")]
 const WEBKIT_TERMINAL_INIT_SCRIPT: &str = r#"
 (() => {
   let rawTerminal = window.Terminal;
@@ -250,8 +265,10 @@ fn spawn_managed_window(
         .inner_size(width, height)
         .min_inner_size(760.0, 520.0)
         .center()
-        .resizable(true)
-        .initialization_script(WEBKIT_TERMINAL_INIT_SCRIPT)
+        .resizable(true);
+    #[cfg(target_os = "macos")]
+    let builder = builder.initialization_script(WEBKIT_TERMINAL_INIT_SCRIPT);
+    let builder = builder
         .on_navigation(move |target| match classify_navigation(target, nav_port) {
             NavigationAction::AllowInWebview => true,
             NavigationAction::OpenInSystemBrowser(ext) => {

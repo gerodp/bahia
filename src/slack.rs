@@ -7,7 +7,6 @@
 use std::fmt;
 use std::fs::{self, OpenOptions};
 use std::io::Write;
-use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock};
 
@@ -537,12 +536,9 @@ impl SlackOps for Slack {
         fs::create_dir_all(&self.dir)?;
         let spec_path = self.dir.join(format!(".send-{}.json", uuid4_hex()));
         let used_path = PathBuf::from(format!("{}.used", spec_path.display()));
-        let mut spec = OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(true)
-            .mode(0o600)
-            .open(&spec_path)?;
+        let mut opts = OpenOptions::new();
+        opts.write(true).create(true).truncate(true);
+        let mut spec = crate::platform::open_private_options(&mut opts).open(&spec_path)?;
         spec.write_all(py_dumps(&json!({"tool": full_tool, "arguments": arguments}), None, true, false).as_bytes())?;
         drop(spec);
         let guard = [

@@ -7,8 +7,6 @@ use std::thread;
 use std::time::Duration;
 
 use serde_json::Value;
-use signal_hook::consts::{SIGINT, SIGTERM};
-use signal_hook::iterator::Signals;
 
 use super::app::{self, PLATFORM};
 use super::commands::{Outcome, Stop};
@@ -206,7 +204,7 @@ pub(crate) fn serve(io: &mut Io, port: i64) -> Outcome {
 
     // Stop the same way on Ctrl-C, `bahia restart` and a plain kill, even when started in the background (where a
     // shell leaves SIGINT ignored): the open sessions are remembered on the way out.
-    let mut signals = Signals::new([SIGINT, SIGTERM])?;
+    let mut stop_signal = crate::platform::StopSignal::install()?;
     let stop = Arc::new(poller::Stop::default());
     pool.start();
     terminals.start()?;
@@ -262,8 +260,7 @@ pub(crate) fn serve(io: &mut Io, port: i64) -> Outcome {
         bitbucket: Some(Arc::clone(&bb) as _),
         bitbucket_tokens: Some(Arc::clone(&bb_tokens)),
         coord_token: Some(coord_token),
-        // SAFETY: getuid cannot fail.
-        claude_tmp: std::path::PathBuf::from(format!("/tmp/claude-{}", unsafe { libc::getuid() })),
+        claude_tmp: crate::platform::default_claude_tmp(&env),
         agy_brain_dir: crate::sessions::agy_brain_dir(&env),
     })?;
     // For `bahia restart` and `bahia mcp`.
@@ -291,7 +288,7 @@ pub(crate) fn serve(io: &mut Io, port: i64) -> Outcome {
     }
     io.stdout.flush()?;
 
-    signals.forever().next();
+    stop_signal.wait();
     // The stop sequence, in Python's order.
     stop.set();
     let _ = std::fs::remove_file(&pid_file);

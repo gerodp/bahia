@@ -574,7 +574,7 @@ pub(super) const BINARY: &str = "/opt/bahia/bin/bahia";
 
 pub(super) fn setup() -> T {
     let dir = TempDir::new().unwrap();
-    let data = dir.path().canonicalize().unwrap();
+    let data = crate::platform::canonicalize_clean(dir.path()).unwrap();
     let store = Arc::new(Store::open(&data.join("bahia.db")).unwrap());
     let settings = Arc::new(Settings::new(&data.join("config.json"), &Env::new()).unwrap());
     let skills = Arc::new(Skills::new(&data.join("skills"), Assets::Embedded));

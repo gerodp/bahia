@@ -1,8 +1,6 @@
 //! Analyses, publishing, a review's terminal, learning and filling (`test_desk.py`: `AnalyzeTest` to
 //! `ResolveTerminalTest`).
 
-use std::os::unix::fs::PermissionsExt;
-
 use super::*;
 use crate::agents::load_schema;
 use crate::config;
@@ -688,13 +686,21 @@ fn the_persons_own_servers_and_not_those_of_one_project() {
     .unwrap();
     let path = mcp_of(&t, &reviewed(&t));
     assert_eq!(read_json(&path), json!({"mcpServers": own}));
-    assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600); // a server's settings may hold a token
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600); // a server's settings may hold a token
+    }
     // Stored outside work/item-N/ so Read(../mcp.json) from the checkout cannot reach it.
     assert_eq!(path.parent().unwrap(), t.data.join("mcp"));
-    assert_eq!(
-        fs::metadata(t.data.join("mcp")).unwrap().permissions().mode() & 0o777,
-        0o700
-    );
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(
+            fs::metadata(t.data.join("mcp")).unwrap().permissions().mode() & 0o777,
+            0o700
+        );
+    }
 }
 
 #[test]

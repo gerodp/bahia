@@ -11,7 +11,6 @@ use std::collections::{HashMap, HashSet};
 use std::fs::{self, File};
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::os::unix::fs::MetadataExt;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -489,8 +488,7 @@ pub(crate) fn markdown_page(assets: &Assets, text: &str, selection_origin: Optio
 
 /// A non-symlink folder owned by this user and not writable by group or others.
 fn safe_user_dir(dir: &Path) -> bool {
-    fs::symlink_metadata(dir)
-        .is_ok_and(|m| m.file_type().is_dir() && m.uid() == unsafe { libc::getuid() } && m.mode() & 0o022 == 0)
+    crate::platform::safe_claude_tmp(dir)
 }
 
 /// The folders, then the files, `pattern` names below `base`, as `pathlib`'s glob of `*/scratchpad/*` lists them.
@@ -521,7 +519,7 @@ pub(crate) fn scratch_pages(claude_tmp: &Path, cwd: &str) -> Vec<(String, PathBu
                 continue;
             }
             let Ok(meta) = page.metadata() else { continue };
-            let mtime = meta.mtime() as f64 + f64::from(meta.mtime_nsec() as u32) / 1e9;
+            let mtime = crate::platform::mtime_secs_f64(&meta);
             found.push((mtime, page));
         }
     }
@@ -581,7 +579,7 @@ pub(crate) fn agy_pages(agy_brain_dir: &Path, conversations: &[String]) -> Vec<(
                 continue;
             }
             let Ok(meta) = page.metadata() else { continue };
-            let mtime = meta.mtime() as f64 + f64::from(meta.mtime_nsec() as u32) / 1e9;
+            let mtime = crate::platform::mtime_secs_f64(&meta);
             found.push((mtime, rel, page));
         }
     }
@@ -623,11 +621,7 @@ fn folder_artifacts(cwd: &Path, dir_name: &str) -> Vec<(String, PathBuf)> {
     if !is_symlink(&folder) && folder.is_dir() && resolved(&folder).starts_with(resolved(cwd)) {
         for path in rglob(&folder) {
             if no_symlinks_under(&folder, &path) && path.is_file() {
-                let rel = path
-                    .strip_prefix(&folder)
-                    .expect("below the folder")
-                    .to_string_lossy()
-                    .to_string();
+                let rel = crate::platform::path_to_posix(path.strip_prefix(&folder).expect("below the folder"));
                 own.push((rel, path));
             }
         }
@@ -702,7 +696,7 @@ fn artifact_times_for(files: &[(String, PathBuf)]) -> Map<String, Value> {
         };
         // `datetime.fromtimestamp(st_mtime)`: the float `os.stat` gives, rounded to the microsecond (half to even)
         // before `isoformat` drops the fraction, so .9999999 s is the next second.
-        let mtime = meta.mtime() as f64 + meta.mtime_nsec() as f64 * 1e-9;
+        let mtime = crate::platform::mtime_secs_f64(&meta);
         let micros = (mtime.fract() * 1e6).round_ties_even();
         let seconds = mtime.trunc() as i64 + i64::from(micros >= 1e6) - i64::from(micros < 0.0);
         if let Some(when) = DateTime::<Utc>::from_timestamp(seconds, 0) {

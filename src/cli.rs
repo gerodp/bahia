@@ -9,7 +9,6 @@ mod serve;
 use std::ffi::OsString;
 use std::fs;
 use std::io::{ErrorKind, Read, Write};
-use std::os::unix::fs::DirBuilderExt;
 use std::panic::Location;
 use std::path::Path;
 use std::sync::Arc;
@@ -260,7 +259,7 @@ fn private_dir(path: &Path) -> std::io::Result<()> {
     if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
         fs::create_dir_all(parent)?;
     }
-    match fs::DirBuilder::new().mode(0o700).create(path) {
+    match crate::platform::create_private_dir(path) {
         Err(e) if e.kind() == ErrorKind::AlreadyExists && path.is_dir() => Ok(()),
         other => other,
     }
@@ -519,8 +518,14 @@ fn report_panic(stderr: &mut dyn Write, payload: &(dyn std::any::Any + Send), lo
 pub fn main() -> i32 {
     install_panic_hook();
     let env = process_env();
+    #[cfg(unix)]
     // SAFETY: plain queries about file descriptor 0.
     let (open, terminal) = unsafe { (libc::fcntl(0, libc::F_GETFD) != -1, libc::isatty(0) == 1) };
+    #[cfg(not(unix))]
+    let (open, terminal) = {
+        use std::io::IsTerminal;
+        (true, std::io::stdin().is_terminal())
+    };
     // Not locked for the whole command: `serve`'s threads write their log lines (and the panic hook its line) to the
     // same streams, and would wait for the lock forever.
     let mut stdin = std::io::stdin();
@@ -887,15 +892,18 @@ pub(crate) mod tests {
         let data = dir.path().join("share").join("bahia");
         let env: Env = [("BAHIA_DATA".to_string(), data.to_string_lossy().into_owned())].into();
         open_store(&env).unwrap();
-        use std::os::unix::fs::PermissionsExt;
-        let mode = |p: &Path| fs::metadata(p).unwrap().permissions().mode() & 0o777;
-        // What the umask leaves of 0o777, read off a folder made with the default mode: calling umask() to read it
-        // sets it, for the threads of the other tests too.
-        let probe = dir.path().join("probe");
-        fs::create_dir(&probe).unwrap();
-        let default = mode(&probe);
-        assert_eq!(mode(&data), 0o700 & default);
-        assert_eq!(mode(data.parent().unwrap()), default);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = |p: &Path| fs::metadata(p).unwrap().permissions().mode() & 0o777;
+            // What the umask leaves of 0o777, read off a folder made with the default mode: calling umask() to read it
+            // sets it, for the threads of the other tests too.
+            let probe = dir.path().join("probe");
+            fs::create_dir(&probe).unwrap();
+            let default = mode(&probe);
+            assert_eq!(mode(&data), 0o700 & default);
+            assert_eq!(mode(data.parent().unwrap()), default);
+        }
         assert!(data.join("bahia.db").exists());
     }
 

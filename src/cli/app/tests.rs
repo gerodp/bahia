@@ -50,14 +50,15 @@ fn no_browser(_: &str) -> Option<PathBuf> {
 #[test]
 fn on_macos_a_chromium_browser_opens_an_app_window() {
     let home = tempfile::tempdir().unwrap();
-    let exists = |p: &Path| p == Path::new("/Applications/Microsoft Edge.app");
+    let edge = PathBuf::from("/Applications").join("Microsoft Edge.app");
+    let exists = |p: &Path| p == edge;
     let argv = app_window_command(URL, "darwin", &exists, &no_browser, home.path(), &fake_read_key);
     assert_eq!(
         argv.unwrap(),
         [
             "open",
             "-na",
-            "/Applications/Microsoft Edge.app",
+            &edge.to_string_lossy(),
             "--args",
             &format!("--app={URL}")
         ]
@@ -79,14 +80,15 @@ fn on_macos_the_desk_installed_as_an_app_opens_as_that_app() {
 fn the_app_of_another_desk_is_not_this_one() {
     let home = tempfile::tempdir().unwrap();
     installed(home.path(), "Brave Browser", "bahia", "http://127.0.0.1:8790/");
-    let exists = |p: &Path| p == Path::new("/Applications/Google Chrome.app");
+    let chrome = PathBuf::from("/Applications").join("Google Chrome.app");
+    let exists = |p: &Path| p == chrome;
     let argv = app_window_command(URL, "darwin", &exists, &no_browser, home.path(), &fake_read_key);
     assert_eq!(
         argv.unwrap(),
         [
             "open",
             "-na",
-            "/Applications/Google Chrome.app",
+            &chrome.to_string_lossy(),
             "--args",
             &format!("--app={URL}")
         ]
@@ -99,6 +101,32 @@ fn on_linux_the_first_browser_found_is_used() {
     let found = |name: &str| (name == "chromium").then(|| PathBuf::from("/usr/bin/chromium"));
     let argv = app_window_command(URL, "linux", &|_| false, &found, home.path(), &fake_read_key);
     assert_eq!(argv.unwrap(), ["/usr/bin/chromium", &format!("--app={URL}")]);
+}
+
+#[test]
+fn on_windows_a_chromium_browser_opens_an_app_window() {
+    let home = Path::new(r"C:\Users\dev");
+    let found = |name: &str| {
+        (name == "msedge").then(|| PathBuf::from(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"))
+    };
+    let argv = app_window_command(URL, "win32", &|_| false, &found, home, &fake_read_key);
+    assert_eq!(
+        argv.unwrap(),
+        [
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            &format!("--app={URL}")
+        ]
+    );
+    let edge = PathBuf::from(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe");
+    let exists = |p: &Path| p == edge;
+    let argv = app_window_command(URL, "win32", &exists, &no_browser, home, &fake_read_key);
+    assert_eq!(
+        argv.unwrap(),
+        [
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            &format!("--app={URL}")
+        ]
+    );
 }
 
 #[test]
@@ -197,14 +225,22 @@ fn it_names_the_desk_and_only_its_owner_reads_it() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("bahia.pid");
     fs::write(&path, "{}").unwrap(); // left by an older desk, readable by everyone
-    fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
+    }
     write_pid_file(&path, 4321, 8790, "secret-token").unwrap();
     let written: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
     assert_eq!(
         written,
         json!({"pid": 4321, "port": 8790, "url": "http://127.0.0.1:8790", "token": "secret-token"})
     );
-    assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600);
+    }
 }
 
 // RestartTest
@@ -234,7 +270,7 @@ impl Restarting {
         if sig == 0 {
             *self.alive.borrow_mut() -= 1;
             if *self.alive.borrow() < 0 {
-                return Err(io::Error::from_raw_os_error(libc::ESRCH));
+                return Err(io::Error::from_raw_os_error(crate::platform::ESRCH_CODE));
             }
         }
         Ok(())
@@ -275,7 +311,7 @@ fn the_running_desk_is_stopped_then_started_again_on_its_port_with_a_log_that_st
         ("CLAUDECODE", "1"),
     ]);
     t.restart(&env).unwrap();
-    assert_eq!(t.signals.borrow()[0], (4242, libc::SIGINT)); // as Ctrl-C: it remembers its open sessions
+    assert_eq!(t.signals.borrow()[0], (4242, crate::platform::STOP_SIGNAL)); // as Ctrl-C: it remembers its open sessions
     let spawned = &t.spawned.borrow()[0];
     assert_eq!(spawned.argv, [BINARY, "serve", "--port", "8800"]);
     assert_eq!(spawned.env, env_of(&[("PATH", "/bin")])); // not the session it was asked from
@@ -326,7 +362,7 @@ fn a_desk_that_is_gone_already_is_just_started() {
         Path::new(BINARY),
         t.data.path(),
         &Env::new(),
-        &mut |_, _| Err(io::Error::from_raw_os_error(libc::ESRCH)),
+        &mut |_, _| Err(io::Error::from_raw_os_error(crate::platform::ESRCH_CODE)),
         &mut |_| {
             spawned += 1;
             Ok(())
@@ -410,8 +446,12 @@ fn the_data_folder_a_first_start_makes_is_the_owners_alone() {
     // As `open_store` makes it: the desk started after it finds the folder there and leaves its mode as it is.
     let t = Starting::new();
     t.start(&env_of(&[("PATH", "/bin")])).unwrap();
-    let mode = fs::metadata(t.data()).unwrap().permissions().mode();
-    assert_eq!(mode & 0o077, 0, "{mode:o}");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = fs::metadata(t.data()).unwrap().permissions().mode();
+        assert_eq!(mode & 0o077, 0, "{mode:o}");
+    }
 }
 
 #[test]
@@ -545,14 +585,14 @@ fn its_icon_is_made_in_every_size_from_the_desks_own() {
     let sized: Vec<&Vec<String>> = ran.iter().filter(|argv| argv[0] == "sips").collect();
     assert_eq!(sized.len(), 10);
     // The desk's own icon, written where sips reads it while it runs; gone with the temporary folder after.
-    assert!(sized.iter().all(|argv| argv[argv.len() - 3].ends_with("/icon-512.png")));
+    assert!(sized.iter().all(|argv| argv[argv.len() - 3].ends_with("icon-512.png")));
     let names: HashSet<&str> = sized.iter().map(|argv| py_name(&argv[argv.len() - 1])).collect();
     assert!(names.contains("icon_512x512@2x.png"));
     assert_eq!(ran.last().unwrap()[..3], ["iconutil", "-c", "icns"]);
 }
 
 fn py_name(path: &str) -> &str {
-    path.rsplit('/').next().unwrap()
+    path.rsplit(['/', '\\']).next().unwrap()
 }
 
 #[test]
@@ -583,7 +623,11 @@ fn opening_it_starts_the_desk_through_the_login_shell_and_opens_its_window() {
     let t = Installing::new();
     t.install(8800, "darwin").unwrap();
     let script = t.app().join("Contents/MacOS/bahia");
-    assert_eq!(fs::metadata(&script).unwrap().permissions().mode() & 0o111, 0o111);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(fs::metadata(&script).unwrap().permissions().mode() & 0o111, 0o111);
+    }
     let text = fs::read_to_string(&script).unwrap();
     assert!(text.starts_with("#!/bin/sh\n"));
     assert!(text.contains("-lic")); // an app has no PATH of the person's

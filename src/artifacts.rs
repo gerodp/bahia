@@ -11,7 +11,6 @@
 use std::collections::BTreeSet;
 use std::fs::{self, File};
 use std::io::{self, Write};
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 
@@ -178,22 +177,25 @@ fn prune_empty_dirs(start: &Path, stop: &Path) {
         if fs::remove_dir(&current).is_err() {
             break;
         }
-        current = current.parent().map_or_else(|| PathBuf::from("/"), Path::to_path_buf);
+        let Some(parent) = current.parent() else {
+            break;
+        };
+        if parent == current {
+            break;
+        }
+        current = parent.to_path_buf();
     }
 }
 
 /// `path.relative_to(base).as_posix()`.
 fn relative(path: &Path, base: &Path) -> String {
-    path.strip_prefix(base)
-        .expect("inside the folder")
-        .to_string_lossy()
-        .into_owned()
+    crate::platform::path_to_posix(path.strip_prefix(base).expect("inside the folder"))
 }
 
 /// `datetime.fromtimestamp(st.st_mtime, tz=UTC).isoformat(timespec="seconds")`, rounded to microseconds first as
 /// Python rounds the float.
 fn mtime_iso(meta: &fs::Metadata) -> String {
-    let t = meta.mtime() as f64 + meta.mtime_nsec() as f64 * 1e-9;
+    let t = crate::platform::mtime_secs_f64(meta);
     let (mut seconds, frac) = (t.trunc(), t.fract());
     if (frac * 1e6).round_ties_even() >= 1e6 {
         seconds += 1.0;
@@ -328,9 +330,11 @@ impl Artifacts {
             false,
         ) + "\n";
         let (mut file, tmp) = mkstemp(folder, ".index-", "")?;
-        let written = file
-            .write_all(text.as_bytes())
-            .and_then(|()| fs::rename(&tmp, folder.join(INDEX_FILE)));
+        let written = (|| {
+            file.write_all(text.as_bytes())?;
+            drop(file);
+            fs::rename(&tmp, folder.join(INDEX_FILE))
+        })();
         if written.is_err() {
             let _ = fs::remove_file(&tmp);
         }
@@ -433,9 +437,13 @@ impl Artifacts {
         fs::create_dir_all(&dest_dir)?;
         let target = self.unique_target(&dest_dir, &safe_name, norm_folder.is_empty());
         let (mut tmp_file, tmp) = mkstemp(&dest_dir, ".artifact-", "")?;
-        let copied = File::open(source)
-            .and_then(|mut from| io::copy(&mut from, &mut tmp_file))
-            .and_then(|_| fs::rename(&tmp, &target));
+        let copied = (|| {
+            let mut from = File::open(source)?;
+            io::copy(&mut from, &mut tmp_file)?;
+            drop(from);
+            drop(tmp_file);
+            fs::rename(&tmp, &target)
+        })();
         if let Err(e) = copied {
             let _ = fs::remove_file(&tmp);
             return Err(e.into());
@@ -528,19 +536,17 @@ impl Artifacts {
             return None;
         }
         let rel = py_pure_path(rel_path);
-        if rel.starts_with('/') || is_hidden(&rel) || rel == INDEX_FILE {
+        if rel.starts_with('/') || crate::platform::is_windows_drive_path(&rel) || is_hidden(&rel) || rel == INDEX_FILE
+        {
             return None;
         }
         let target = resolved(&pdir.join(&rel));
-        if !target.starts_with(&pdir) || !target.is_file() {
+        if !crate::platform::path_within(&target, &pdir) || !target.is_file() {
             return None;
         }
         // Where the path leads counts, not how it is written: neither a link nor the index's name in other letter case
-        // (macOS ignores case) may reach the index or a hidden file.
-        let index = fs::metadata(pdir.join(INDEX_FILE)).ok();
-        let same_as_index = index.is_some_and(|index| {
-            fs::metadata(&target).is_ok_and(|meta| (meta.dev(), meta.ino()) == (index.dev(), index.ino()))
-        });
+        // (macOS/Windows ignore case) may reach the index or a hidden file.
+        let same_as_index = crate::platform::is_same_file(&target, &pdir.join(INDEX_FILE));
         (!same_as_index && !is_hidden(&relative(&target, &pdir))).then_some(target)
     }
 

@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! The contract harness: runs the cases in `tests/parity/cases/` against the binary as a black box, and compares what
 //! it prints and writes with the goldens in `tests/parity/golden/`.
 //!

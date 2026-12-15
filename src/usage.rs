@@ -5,7 +5,6 @@
 //! flags): never diffs, messages or keystrokes.
 
 use std::fs;
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 use std::sync::{Mutex, MutexGuard};
 use std::time::Duration;
@@ -105,13 +104,11 @@ impl UsageStore {
             fs::create_dir_all(parent)?;
         }
         if !path.exists() {
-            fs::OpenOptions::new()
-                .create(true)
-                .append(true)
-                .mode(0o600)
-                .open(path)?;
+            let mut opts = fs::OpenOptions::new();
+            opts.create(true).append(true);
+            crate::platform::open_private_options(&mut opts).open(path)?;
         }
-        fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
+        crate::platform::set_private_file_permissions(path)?;
         let db = Connection::open(path)?;
         db.query_row("PRAGMA journal_mode=WAL", [], |row| row.get::<_, String>(0))?;
         db.busy_timeout(Duration::from_millis(5000))?;
@@ -568,7 +565,12 @@ mod tests {
     #[test]
     fn database_is_private_and_uses_wal() {
         let t = setup();
-        assert_eq!(fs::metadata(&t.path).unwrap().permissions().mode() & 0o777, 0o600);
+        assert!(t.path.is_file());
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(fs::metadata(&t.path).unwrap().permissions().mode() & 0o777, 0o600);
+        }
         let mode: String = t
             .usage
             .lock()

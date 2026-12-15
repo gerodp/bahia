@@ -748,6 +748,7 @@ fn static_path_traversal_is_refused_in_an_asset_folder() {
         fs::create_dir_all(assets.join("static")).unwrap();
         fs::write(assets.join("static/app.js"), "draw();").unwrap();
         fs::write(assets.join("outside.txt"), "not a page").unwrap();
+        #[cfg(unix)]
         std::os::unix::fs::symlink(assets.join("outside.txt"), assets.join("static/link.js")).unwrap();
         Extras {
             assets: Some(Assets::Folder(assets)),
@@ -1775,10 +1776,13 @@ fn legacy_deskhand_artifacts_are_listed_served_and_saved_with_bahia_taking_prece
     write(&legacy.join("embedding-model-evaluation-report.html"), "<h1>old</h1>");
     write(&legacy.join("shared.md"), "# from legacy");
     write(&current.join("shared.md"), "# from bahia");
-    // Symlink in legacy folder must never be listed, served, or saved.
-    let secret = desk.root.join("secret.md");
-    write(&secret, "SECRET");
-    std::os::unix::fs::symlink(&secret, legacy.join("leak.md")).unwrap();
+    #[cfg(unix)]
+    {
+        // Symlink in legacy folder must never be listed, served, or saved.
+        let secret = desk.root.join("secret.md");
+        write(&secret, "SECRET");
+        std::os::unix::fs::symlink(&secret, legacy.join("leak.md")).unwrap();
+    }
 
     let listed = desk.get(&format!("/api/items/{item_id}")).body["artifacts"].clone();
     assert_eq!(listed, json!(["embedding-model-evaluation-report.html", "shared.md"]));
@@ -1794,6 +1798,7 @@ fn legacy_deskhand_artifacts_are_listed_served_and_saved_with_bahia_taking_prece
     assert_eq!(shared.status, 200);
     assert!(shared.text().contains("# from bahia"));
 
+    #[cfg(unix)]
     assert_eq!(desk.get(&format!("/items/{item_id}/artifacts/leak.md")).status, 404);
 
     let saved = desk.post(
@@ -1805,11 +1810,14 @@ fn legacy_deskhand_artifacts_are_listed_served_and_saved_with_bahia_taking_prece
 
 #[test]
 fn antigravity_brain_artifacts_are_listed_served_and_saved() {
-    use std::os::unix::fs::PermissionsExt;
     let desk = Desk::new();
     let brain = desk.root.join("agy-brain");
     fs::create_dir_all(&brain).unwrap();
-    fs::set_permissions(&brain, fs::Permissions::from_mode(0o700)).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&brain, fs::Permissions::from_mode(0o700)).unwrap();
+    }
     let item_id = desk.observe(
         "task",
         "task:agy-art",
@@ -1842,6 +1850,7 @@ fn antigravity_brain_artifacts_are_listed_served_and_saved() {
     write(&conv2.join("review.md"), "# Review");
     let secret = desk.root.join("secret-agy.md");
     write(&secret, "TOP SECRET");
+    #[cfg(unix)]
     std::os::unix::fs::symlink(&secret, conv1.join("leak.md")).unwrap();
 
     let listed = desk.get(&format!("/api/items/{item_id}")).body["artifacts"].clone();
@@ -1862,6 +1871,7 @@ fn antigravity_brain_artifacts_are_listed_served_and_saved() {
     assert_eq!(diag.status, 200);
     assert!(diag.text().contains("<h1>diag</h1>"));
 
+    #[cfg(unix)]
     assert_eq!(
         desk.get(&format!("/items/{item_id}/artifacts/antigravity/leak.md"))
             .status,
@@ -3453,6 +3463,7 @@ fn the_rest_of_the_desk_still_needs_its_token() {
 
 // ArtifactSymlinkAndHttpLimitTest
 
+#[cfg(unix)]
 #[test]
 fn symlinked_artifacts_dir_or_file_is_never_listed_served_or_saved() {
     let desk = Desk::new();
@@ -3501,6 +3512,7 @@ fn symlinked_artifacts_dir_or_file_is_never_listed_served_or_saved() {
     assert_eq!(desk.get(&format!("/items/{item2}/artifacts/ok.md")).status, 200);
 }
 
+#[cfg(unix)]
 #[test]
 fn symlink_in_scratchpad_is_never_listed_served_or_saved() {
     use std::os::unix::fs::PermissionsExt;
@@ -3800,6 +3812,7 @@ fn a_download_names_the_file_for_any_browser() {
 
 /// Python's tests link only out of the folder, which the resolved path alone refuses; a link that stays in it is
 /// refused as well, part by part (checked against `web.artifacts_of`).
+#[cfg(unix)]
 #[test]
 fn a_link_that_stays_in_the_artifacts_folder_is_not_an_artifact_either() {
     let desk = Desk::new();

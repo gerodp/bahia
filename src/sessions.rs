@@ -10,7 +10,6 @@
 use std::collections::HashMap;
 use std::fs;
 use std::io;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
@@ -63,7 +62,10 @@ pub(crate) fn projects_dir(env: &Env) -> PathBuf {
 
 /// Where Antigravity CLI keeps each conversation's artifacts and transcript (`~/.gemini/antigravity-cli/brain`).
 pub(crate) fn agy_brain_dir(env: &Env) -> PathBuf {
-    PathBuf::from(py_pure_path(&home_dir(env).to_string_lossy())).join(".gemini/antigravity-cli/brain")
+    PathBuf::from(py_pure_path(&home_dir(env).to_string_lossy()))
+        .join(".gemini")
+        .join("antigravity-cli")
+        .join("brain")
 }
 
 /// Path to an Antigravity conversation's JSONL transcript, when it exists on disk.
@@ -136,7 +138,7 @@ fn transcript_cwd(path: &Path) -> io::Result<Option<String>> {
 /// `st_mtime` as Python computes it, so that ties sort as they do there.
 fn mtime(path: &Path) -> io::Result<f64> {
     let meta = fs::metadata(path)?;
-    Ok(meta.mtime() as f64 + meta.mtime_nsec() as f64 * 1e-9)
+    Ok(crate::platform::mtime_secs_f64(&meta))
 }
 
 /// A folder's entries in the order it gives them, or none when it cannot be read, as pathlib's glob skips it.
@@ -486,10 +488,8 @@ pub(crate) fn digest(path: &Path, max_chars: usize) -> io::Result<Option<String>
         Value::String(started) => cut(started, 10).to_string(),
         _ => {
             let meta = fs::metadata(path)?;
-            let when = Local
-                .timestamp_opt(meta.mtime(), meta.mtime_nsec() as u32)
-                .single()
-                .expect("a local time");
+            let (secs, nanos) = crate::platform::mtime_parts(&meta);
+            let when = Local.timestamp_opt(secs, nanos).single().expect("a local time");
             when.date_naive().format("%Y-%m-%d").to_string()
         }
     };
@@ -924,7 +924,10 @@ mod tests {
         assert_eq!(projects_dir(&home), PathBuf::from("/home/dev-a/.claude/projects"));
         assert_eq!(projects_dir(&elsewhere), PathBuf::from("/elsewhere/claude/projects"));
         let untidy: Env = [("CLAUDE_CONFIG_DIR".to_string(), "/elsewhere//claude/./".to_string())].into();
-        assert_eq!(projects_dir(&untidy).to_string_lossy(), "/elsewhere/claude/projects");
+        assert_eq!(
+            projects_dir(&untidy),
+            PathBuf::from("/elsewhere/claude").join("projects")
+        );
     }
 
     #[test]

@@ -95,7 +95,7 @@ bahia serve
 
 ### Requirements
 
-- **macOS** (Apple Silicon & Intel) or **Linux** (`x86_64` prebuilt; other Unix targets build from source). **Windows** is work in progress (sessions currently rely on Unix PTYs).
+- **macOS** (Apple Silicon & Intel), **Linux** (`x86_64` prebuilt; other Unix targets build from source), or **Windows** (early/experimental, build from source: sessions run in ConPTY, requires Windows 10 1809+ / Windows 11 and Git Bash for Claude Code hooks).
 - **A supported coding agent CLI:** [Claude Code](https://code.claude.com) (`claude` on your `PATH`, full support) and/or [Antigravity CLI](https://antigravity.google/docs/cli/reference.md) (`agy`, experimental).
 - **`git`**.
 - **For GitHub PRs and issues (optional):** the [GitHub CLI](https://cli.github.com) signed in (`gh auth status`). Without it, bahia still runs local tasks.
@@ -122,7 +122,11 @@ To build the native macOS desktop app locally (Tauri v2 + WKWebView, no Chrome r
 
 ### First run
 
+<<<<<<< HEAD
 Open **Bahia.app** (or <http://127.0.0.1:8765>):
+=======
+`bahia open` opens the desk in its own window, without address bar or bookmarks (Chrome, Edge, Brave or Chromium). For a self-contained native desktop window built with Tauri v2 (WKWebView on macOS, WebView2 on Windows, WebKitGTK on Linux — no Chrome required), run `./desktop/install-desktop.sh` on macOS or `cargo build --release --manifest-path desktop/Cargo.toml` on Windows/Linux (see [desktop/README.md](desktop/README.md)). You can also install the web page as a browser app or use `bahia install-app` on macOS for a lightweight launcher. `bahia restart` stops the desk and starts it again, detached, with its sessions back. Ctrl-C, `restart` and a plain `kill` all stop it the same way. More commands are in [Sessions and coordination](docs/sessions.md#command-line). `bahia mcp` lets another app create tasks on the desk: see [From another app (MCP)](docs/tasks.md#from-another-app-mcp).
+>>>>>>> d6da7f2 (feat: add native Windows support for bahia core, desktop app, and CI)
 
 1. **Settings** — add one or more local repository folders (or clone from GitHub / Bitbucket) to a project. Watched remotes appear on the board automatically.
 2. **New task** — describe some work to start an interactive agent session in its own git worktree.

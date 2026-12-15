@@ -135,7 +135,7 @@ impl Memory {
         if direct.is_dir() {
             return Ok(direct);
         }
-        if let Ok(real) = fs::canonicalize(local_repo) {
+        if let Ok(real) = crate::platform::canonicalize_clean(Path::new(local_repo)) {
             let resolved = self
                 .claude_projects_dir
                 .join(encode_claude_project(&real.to_string_lossy()))
@@ -251,7 +251,11 @@ impl Memory {
         let folder = path.parent().expect("a file in a folder");
         fs::create_dir_all(folder)?;
         let (mut file, tmp) = mkstemp(folder, ".memory-", "")?;
-        let written = file.write_all(text.as_bytes()).and_then(|()| fs::rename(&tmp, path));
+        let written = (|| {
+            file.write_all(text.as_bytes())?;
+            drop(file);
+            fs::rename(&tmp, path)
+        })();
         if written.is_err() {
             let _ = fs::remove_file(&tmp);
         }
@@ -634,6 +638,7 @@ fn new_id() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
     use serde_json::Map;
 
     const DAY: &str = "2026-11-26";
@@ -903,9 +908,12 @@ mod tests {
         let f = fixture();
         f.write("repo", Some("acme/web"), "# acme/web\n\n- my own note\n");
         assert_eq!(f.read("repo", Some("acme/web")), "# acme/web\n\n- my own note\n");
-        use std::os::unix::fs::PermissionsExt;
-        let saved = f.memory.dir.join("repos/acme__web.md");
-        assert_eq!(fs::metadata(saved).unwrap().permissions().mode() & 0o777, 0o600);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let saved = f.memory.dir.join("repos/acme__web.md");
+            assert_eq!(fs::metadata(saved).unwrap().permissions().mode() & 0o777, 0o600);
+        }
     }
 
     #[test]
@@ -1007,6 +1015,7 @@ mod tests {
         f.write("repo", Some("old/repo"), "# old/repo\n");
         let repos = f.dir.path().join("memory").join("repos");
         fs::create_dir(repos.join("odd__folder.md")).unwrap();
+        #[cfg(unix)]
         std::os::unix::fs::symlink(repos.join("missing"), repos.join("gone__link.md")).unwrap();
         let listed = f.memory.list(&[alpha()]).unwrap();
         let legacy: Vec<&Value> = listed
@@ -1218,6 +1227,7 @@ mod tests {
     }
 
     /// Every string of a JSON value passed through `f`.
+    #[cfg(unix)]
     fn strings(value: &Value, f: &dyn Fn(&str) -> String) -> Value {
         match value {
             Value::String(s) => Value::String(f(s)),
@@ -1227,6 +1237,7 @@ mod tests {
         }
     }
 
+    #[cfg(unix)]
     fn files_below(folder: &Path, found: &mut Vec<PathBuf>) {
         for entry in fs::read_dir(folder).unwrap().map(|e| e.unwrap()) {
             if entry.file_type().unwrap().is_dir() {
@@ -1240,6 +1251,7 @@ mod tests {
     /// Recorded from Python's `Memory`: 54 operations (proposals with odd notes and sources, accepts with and
     /// without the person's text, discards, edits that are refused, fills, descriptions, Claude Code's memory through
     /// a link, topics and legacy files), each answer, and every file left with its bytes and mode.
+    #[cfg(unix)]
     #[test]
     fn a_sequence_of_operations_leaves_what_python_leaves() {
         let golden: Value = serde_json::from_str(include_str!("testdata/memory_golden.json")).unwrap();

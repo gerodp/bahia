@@ -715,12 +715,9 @@ impl Desk {
         session_id: Option<&str>,
     ) -> Result<Vec<String>> {
         if tool == "terminal" {
-            let shell = self
-                .env
-                .get("SHELL")
-                .filter(|s| !s.is_empty())
-                .map_or("/bin/zsh", String::as_str);
-            return Ok(vec![shell.to_string(), "-l".into()]);
+            return Ok(terminal_shell_argv(&self.env, cfg!(windows), &|name| {
+                crate::pycompat::which(name, &self.env)
+            }));
         }
         let (title, brief, first) = self.added_instructions(item, n, purpose)?;
         let cwd = cwd_of(item)?;
@@ -1238,4 +1235,31 @@ impl Desk {
         }
         Ok(())
     }
+}
+
+/// Shell command for a task's `"terminal"` session: honors `SHELL` if set; on Windows prefers `pwsh`, then
+/// `powershell`, then `%COMSPEC%` (`cmd.exe`); on Unix defaults to `/bin/zsh -l`.
+pub(crate) fn terminal_shell_argv(env: &Env, windows: bool, which: &dyn Fn(&str) -> Option<PathBuf>) -> Vec<String> {
+    let shell = if windows {
+        crate::platform::env_get_ci(env, "SHELL")
+    } else {
+        env.get("SHELL")
+    };
+    if let Some(shell) = shell.filter(|s| !s.is_empty()) {
+        return vec![shell.clone(), "-l".into()];
+    }
+    if windows {
+        if let Some(pwsh) = which("pwsh") {
+            return vec![pwsh.to_string_lossy().into_owned(), "-NoLogo".into()];
+        }
+        if let Some(ps) = which("powershell") {
+            return vec![ps.to_string_lossy().into_owned(), "-NoLogo".into()];
+        }
+        let comspec = crate::platform::env_get_ci(env, "COMSPEC")
+            .filter(|s| !s.is_empty())
+            .cloned()
+            .unwrap_or_else(|| "cmd.exe".into());
+        return vec![comspec];
+    }
+    vec!["/bin/zsh".into(), "-l".into()]
 }

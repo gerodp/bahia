@@ -560,7 +560,7 @@ fn artifacts_write_keeps_what_it_reads_in_the_projects_library() {
     assert_eq!(fs::read_to_string(&saved).unwrap(), "# Open tasks\n\n| # | Task |\n");
     // Its path, for the person to click.
     assert!(
-        text.contains(&*fs::canonicalize(&saved).unwrap().to_string_lossy()),
+        text.contains(&*crate::platform::canonicalize_clean(&saved).unwrap().to_string_lossy()),
         "{text}"
     );
     let listed: Value = serde_json::from_str(&cli(&t.desk, &["artifacts", "--project", "beta", "--json"])).unwrap();

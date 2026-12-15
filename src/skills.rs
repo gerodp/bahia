@@ -256,7 +256,11 @@ impl Skills {
         let folder = path.parent().expect("a file in a folder");
         fs::create_dir_all(folder)?;
         let (mut file, tmp) = mkstemp(folder, &format!(".{name}-"), "")?;
-        let written = file.write_all(text.as_bytes()).and_then(|()| fs::rename(&tmp, &path));
+        let written = (|| {
+            file.write_all(text.as_bytes())?;
+            drop(file);
+            fs::rename(&tmp, &path)
+        })();
         if let Err(e) = written {
             let _ = fs::remove_file(&tmp);
             return Err(e.into());
@@ -626,8 +630,12 @@ mod tests {
         assert_eq!(find(&listed(&f.skills, None), "finalize")["customized"], true);
         // Written as Python's mkstemp leaves it, with no temporary file left behind.
         let saved = f.skills.dir.join("finalize.md");
-        use std::os::unix::fs::PermissionsExt;
-        assert_eq!(fs::metadata(&saved).unwrap().permissions().mode() & 0o777, 0o600);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(fs::metadata(&saved).unwrap().permissions().mode() & 0o777, 0o600);
+        }
+        assert!(saved.is_file());
         assert_eq!(fs::read_dir(&f.skills.dir).unwrap().count(), 1);
     }
 
@@ -893,6 +901,7 @@ mod tests {
     /// Recorded from Python: `parse_skill_markdown` on 23 texts, `normalize_skill_name` on 20 names, and
     /// `discover_task_skills` six times over a tree with hidden folders, a link to a folder (not followed), a link to
     /// a file, a folder named `folder.md`, bytes that are not UTF-8, and GitHub paths with `./` and `//`.
+    #[cfg(unix)]
     #[test]
     fn parsing_and_discovery_give_what_python_gives() {
         let golden: Value = serde_json::from_str(include_str!("testdata/skills_golden.json")).unwrap();

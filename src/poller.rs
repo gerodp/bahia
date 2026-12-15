@@ -364,11 +364,7 @@ impl Poller {
             }
             for path in rglob(&folder) {
                 if no_symlinks_under(&folder, &path) && path.is_file() {
-                    let rel = path
-                        .strip_prefix(&folder)
-                        .expect("below the folder")
-                        .to_string_lossy()
-                        .to_string();
+                    let rel = crate::platform::path_to_posix(path.strip_prefix(&folder).expect("below the folder"));
                     if !current.contains(&rel) {
                         current.push(rel);
                     }
